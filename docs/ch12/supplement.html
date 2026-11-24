@@ -1,0 +1,116 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 12</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 12 งบประมาณยืดหยุ่น ต้นทุนมาตรฐาน และการวิเคราะห์ผลต่างด้วยข้อมูล</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ป้ายปี ได้แก่ <code>SiamFoods_Ch12_FlexBudget_Q1_25X4.csv</code> (ตัวอย่างที่ 12.1) <code>SiamFoods_Ch12_RetortLots_Q1_25X4.csv</code> (124 ล็อต รวมยอดเท่ากับส่วนวัตถุดิบ ค่าแรง และถุงของตัวอย่างที่ 12.1 12.2 และ 12.5) และ <code>SiamFoods_Ch12_LotVariances.csv</code> (ผลต่างรายล็อตจากโค้ดระดับที่ 3) ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: แม่แบบงบประมาณยืดหยุ่น ผลต่างสามระดับ และแผนภูมิน้ำตกด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างแผ่นงาน <code>Standards</code> จากตารางที่ 12.3 และตั้งชื่อเซลล์ เช่น <code>Price_Std</code> <code>Q_Static</code> <code>FOH_Budget</code> เพื่อไม่ให้มีตัวเลขคงที่ในสูตร</li>
+<li>นำเข้าไฟล์ข้อมูลแล้วสร้างแผ่นงาน <code>Report</code> ห้าคอลัมน์ตามตารางที่ 12.2 เช่น <code>=Std_DM*Q_Actual</code> และ <code>=FOH_Budget</code></li>
+<li>คำนวณขนาดของผลต่างด้วย <code>=ABS(Actual-Flexible_Budget)</code> แล้วติดป้ายด้วยสูตรเดียวกันทั้งสองคอลัมน์ สำหรับต้นทุนใช้ <code>=IF(Actual&gt;Flexible_Budget,"U",IF(Actual&lt;Flexible_Budget,"F","–"))</code> และสำหรับรายได้สลับเงื่อนไข เพื่อให้ผลต่างที่เป็นศูนย์ได้ป้าย "–" ไม่ใช่ F</li>
+<li>สร้างแผ่นงาน <code>MixYield</code> สำหรับตารางที่ 12.7 ผลต่างส่วนผสมรวมใช้ <code>=SUMPRODUCT((AQ-SUM(AQ)*Std_Mix)*SP)</code> และผลต่างผลได้ใช้ <code>=(SUM(AQ)-SUM(SQ))*SUMPRODUCT(Std_Mix,SP)</code> ตรวจว่าได้ 70,000 และ 80,000 บาท</li>
+<li>เลือกข้อมูลเจ็ดแถวของภาพที่ 12.2 แล้วใช้คำสั่ง Insert ตามด้วย Waterfall Chart และกำหนดแถวกำไรงบคงที่ กำไรงบยืดหยุ่น และกำไรจริงเป็นยอดรวม (Set as total)</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: เจาะลึกสาเหตุของผลต่างด้วยต้นไม้แยกองค์ประกอบใน Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ <code>SiamFoods_Ch12_LotVariances.csv</code> เป็นตาราง <code>LotVar</code> แล้วสร้างมาตรวัดตามโค้ดด้านล่าง</li>
+<li>วางวิชวลต้นไม้แยกองค์ประกอบ (Decomposition Tree) ลากมาตรวัด <code>Yield Var</code> ลงช่อง Analyze และลาก <code>Protein_Supplier</code> <code>Mixer</code> <code>Shift</code> และ <code>Week</code> ลงช่อง Explain by แล้วเจาะเองตามลำดับ Protein_Supplier แล้ว Mixer แล้ว Shift ที่โหนดซึ่งมีค่าสูงสุดในแต่ละระดับ</li>
+<li>เปลี่ยนมาตรวัดเป็น <code>Kg per Bag</code> แล้วเทียบเส้นทางที่ได้ ผลที่ควรได้คือผู้ส่งมอบ B มีผลต่างผลได้สูงสุดเมื่อวัดเป็นยอดเงิน แต่เมื่อวัดเป็นกิโลกรัมต่อถุงตามเส้นทาง Protein_Supplier แล้ว Mixer แล้ว Shift กลุ่ม B เครื่องผสม M2 กะดึกสูงสุด (0.544) ถ้าใช้การแยกด้วยปัญญาประดิษฐ์แบบค่าสูง (High value) วิชวลจะเลือกสัปดาห์ที่ 13 ก่อนและจบที่ M2 กะดึก (0.547) ซึ่งไม่แสดงว่าผู้ส่งมอบเป็นสาเหตุ ผู้เรียนควรอภิปรายว่าเหตุใดยอดเงินกับค่าต่อหน่วยจึงชี้คนละกลุ่ม และควรใช้ตัววัดใดตัดสินการสืบสวน</li>
+</ol>
+<pre>Yield Var = SUM(LotVar[Yield_Var])
+Kg per Bag = DIVIDE(SUM(LotVar[Total_kg]), SUM(LotVar[Bags_Good]))
+Grams over Std = ([Kg per Bag] - 0.50) * 1000
+Flagged Lots = CALCULATE(COUNTROWS(LotVar), LotVar[IF_Flag] = TRUE())</pre>
+<p>วิชวลเลือกมิติจากข้อมูลที่มีเท่านั้น ถ้าไม่มีมิติผู้ส่งมอบ วิชวลจะชี้ไปที่สัปดาห์หรือกะแทน การเลือกมิติที่จะเก็บจึงเป็นการตัดสินใจของนักบัญชีบริหาร</p>
+<h3 id="lab3">ระดับที่ 3: ผลต่างรายล็อต แผนภูมิควบคุม และการตรวจจับความผิดปกติด้วย Python</h3>
+<p>โค้ดต่อไปนี้คำนวณผลต่างรายล็อตจากบัตรต้นทุนมาตรฐาน รวมยอดเพื่อตรวจกับตารางที่ 12.6 และ 12.7 เจาะลึกตามมิติ คำนวณขีดจำกัดควบคุมของภาพที่ 12.4 และเทียบคะแนนมาตรฐานกับ Isolation Forest</p>
+<pre>import numpy as np
+import pandas as pd
+from sklearn.ensemble import IsolationForest
+
+# ---------- ส่วนที่ 1 ผลต่างวัตถุดิบรายล็อตจากบัตรต้นทุนมาตรฐาน (ตารางที่ 12.3 12.6 และ 12.7)
+lots = pd.read_csv("SiamFoods_Ch12_RetortLots_Q1_25X4.csv")
+ING = ["Protein", "Coconut", "Veg", "Paste"]
+STD_KG = dict(Protein=0.15, Coconut=0.20, Veg=0.10, Paste=0.05)       # กก. ต่อถุง
+STD_P = dict(Protein=160, Coconut=50, Veg=40, Paste=40)              # บาทต่อกก.
+ACT_P = dict(Coconut=51, Veg=42, Paste=40)                           # ราคาจริงเฉลี่ยของไตรมาส
+kit_kg, kit_sp = sum(STD_KG.values()), sum(STD_KG[i] * STD_P[i] for i in ING) / sum(STD_KG.values())
+
+aq = lots[[f"{i}_kg" for i in ING]].to_numpy()
+ap = np.column_stack([lots["Protein_Price"]] + [np.full(len(lots), ACT_P[i]) for i in ING[1:]])
+sp = np.array([STD_P[i] for i in ING]); sk = np.array([STD_KG[i] for i in ING])
+sq = lots["Bags_Good"].to_numpy()[:, None] * sk
+aqt = aq.sum(axis=1)
+lots["Price_Var"] = ((ap - sp) * aq).sum(axis=1)                     # บวก = ไม่น่าพอใจ (U)
+lots["Mix_Var"] = ((aq - aqt[:, None] * sk / kit_kg) * sp).sum(axis=1)
+lots["Yield_Var"] = (aqt - sq.sum(axis=1)) * kit_sp
+lots["Eff_Var"] = lots["Mix_Var"] + lots["Yield_Var"]
+lots["DL_Eff_Var"] = (lots["DL_Hours"] - lots["Bags_Good"] * 0.04) * 75
+lots["Total_kg"] = aqt
+lots["Kg_per_Bag"] = aqt / lots["Bags_Good"]
+
+tot = lots[["Price_Var", "Mix_Var", "Yield_Var", "Eff_Var", "DL_Eff_Var"]].sum()
+print("ยอดรวมไตรมาส (บวก = U):", ", ".join(f"{k} {v:,.0f}" for k, v in tot.items()))
+
+# ---------- ส่วนที่ 2 เจาะลึกตามมิติ (แนวเดียวกับต้นไม้แยกองค์ประกอบใน Power BI)
+pv = lots.groupby(["Protein_Supplier", "Mixer", "Shift"]).agg(
+    Lots=("Lot_ID", "count"), Bags=("Bags_Good", "sum"), Yield_Var=("Yield_Var", "sum"),
+    Kg_per_Bag=("Kg_per_Bag", "mean")).sort_values("Kg_per_Bag", ascending=False)
+print("\nผลต่างผลได้ตามผู้ส่งมอบ เครื่องผสม และกะ (เรียงตามกิโลกรัมต่อถุง 5 กลุ่มแรก)")
+print(pv.head(5).to_string(float_format=lambda v: f"{v:,.3f}" if v &lt; 1 else f"{v:,.0f}"))
+
+# ---------- ส่วนที่ 3 แผนภูมิควบคุมรายสัปดาห์ (ภาพที่ 12.4) ขีดจำกัดควบคุมจากสัปดาห์ที่ 1 ถึง 6
+wk = lots.groupby("Week").apply(lambda g: (g[[f"{i}_kg" for i in ING]].to_numpy().sum() / g["Bags_Good"].sum() - kit_kg) * 1000,
+                                include_groups=False)
+sd = wk.loc[1:6].std(ddof=1)
+flag = np.where(wk.abs() &gt; 3 * sd, "นอกขีดจำกัดควบคุม", np.where(wk.abs() &gt; 2 * sd, "เขตเตือน", "ปกติ"))
+print(f"\nσ ระยะที่ 1 = {sd:.3f} กรัมต่อถุง · เส้นเตือน ±{2*sd:.2f} · ขีดจำกัดควบคุม ±{3*sd:.2f}")
+print(" ".join(f"W{w}:{v:.1f}({f[0]})" for (w, v), f in zip(wk.items(), flag)))
+
+# ---------- ส่วนที่ 4 คัดกรองความผิดปกติรายล็อต: คะแนนมาตรฐานเทียบ Isolation Forest
+base = lots[lots["Protein_Supplier"] == "A"]["Kg_per_Bag"]
+lots["z"] = (lots["Kg_per_Bag"] - base.mean()) / base.std(ddof=1)
+X = lots[["Kg_per_Bag", "DL_Hours"]].assign(DL_Hours=lots["DL_Hours"] / lots["Bags_Good"]).to_numpy()
+iso = IsolationForest(n_estimators=300, contamination=0.10, random_state=12).fit(X)
+lots["IF_Flag"] = iso.predict(X) == -1
+print(f"\nล็อตที่ z &gt; 3: {(lots['z'] &gt; 3).sum()} จาก {len(lots)} · ล็อตที่ Isolation Forest ชี้: {lots['IF_Flag'].sum()}")
+top = lots[lots["IF_Flag"]].groupby(["Protein_Supplier", "Mixer", "Shift"]).size().sort_values(ascending=False)
+print("ล็อตที่ Isolation Forest ชี้ แยกตามกลุ่ม:", ", ".join(f"{'-'.join(k)} {v}" for k, v in top.items()))
+lots.round(3).to_csv("SiamFoods_Ch12_LotVariances.csv", index=False, encoding="utf-8-sig")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>ยอดรวมไตรมาส (บวก = U): Price_Var -128,200, Mix_Var 70,000, Yield_Var 80,000, Eff_Var 150,000, DL_Eff_Var 5,250
+
+ผลต่างผลได้ตามผู้ส่งมอบ เครื่องผสม และกะ (เรียงตามกิโลกรัมต่อถุง 5 กลุ่มแรก)
+                                  Lots  Bags  Yield_Var  Kg_per_Bag
+Protein_Supplier Mixer Shift                                       
+B                M2    Night         7  3581     12,472       0.544
+                 M1    Afternoon     7  3450      7,352       0.527
+                 M2    Morning      14  7060     14,880       0.526
+                 M1    Night        14  6907     14,400       0.526
+                       Morning      14  6876     14,096       0.526
+
+σ ระยะที่ 1 = 0.984 กรัมต่อถุง · เส้นเตือน ±1.97 · ขีดจำกัดควบคุม ±2.95
+W1:1.2(ป) W2:0.4(ป) W3:1.6(ป) W4:2.6(เ) W5:1.6(ป) W6:-0.2(ป) W7:29.0(น) W8:26.4(น) W9:28.9(น) W10:25.3(น) W11:28.3(น) W12:27.2(น) W13:29.4(น)
+
+ล็อตที่ z &gt; 3: 70 จาก 124 · ล็อตที่ Isolation Forest ชี้: 13
+ล็อตที่ Isolation Forest ชี้ แยกตามกลุ่ม: B-M2-Night 7, A-M1-Night 3, B-M1-Night 2, A-M1-Morning 1</pre>
+<p>ผลรันตรงกับตารางที่ 12.6 12.7 และภาพที่ 12.4 ทุกตัวเลข ผู้เรียนควรทดลอง (1) ตั้งค่า <code>contamination</code> ของ Isolation Forest เป็น 0.05 และ 0.20 แล้วอภิปรายว่าจำนวนล็อตที่อัลกอริทึมชี้เปลี่ยนอย่างไร และใครควรเป็นผู้ตั้งค่านี้ (2) คำนวณขีดจำกัดควบคุมจากสัปดาห์ที่ 1 ถึง 13 ทั้งหมดแทนสัปดาห์ที่ 1 ถึง 6 แล้วอธิบายว่าเหตุใดขีดจำกัดควบคุมจึงกว้างจนใช้งานไม่ได้ และ (3) ตัดคอลัมน์ <code>Protein_Supplier</code> ออกแล้วดูว่าการเจาะลึกยังชี้สาเหตุได้หรือไม่</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) งบประมาณยืดหยุ่น: ตารางห้าคอลัมน์ ผลต่างระดับที่ 1 และ 2 และแผนภูมิน้ำตกกำไร (2) วัตถุดิบและค่าแรง: ผลต่างราคาและประสิทธิภาพรายส่วนผสม เลือกคิดผลต่างราคา ณ จุดซื้อหรือจุดเบิกใช้ได้ และปุ่มสาธิตความผิดพลาดเมื่อใช้ปริมาณตามงบคำนวณปริมาณมาตรฐาน (3) โสหุ้ย 4 3 2 ทาง: ตารางสามเสาตามภาพที่ 12.3 และเลือกตัวหารสามระดับตามตารางที่ 12.9 (4) ส่วนผสมและผลได้: ชุดวัตถุดิบแกงเขียวหวานและชุดข้อมูลกรณีศึกษาที่ 12.2 (5) ยอดขายและตลาด: สามผลิตภัณฑ์ของสายรีทอร์ตเพาช์และขนาดตลาด (6) พลังงานและคาร์บอน: ผลต่างสามส่วนและต้นทุนเงาที่ราคาคาร์บอนภายใน (7) การสืบสวน: แผนภูมิควบคุมรายสัปดาห์ที่เลือกเส้น ±2σ หรือ ±3σ ได้ และตารางจัดลำดับการสืบสวนภายใต้งบจำกัด (8) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 12.2 (กำไรจริง 1,039,700 บาท ผลต่างงบประมาณคงที่ 199,700 บาท F) ตารางที่ 12.6 ถึง 12.13 ตารางที่ 12.15 และภาพที่ 12.4 ทุกตัวเลขเป็นตัวเลขสมมติ</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 12: Flexible Budgets, Standard Costs and Variance Analytics</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that comparing actual results with a static budget mixes volume effects with price and efficiency effects, and that the value of variance analysis lies in directing investigation and learning rather than assigning blame. Continuing the first-quarter budget of a retort-pouch curry of the fictional Siam Foods Example Public Company Limited, it builds a flexible budget and a three-level variance hierarchy, showing that a material cost "overrun" of 301,800 baht against the static budget is only 21,800 baht against the flexible budget. It explains standard types, standard cost cards, journal entries and the disposal of variances under the Thai equivalent of IAS 2. Direct material variances are decomposed into price, mix and yield, revealing that a cheaper supplier's favorable price variance was almost fully offset by unfavorable mix and yield variances. Overhead is analysed by the four-, three- and two-way methods, with a demonstration that the production-volume variance changes sign with the denominator level; the same three-column logic is extended to energy and carbon variances valued at an internal carbon price. Sales variances are split into mix, quantity, market-size and market-share components following Shank and Churchill (1977). Investigation decisions combine the cost-benefit model of Bierman et al. (1961) and Kaplan (1975), control charts, process capability and the Taguchi loss function. Finally, lot-level ERP data, isolation forests and generative AI are evaluated as tools that screen rather than decide. A Thai restaurant-chain case, a Canadian grain-bowl case and a filling-head investigation case extend the analysis.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

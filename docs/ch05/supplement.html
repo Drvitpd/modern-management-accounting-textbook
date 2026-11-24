@@ -1,0 +1,123 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 5</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 5 ต้นทุนฐานกิจกรรม ต้นทุนฐานกิจกรรมตามเวลา และความสามารถทำกำไรจากลูกค้า</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการนี้ใช้ไฟล์ข้อมูลสมมติสองไฟล์ในชุดข้อมูลประกอบตำรา ได้แก่ <code>SiamFoods_Ch05_Orders_Nov25X2.csv</code> (ใบสั่งซื้อ 2,400 ใบของเดือนพฤศจิกายน 25X2) และ <code>SiamFoods_Ch05_Customers_25X1.csv</code> (ลูกค้า 100 รายของปี 25X1 พร้อมคอลัมน์ป้ายปี Year_Label) ผลที่ควรได้แสดงไว้ท้ายแต่ละระดับเพื่อให้ผู้เรียนตรวจงานเอง</p>
+<h3 id="lab1">ระดับที่ 1 สมการเวลาและเส้นโค้งกำไรสะสมรายลูกค้าด้วย Excel</h3>
+<ol>
+<li>นำเข้าไฟล์ใบสั่งซื้อเป็นตารางชื่อ <code>tblOrders</code> ตั้งชื่อเซลล์ CCR = 15 แล้วเพิ่มคอลัมน์ Minutes ด้วยสูตร <code>=8+3*[@Line_Items]+20*[@Is_Export]+15*[@Is_Rush]</code> และคอลัมน์ Cost ด้วย <code>=[@Minutes]*CCR</code></li>
+<li>คำนวณเวลาว่างด้วย <code>=76800-SUM(tblOrders[Minutes])</code> และต้นทุนกำลังการผลิตว่างด้วย <code>=(76800-SUM(tblOrders[Minutes]))*CCR</code></li>
+<li>นำเข้าไฟล์ลูกค้าเป็นตาราง <code>tblCust</code> เพิ่มคอลัมน์ CTS ด้วย <code>=[@Orders]*500+[@Regular_Trips]*3000+[@Rush_Trips]*8000+[@Return_Events]*4000+[@Sales_Hours]*1000</code> และคอลัมน์ OP ด้วย <code>=[@Net_Revenue]-[@COGS]-[@CTS]</code> แล้วเรียงคอลัมน์ OP จากมากไปน้อย</li>
+<li>เพิ่มคอลัมน์ร้อยละสะสมของจำนวนลูกค้า <code>=(ROW()-ROW(tblCust[#Headers]))/ROWS(tblCust)</code> และร้อยละกำไรสะสม <code>=SUM(INDEX(tblCust[OP],1):[@OP])/SUM(tblCust[OP])</code> แล้วสร้างแผนภูมิเส้นแบบกระจาย (XY) ให้แกนนอนเป็นร้อยละสะสมของลูกค้า การใช้การอ้างอิงแบบตารางทำให้สูตรไม่ขึ้นกับจำนวนแถว</li>
+</ol>
+<p><b>ผลที่ควรได้</b> เวลารวม 64,800 นาที · ต้นทุนปันเข้าใบสั่งซื้อ 972,000 บาท · เวลาว่าง 12,000 นาที · ต้นทุนกำลังการผลิตว่าง 180,000 บาท · กำไรรวมของลูกค้า 13,500,000 บาท · ลูกค้าราย 20 ร้อยละ 120.5 · จุดสูงสุดของกำไรสะสมร้อยละ 133.82 ที่ลูกค้าราย 65</p>
+<h3 id="lab2">ระดับที่ 2 แดชบอร์ดกำลังการผลิตและเส้นโค้งกำไรสะสมรายลูกค้าด้วย Power BI</h3>
+<p>นำเข้าสองไฟล์เป็นตาราง <code>Fact_Orders</code> และ <code>Dim_Customer</code> เพิ่มคอลัมน์คำนวณ CTS ใน <code>Dim_Customer</code> ตามสูตรในระดับที่ 1 แล้วสร้างมาตรวัดด้วยภาษาสูตร DAX (Data Analysis Expressions) ต่อไปนี้ เพื่อใช้บนแดชบอร์ด (dashboard)</p>
+<pre>Practical_Capacity_Min = 76800
+Used_Capacity_Min =
+    SUMX ( Fact_Orders,
+        8 + 3 * Fact_Orders[Line_Items]
+          + 20 * Fact_Orders[Is_Export]
+          + 15 * Fact_Orders[Is_Rush] )
+Unused_Capacity_Min = [Practical_Capacity_Min] - [Used_Capacity_Min]
+Unused_Capacity_Cost = [Unused_Capacity_Min] * 15
+
+Customer_OP =
+    SUMX ( Dim_Customer,
+        Dim_Customer[Net_Revenue] - Dim_Customer[COGS]
+          - Dim_Customer[CTS] )
+Cumulative_Whale_Profit =
+    VAR cur = [Customer_OP]
+    RETURN
+        CALCULATE ( [Customer_OP],
+            FILTER ( ALLSELECTED ( Dim_Customer ),
+                [Customer_OP] &gt;= cur ) )
+Whale_Pct =
+    DIVIDE ( [Cumulative_Whale_Profit],
+        CALCULATE ( [Customer_OP], ALLSELECTED ( Dim_Customer ) ) )
+Cum_Customer_Pct =
+    VAR cur = [Customer_OP]
+    RETURN
+        DIVIDE (
+            COUNTROWS ( FILTER ( ALLSELECTED ( Dim_Customer ),
+                [Customer_OP] &gt;= cur ) ),
+            COUNTROWS ( ALLSELECTED ( Dim_Customer ) ) )</pre>
+<p>จุดสำคัญของมาตรวัดคือ <code>VAR cur</code> ซึ่งเก็บกำไรของลูกค้าในแถวปัจจุบันไว้ก่อนเข้า FILTER ถ้าเขียนเงื่อนไขเป็น <code>[Customer_OP] &gt;= [Customer_OP]</code> หรืออ้างมาตรวัดอีกตัวที่คำนวณกำไรของแถวปัจจุบันภายใน FILTER ทั้งสองข้างจะคำนวณใหม่ในบริบทของแถวที่ FILTER กำลังวน เงื่อนไขจึงจริงทุกแถว และมาตรวัดคืนกำไรรวมของลูกค้าทุกรายแทนกำไรสะสม ถ้ามีลูกค้ากำไรเท่ากัน ควรเพิ่มเกณฑ์รองในการเรียง เช่น รหัสลูกค้า</p>
+<p><b>ผลที่ควรได้</b> Used_Capacity_Min 64,800 · Unused_Capacity_Cost 180,000 · Whale_Pct ของลูกค้าที่กำไรสูงสุด 17.78% · Cum_Customer_Pct 20% ได้ Whale_Pct 120.50% · ค่าสูงสุด 133.82% ที่ Cum_Customer_Pct 65% · ลูกค้ารายสุดท้าย 100.00%</p>
+<h3 id="lab3">ระดับที่ 3 แบบจำลอง TDABC และเส้นโค้งกำไรสะสมรายลูกค้าด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ข้อมูลทั้งสอง คำนวณต้นทุนตามสมการเวลาและกำลังการผลิตว่าง สรุปกำไรรายกลุ่มให้ตรงตารางที่ 5.9 และคำนวณพิกัดเส้นโค้งกำไรสะสมรายลูกค้า (ทดสอบกับ Python 3 และ pandas)</p>
+<pre>import pandas as pd
+
+# 1) TDABC: แผนกจัดเตรียมคำสั่งซื้อ เดือนพฤศจิกายน 25X2
+cost, practical = 1_152_000, 76_800        # บาท, นาที (ร้อยละ 80)
+ccr = cost / practical                     # 15.00 บาทต่อนาที
+od = pd.read_csv("SiamFoods_Ch05_Orders_Nov25X2.csv")
+od["Minutes"] = (8 + 3 * od["Line_Items"] + 20 * od["Is_Export"]
+                 + 15 * od["Is_Rush"])
+od["Cost"] = od["Minutes"] * ccr
+used = od["Minutes"].sum()
+idle = practical - used
+print(f"ใบสั่งซื้อ {len(od):,} ใบ · ใช้ {used:,} นาที · "
+      f"ปันเข้าใบสั่งซื้อ {used * ccr:,.0f} บาท")
+print(f"กำลังการผลิตว่าง {idle:,} นาที ({idle / practical:.3%})"
+      f" = {idle * ccr:,.0f} บาท")
+
+# 2) กำไรรายลูกค้า ปี 25X1 และเส้นโค้งกำไรสะสมรายลูกค้า
+rate = {"Orders": 500, "Regular_Trips": 3_000, "Rush_Trips": 8_000,
+        "Return_Events": 4_000, "Sales_Hours": 1_000}
+cu = pd.read_csv("SiamFoods_Ch05_Customers_25X1.csv")
+cu["CTS"] = sum(cu[k] * v for k, v in rate.items())
+cu["OP"] = cu["Net_Revenue"] - cu["COGS"] - cu["CTS"]
+grp = (cu.groupby("Group")[["Net_Revenue", "COGS", "CTS", "OP"]]
+       .sum().loc[["A", "B", "W", "R", "C"]] / 1e6)
+print(grp.round(2).to_string())
+
+wc = cu.sort_values("OP", ascending=False).reset_index(drop=True)
+total = wc["OP"].sum()
+wc["Cum_Cust_Pct"] = (wc.index + 1) / len(wc) * 100
+wc["Cum_Profit_Pct"] = wc["OP"].cumsum() / total * 100
+peak = wc["Cum_Profit_Pct"].idxmax()
+print(f"กำไรรวม {total / 1e6:,.2f} ล้านบาท · ลูกค้าขาดทุน "
+      f"{(wc['OP'] &lt; 0).sum()} ราย")
+print(f"ลูกค้าร้อยละ 20 แรกสร้างกำไร "
+      f"{wc.loc[19, 'Cum_Profit_Pct']:.1f}% ของกำไรรวม")
+print(f"จุดสูงสุดของกำไรสะสมที่ลูกค้าราย {peak + 1}: "
+      f"{wc.loc[peak, 'Cum_Profit_Pct']:.1f}%")</pre>
+<p><b>ผลที่ควรได้</b></p>
+<pre>ใบสั่งซื้อ 2,400 ใบ · ใช้ 64,800 นาที · ปันเข้าใบสั่งซื้อ 972,000 บาท
+กำลังการผลิตว่าง 12,000 นาที (15.625%) = 180,000 บาท
+       Net_Revenue  COGS   CTS    OP
+Group                               
+A             30.0  18.0   2.0  10.0
+B             22.0  13.5   2.5   6.0
+W             15.0  10.5   3.0   1.5
+R              8.0   5.8   2.7  -0.5
+C             25.0  18.5  10.0  -3.5
+กำไรรวม 13.50 ล้านบาท · ลูกค้าขาดทุน 34 ราย
+ลูกค้าร้อยละ 20 แรกสร้างกำไร 120.5% ของกำไรรวม
+จุดสูงสุดของกำไรสะสมที่ลูกค้าราย 65: 133.8%</pre>
+<p><b>โจทย์ปฏิบัติการ</b> (แนวตอบอยู่ในเล่มเฉลยเชิงลึก)</p>
+<ol class="ex">
+<li><span class="tag">[LO 5.7 · ประยุกต์ใช้]</span> ใน Excel นำเข้าไฟล์ใบสั่งซื้อเดือนพฤศจิกายน 25X2 สร้างคอลัมน์เวลาและต้นทุนตามสมการเวลา แล้วตรวจว่าเวลารวมเท่ากับ 64,800 นาที และต้นทุนกำลังการผลิตว่างเท่ากับ 180,000 บาท จากนั้นสร้างตารางสรุปเวลาเฉลี่ยต่อใบแยกตามใบส่งออกกับใบในประเทศ</li>
+<li><span class="tag">[LO 5.7 · ประยุกต์ใช้]</span> ใน Power BI สร้างมาตรวัดตามระดับที่ 2 แล้วรายงานค่า Whale_Pct ของลูกค้ารายที่ 20 และค่าสูงสุดของเส้น พร้อมอธิบายว่าเหตุใดมาตรวัดที่ไม่ใช้ VAR จึงคืนกำไรรวมทุกแถว</li>
+<li><span class="tag">[LO 5.7 · ประยุกต์ใช้]</span> ใน Python ต่อยอดโค้ดระดับที่ 3 ให้คำนวณเส้นโค้งกำไรสะสมรายกลุ่มที่วางตามสัดส่วนลูกค้าจริง เทียบจุดสูงสุดของกำไรสะสมกับเส้นรายลูกค้า และทดสอบความไวเมื่ออัตราจัดส่งด่วนเพิ่มจาก 8,000 เป็น 10,000 บาทต่อเที่ยว</li>
+</ol>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) <b>กิจกรรมและตัวผลักดัน</b>: อัตราโสหุ้ยเดียวทั้งโรงงานเทียบ ABC ของ Product S และ D (2) <b>สมการเวลา</b>: แผนกจัดเตรียมคำสั่งซื้อ กิจกรรมตั้งเครื่องของตารางที่ 5.5 หรือคลินิกต้อกระจกของกรณีศึกษาที่ 5.1 (3) <b>อัตราต้นทุนกำลังการผลิต</b>: ค่าตั้งต้นร้อยละ 80 สำหรับบุคลากรและร้อยละ 85 สำหรับเครื่องจักรตามเกณฑ์โดยประมาณ อัตราจากฐานสามระดับ และการแยกกำลังการผลิตที่ปลดออกจากเงินสด (4) <b>กำไรรายลูกค้าและเส้นโค้งกำไรสะสม</b>: ตารางรายกลุ่ม เส้นโค้งกำไรสะสมจากลูกค้า 100 ราย ตัวปรับพฤติกรรมของห้าง C และค่ามาตรวัด DAX ที่ควรได้ (5) <b>กิจกรรมสามระดับ</b>: ตรวจคำตอบทันทีและแสดงข้อผิดที่พบบ่อย (6) <b>สรุปและส่งออก</b>: พิมพ์ PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ชุดที่ 1 ข้อมูลของ บมจ. สยามฟู้ดส์ตัวอย่าง ตามตารางที่ 5.3 5.5 และ 5.9 และไฟล์ใบสั่งซื้อกับไฟล์ลูกค้าของปฏิบัติการ · ชุดที่ 2 คลินิกต้อกระจกของโรงพยาบาลศูนย์ประชารักษ์ตัวอย่าง ตามตารางที่ 5.14 ค่าตั้งต้นทุกตัวตรงกับตัวเลขในบท</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 5: ABC, Time-Driven ABC and Customer Profitability</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter shows how measuring costs by activities and time, rather than averaging overhead by volume, changes managers' view of product and customer profitability. Using the fictional Siam Foods Example Public Company Limited, it first demonstrates how a single machine-hour rate overcosts a high-volume shrimp product and undercosts a low-volume dim sum product, a zero-sum cross-subsidy that disappears when overhead is traced through the four-level cost hierarchy of activity-based costing (ABC). It then develops time-driven ABC, in which a capacity cost rate based on practical capacity and additive time equations reveal the cost of unused capacity, and distinguishes practical capacity from normal capacity under Thai Accounting Standard No. 2. Activity-based management is evaluated by separating released capacity, actual cash savings, and carbon effects. Customer profitability is analysed with customer-level data for 100 customers, showing that whale curves should be drawn on cumulative customer shares, that discounts reduce revenue rather than cost-to-serve, and that dropping a loss-making customer can reduce total profit when most service costs are not avoidable in the short run. Channel contribution analysis and the cost of data complete the chapter.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

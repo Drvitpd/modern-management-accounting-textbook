@@ -1,0 +1,8 @@
+﻿Year_Label,Line_Item,Amount,Type,Level,Decided_By
+25X4,"รายได้ (270,000 ถุง × 100 บาท)",27000000,Revenue,Controllable,Line
+25X4,"ต้นทุนผันแปร (270,000 ถุง × 52 บาท)",-14040000,Variable,Controllable,Line
+25X4,โสหุ้ยการผลิตคงที่ส่วนที่เป็นเงินสด,-3000000,Fixed,Controllable,Line
+25X4,ค่าใช้จ่ายขายและบริหารคงที่ของสาย,-2200000,Fixed,Controllable,Line
+25X4,ค่าเสื่อมราคาเครื่องจักรเดิมของสาย,-2000000,Fixed,Traceable,Plant
+25X4,ค่าเสื่อมราคาเครื่องฆ่าเชื้อเครื่องที่สอง (เริ่มไตรมาสที่ 3),-455000,Fixed,Traceable,HQ
+25X4,ดอกเบี้ยเงินกู้ระยะสั้น,-157500,Financing,Financing,HQ

@@ -1,0 +1,117 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 9</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 9 สารสนเทศที่เกี่ยวข้องและการกำหนดราคา</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง สองไฟล์ ซึ่งเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ ได้แก่ <code>SiamFoods_Ch09_LP_Q4_25X3.csv</code> (กำไรส่วนเกินต่อหน่วย สัมประสิทธิ์การใช้ทรัพยากร และเพดานต่อเดือนของตัวอย่างที่ 9.5 เป็นประมาณการไตรมาสที่ 4 ปี 25X3) และ <code>SiamFoods_Ch09_ProductLines_25X2.csv</code> (ผลการดำเนินงานทั้งปี 25X2 ของสายผลิตภัณฑ์ในประเทศสี่สายของโรงงานนครปฐม คอลัมน์ <code>Sales</code> <code>Variable_Cost</code> <code>Avoidable_Fixed_Cost</code> และ <code>Allocated_Common_Fixed_Cost</code> สาย L1 คือสายข้าวกล่องแช่แข็งสูตรดั้งเดิมในตัวอย่างที่ 9.4) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: หาส่วนผสมผลิตภัณฑ์ที่เหมาะสมด้วย Excel Solver</h3>
+<ol>
+<li>เปิดใช้ส่วนเสริม Solver ที่เมนู File แล้วเลือก Options, Add-ins, Manage: Excel Add-ins, Go และเลือก Solver Add-in</li>
+<li>สร้างตาราง ให้ <code>B4:C4</code> เป็นตัวแปรตัดสินใจ (ปริมาณ X และ Y) <code>B5:C5</code> เป็นกำไรส่วนเกินต่อหน่วย (48 และ 35) และ <code>D5</code> เป็นฟังก์ชันเป้าหมาย <code>=SUMPRODUCT(B4:C4,B5:C5)</code> แถว 8 ถึง 10 เป็นสัมประสิทธิ์ของเครื่องฆ่าเชื้อ แรงงาน และคาร์บอนจากไฟล์ข้อมูล คอลัมน์ D เป็นทรัพยากรที่ใช้ <code>=SUMPRODUCT($B$4:$C$4,B8:C8)</code> และคอลัมน์ E เป็นเพดาน (2,400 · 2,700 · 72,000)</li>
+<li>เปิด Data แล้วเลือก Solver กำหนด Set Objective เป็น <code>$D$5</code> เลือก Max กำหนด By Changing Variable Cells เป็น <code>$B$4:$C$4</code> เพิ่มข้อจำกัด <code>$D$8:$D$10 &lt;= $E$8:$E$10</code> เลือก Make Unconstrained Variables Non-Negative และวิธี Simplex LP แล้วกด Solve</li>
+<li>ในหน้าต่างผลลัพธ์ เลือกรายงาน Sensitivity ผลที่ควรได้คือ X = Y = 40,000 กำไรส่วนเกิน 3,320,000 บาท ราคาเงา (Shadow Price) ของเครื่องฆ่าเชื้อ 1,016.67 แรงงาน 0 และคาร์บอน 12.22 คอลัมน์ Allowable Increase และ Allowable Decrease ของเครื่องฆ่าเชื้อเท่ากับ 600 และ 1,200 ชั่วโมง ของคาร์บอนเท่ากับ 18,000 และ 36,000 กิโลกรัม ซึ่งตรงกับช่วงที่อนุญาตในตารางที่ 9.9</li>
+<li>เพิ่มข้อจำกัดอุปสงค์ตามแผนบทที่ 8 (X ไม่เกิน 20,833 และ Y ไม่เกิน 12,500) แล้วรันใหม่ สังเกตว่าราคาเงาของทรัพยากรทั้งสามเป็นศูนย์ และกำไรส่วนเกินลดเหลือราว 1,437,500 บาท</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดการคงไว้หรือยกเลิกสายผลิตภัณฑ์ด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ผลการดำเนินงานรายสายเป็นตาราง <code>ProductLines</code> ตั้งชนิดข้อมูลของคอลัมน์จำนวนเงินเป็นตัวเลขทศนิยม</li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง ชื่อตารางและคอลัมน์ตรงกับไฟล์ข้อมูล</li>
+<li>วางแผนภูมิแท่งแสดง <code>Net_After_Allocation</code> คู่กับ <code>Segment_Margin</code> รายสาย และใส่ตัวกรอง (slicer) ตาม <code>Line_ID</code> เพื่อให้ผู้บริหารเห็นทันทีว่าการปิดสายใดทำให้กำไรรวมเพิ่มหรือลด</li>
+</ol>
+<pre>CM = SUM(ProductLines[Sales]) - SUM(ProductLines[Variable_Cost])
+Segment_Margin = [CM] - SUM(ProductLines[Avoidable_Fixed_Cost])
+Net_After_Allocation = [Segment_Margin]
+                       - SUM(ProductLines[Allocated_Common_Fixed_Cost])
+-- ผลต่อกำไรรวมถ้าปิดสาย (ไม่รวมค่าเสียโอกาสและผลข้ามสาย)
+Profit_Impact_if_Dropped = -1 * [Segment_Margin]</pre>
+<p>ผลที่ควรได้คือ สาย L1 และ L4 แสดงผลขาดทุนหลังปันส่วน 850,000 และ 1,500,000 บาท แต่กำไรส่วนงานเป็น 1,500,000 และ −500,000 บาทตามลำดับ การปิด L1 ทำให้กำไรรวมลดลง 1,500,000 บาท ส่วนการปิด L4 ทำให้กำไรรวมเพิ่มขึ้น 500,000 บาท ถ้าไม่มีผลข้ามสาย แดชบอร์ด (dashboard) ที่แสดงเพียงกำไรหลังปันส่วนจะชี้ให้ปิดทั้งสองสาย ซึ่งผิดครึ่งหนึ่ง</p>
+<h3 id="lab3">ระดับที่ 3: การโปรแกรมเชิงเส้น ช่วงที่อนุญาต และกำไรส่วนงานด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งสอง แก้ปัญหาการโปรแกรมเชิงเส้นด้วย <code>scipy.optimize.linprog</code> คำนวณราคาเงา หาช่วงที่อนุญาตด้วยการปรับเพดานทีละขั้นแล้วตรวจว่าราคาเงาเปลี่ยนเมื่อใด และคำนวณกำไรส่วนงานของทุกสาย รันบน Google Colab หรือเครื่องที่ติดตั้ง pandas และ SciPy ได้ทันที</p>
+<pre>import pandas as pd
+from scipy.optimize import linprog
+
+# 1) ส่วนผสมผลิตภัณฑ์ด้วยการโปรแกรมเชิงเส้น (ตัวอย่างที่ 9.5)
+lp = pd.read_csv("SiamFoods_Ch09_LP_Q4_25X3.csv").set_index("Item")
+cm = lp.loc["Contribution_Margin", ["X_GreenCurry_Pouch", "Y_Panang_Pouch"]]
+res_rows = lp.drop("Contribution_Margin")
+A = res_rows[["X_GreenCurry_Pouch", "Y_Panang_Pouch"]].values
+b = res_rows["Limit_per_Month"].astype(float).values
+c = -cm.values  # linprog หาค่าต่ำสุด จึงใส่เครื่องหมายลบเพื่อหาค่าสูงสุด
+
+
+def solve(rhs):
+    return linprog(c, A_ub=A, b_ub=rhs, bounds=[(0, None)] * 2, method="highs")
+
+
+r = solve(b)
+print(f"ส่วนผสมที่เหมาะสม: X = {r.x[0]:,.0f} ถุง  Y = {r.x[1]:,.0f} ถุง")
+print(f"กำไรส่วนเกินรวมสูงสุด = {-r.fun:,.0f} บาทต่อเดือน")
+shadow = -r.ineqlin.marginals
+out = pd.DataFrame({"ใช้จริง": A @ r.x, "เพดาน": b, "ส่วนเหลือ": r.slack,
+                    "ราคาเงา": shadow.round(2)}, index=res_rows.index)
+
+
+# 2) ช่วงที่ราคาเงายังคงเดิม: ปรับเพดานทีละขั้นแล้วดูว่าราคาเงาเปลี่ยนเมื่อใด
+def allowable(i, step):
+    lo = hi = b[i]
+    while lo - step &gt; 0:
+        rr = b.copy(); rr[i] = lo - step + 1e-6  # ขยับเข้าด้านในเล็กน้อยเพื่อเลี่ยงจุดเสื่อม
+        if abs(-solve(rr).ineqlin.marginals[i] - shadow[i]) &gt; 1e-6:
+            break
+        lo -= step
+    while True:
+        rr = b.copy(); rr[i] = hi + step - 1e-6
+        if abs(-solve(rr).ineqlin.marginals[i] - shadow[i]) &gt; 1e-6:
+            break
+        hi += step
+    return lo, hi
+
+
+out["ช่วงที่อนุญาต"] = [f"{allowable(i, b[i]/240)[0]:,.0f} ถึง {allowable(i, b[i]/240)[1]:,.0f}"
+                        if shadow[i] &gt; 0 else f"{(A @ r.x)[i]:,.0f} ขึ้นไป" for i in range(len(b))]
+print(out.to_string())
+
+# 3) การคงไว้หรือยกเลิกสายผลิตภัณฑ์ (ตารางที่ 9.7 และปฏิบัติการระดับที่ 2)
+pl = pd.read_csv("SiamFoods_Ch09_ProductLines_25X2.csv")
+pl["CM"] = pl["Sales"] - pl["Variable_Cost"]
+pl["Segment_Margin"] = pl["CM"] - pl["Avoidable_Fixed_Cost"]
+pl["Net_after_Allocation"] = pl["Segment_Margin"] - pl["Allocated_Common_Fixed_Cost"]
+pl["Profit_Impact_if_Dropped"] = -pl["Segment_Margin"]
+cols = ["Line_ID", "CM", "Segment_Margin", "Net_after_Allocation", "Profit_Impact_if_Dropped"]
+print((pl[cols].set_index("Line_ID") / 1e6).round(2).to_string())
+print("สายที่ควรพิจารณายกเลิก (กำไรส่วนงานติดลบ):",
+      ", ".join(pl.loc[pl["Segment_Margin"] &lt; 0, "Line_ID"]))</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>ส่วนผสมที่เหมาะสม: X = 40,000 ถุง  Y = 40,000 ถุง
+กำไรส่วนเกินรวมสูงสุด = 3,320,000 บาทต่อเดือน
+                             ใช้จริง    เพดาน  ส่วนเหลือ  ราคาเงา      ช่วงที่อนุญาต
+Item                                                                                
+Retort_Hours                  2400.0   2400.0        0.0  1016.67    1,200 ถึง 3,000
+Grading_Packing_Labor_Hours   2400.0   2700.0      300.0     0.00       2,400 ขึ้นไป
+Carbon_kgCO2e                72000.0  72000.0        0.0    12.22  36,000 ถึง 90,000
+           CM  Segment_Margin  Net_after_Allocation  Profit_Impact_if_Dropped
+Line_ID                                                                      
+L1        4.2             1.5                 -0.85                      -1.5
+L2       16.1             9.6                  2.70                      -9.6
+L3        7.2             3.0                  0.25                      -3.0
+L4        2.4            -0.5                 -1.50                       0.5
+สายที่ควรพิจารณายกเลิก (กำไรส่วนงานติดลบ): L4</pre>
+<p>ผลรันตรงกับตารางที่ 9.7 9.8 และ 9.9 ทุกตัวเลข ผู้เรียนควรทดลองเพิ่มแถว <code>X_Demand</code> ในไฟล์ข้อมูลหรือใส่ <code>bounds=[(0, 35000), (0, None)]</code> เพื่อตรวจคำตอบของแอปข้อ 1 และทดลองเปลี่ยนเพดานคาร์บอนเป็น 90,300 กิโลกรัมเพื่อดูว่าราคาเงาของคาร์บอนเปลี่ยนเมื่อพ้นช่วงที่อนุญาต</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ต้นทุนที่เกี่ยวข้อง: ผลิตเองหรือซื้อ การย้ายสู่คลาวด์ และข้อยกเว้นผลทางภาษีของต้นทุนจม (2) คำสั่งซื้อพิเศษและการยกเลิกสาย: ราคาขั้นต่ำตามกำลังการผลิตว่าง กำไรส่วนงาน ค่าเสียโอกาส และผลข้ามสาย (3) การโปรแกรมเชิงเส้น: กราฟบริเวณที่เป็นไปได้ เลือกจุดมุมเพื่อตรวจคำตอบ ราคาเงาพร้อมช่วงที่อนุญาต และตัวเลือกเพิ่มข้อจำกัดอุปสงค์จากแผนบทที่ 8 (4) การกำหนดราคา: ต้นทุนบวกกำไรสี่ฐาน EVC แบบไม่คิดลดและคิดลดพร้อมแผนภูมิน้ำตกองค์ประกอบ EVC ราคาพลวัตพร้อมเพดานราคา (ส่วนนี้เป็นแบบจำลองเพื่อการเรียน ไม่ใช่หลักฐานตลาดจริง) (5) ช่องทางวิสาหกิจชุมชน: เปรียบเทียบพาณิชย์อิเล็กทรอนิกส์กับขายส่ง (6) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตัวอย่างในบท ได้แก่ เครื่องแกง 74 และ 83.50 บาทต่อกิโลกรัม การซื้อประหยัดกว่า 150,000 บาท (ตารางที่ 9.3) คลาวด์ต่ำกว่า 300,000 บาท (ตารางที่ 9.5) คำสั่งซื้อพิเศษ 560,000 และ 35,000 บาท ราคาขั้นต่ำ 54 และ 67.125 บาท (ตารางที่ 9.6) กำไรส่วนงาน 1,500,000 บาท (ตารางที่ 9.7) ส่วนผสม X และ Y อย่างละ 40,000 ถุง กำไรส่วนเกิน 3,320,000 บาท ราคาเงา 1,016.67 และ 12.22 บาท (ตารางที่ 9.8 และ 9.9) ราคาเป้าหมาย 100 บาทต่อถุง (ตารางที่ 9.10) EVC 180 บาทต่อกิโลกรัม (ตัวอย่างที่ 9.7) และชุดเครื่องซีลถาดของกรณีศึกษาที่ 9.3 ราคาพลวัต 162.50 บาทและเพดาน 132 บาท (ตารางที่ 9.11) และช่องทางของวิสาหกิจชุมชนในกรณีศึกษาที่ 9.1</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 9: Relevant Information and Pricing Decisions.</b> This chapter develops differential analysis as the common logic of short-run decisions and pricing. Using the continuing case of Siam Foods Example Public Company Limited, a fictitious Thai frozen and ready-meal exporter, it applies the two-criterion test of relevance (future and differential) to make-or-buy, outsourcing and cloud migration, special orders and product-line keep-or-drop decisions, while treating opportunity costs, cross-product effects and the future tax consequences of sunk costs as explicit items. For multiple constraints that include a carbon cap, the chapter formulates a linear programming model, identifies the four corner points of the feasible region, and interprets shadow prices within their allowable ranges, showing that the carbon shadow price is about ten times the company’s internal carbon price. The pricing section compares cost-plus pricing on four cost bases with target return on investment, value-based pricing using discounted economic value to the customer, dynamic pricing with a fairness guardrail, and freemium break-even conversion; the four-approach classification is the authors’ teaching synthesis built on Hinterhuber (2008). The final section evaluates sunk cost and escalation biases (Arkes &amp; Blumer, 1985; Staw, 1976; Kadous &amp; Sedor, 2004), mental accounting (Thaler, 1985), price fairness (Kahneman et al., 1986), and algorithmic collusion, distinguishing simulation evidence (Calvano et al., 2020) from market evidence (Assad et al., 2024) and relating them to Thai competition, price-control and personal data laws.</p>
+<p><b>Keywords:</b> relevant costs, opportunity cost, linear programming, shadow price, value-based pricing, dynamic pricing, behavioral management accounting</p>
+<p><b>Authors:</b> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 2</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 2 แนวคิดต้นทุน พฤติกรรมต้นทุน และการประมาณต้นทุนด้วยข้อมูล</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ผู้เรียนฝึกประมาณสมการต้นทุนได้ด้วยเครื่องมือสามระดับ จากชุดข้อมูลห้องเย็น 12 เดือนของ บมจ. สยามฟู้ดส์ตัวอย่าง (ไฟล์ coldstorage_b2.csv ตามตารางที่ 2.2) และชุดข้อมูล 36 เดือนของสหกรณ์การเกษตรโรงสีข้าวตัวอย่าง จำกัด (ไฟล์ ricemill_36m.csv ตามตารางที่ 2.9 ในกรณีศึกษาที่ 2.1) ทั้งสองไฟล์เป็นข้อมูลสมมติในชุดข้อมูลประกอบตำรา ไฟล์ coldstorage_b2.csv มีคอลัมน์ A ถึง F ได้แก่ month, X1_Tons, X2_Temp, X3_Doors, Y_Cost_kTHB และ Year_Label (ป้ายปีสัญลักษณ์) ตามลำดับ</p>
+<h3 id="lab-1">ระดับที่ 1: สมการถดถอยอย่างง่ายและพหุคูณด้วย Microsoft Excel</h3>
+<ol>
+<li><b>คำนวณเร็วด้วยฟังก์ชันในแผ่นงาน:</b> เมื่อเปิดไฟล์ใน Excel ปริมาณแช่แข็ง (X₁) อยู่ในเซลล์ <code>B2:B13</code> และค่าไฟ (Y) อยู่ใน <code>E2:E13</code> ใช้สูตร <code>=SLOPE(E2:E13,B2:B13)</code> ได้ 0.5077 สูตร <code>=INTERCEPT(E2:E13,B2:B13)</code> ได้ 164.94 และ <code>=RSQ(E2:E13,B2:B13)</code> ได้ 0.9178 ตรงกับหัวข้อ 2.3.3</li>
+<li><b>สมการพหุคูณด้วยฟังก์ชันอาร์เรย์ (array function) <code>LINEST</code> หรือ Analysis ToolPak:</b> ตัวแปรอิสระ X₁ X₂ X₃ อยู่ติดกันใน <code>B2:D13</code> และ Y อยู่ใน <code>E2:E13</code> อยู่แล้ว พิมพ์ <code>=LINEST(E2:E13,B2:D13,TRUE,TRUE)</code> ใน Excel 365 ข้อควรรู้คือ แถวแรกของผลลัพธ์เรียงสัมประสิทธิ์กลับด้าน คือ β̂₃ β̂₂ β̂₁ แล้วจึงเป็นค่าคงที่ ส่วนเมนู Data &gt; Data Analysis &gt; Regression (เลือก Residuals และ Residual Plots) แสดงตารางการวิเคราะห์ความแปรปรวน (analysis of variance: ANOVA) ค่า t และค่า p ตามลำดับตัวแปรปกติ ผลที่ได้ตรงกับตารางที่ 2.3</li>
+<li><b>ตรวจ VIF ด้วยตนเอง:</b> ถดถอย X₁ กับ X₂ และ X₃ ด้วย LINEST แล้วนำ R² ไปคำนวณ 1 ÷ (1 − R²) ทำซ้ำกับ X₂ และ X₃ ผู้เรียนควรได้ 1.38 1.15 และ 1.37 แล้วลองทำซ้ำกับชุดข้อมูลเปรียบเทียบในหัวข้อ 2.4.3 เพื่อเห็น VIF เกิน 200</li>
+</ol>
+<h3 id="lab-2">ระดับที่ 2: แดชบอร์ดพฤติกรรมต้นทุนและส่วนเหลือด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ coldstorage_b2.csv สู่ Power BI Desktop และตั้งชื่อตารางว่า ColdStorage (ไม่เปลี่ยนชื่อคอลัมน์) สร้างแผนภูมิการกระจายโดยวาง X1_Tons ที่แกน X, Y_Cost_kTHB ที่แกน Y และ X2_Temp เป็นขนาดจุด แล้วเปิดเส้นแนวโน้มในแท็บ Analytics</li>
+<li>สร้างมาตรวัดด้วยภาษาสูตร DAX (Data Analysis Expressions) ที่คำนวณค่าพยากรณ์รายเดือนแล้วจึงรวม เพื่อให้ค่าคงที่ของสมการนับครั้งเดียวต่อเดือน และให้ยอดรวมทั้งปีถูกต้องเมื่อไม่ได้กรองเดือน</li>
+</ol>
+<pre>Predicted_Cost_kTHB =
+SUMX (
+    VALUES ( 'ColdStorage'[month] ),
+    39.0076
+        + 0.4164 * CALCULATE ( SUM ( 'ColdStorage'[X1_Tons] ) )
+        + 2.9519 * CALCULATE ( AVERAGE ( 'ColdStorage'[X2_Temp] ) )
+        + 0.9473 * CALCULATE ( SUM ( 'ColdStorage'[X3_Doors] ) )
+)
+
+Cost_Residual_kTHB =
+SUM ( 'ColdStorage'[Y_Cost_kTHB] ) - [Predicted_Cost_kTHB]</pre>
+<p>มาตรวัดชุดนี้แสดงส่วนเหลือรายเดือนบนแดชบอร์ด (dashboard) ผู้บริหารเห็นได้ทันทีว่าเดือนใดค่าไฟสูงกว่าที่ตัวผลักดันอธิบายได้ และควรให้วิศวกรตรวจหาสาเหตุ เช่น ประตูชำรุดหรือคอมเพรสเซอร์เสื่อมประสิทธิภาพ</p>
+<h3 id="lab-3">ระดับที่ 3: สมการ OLS, VIF, Durbin-Watson, LASSO และเส้นโค้งการเรียนรู้ด้วย Python</h3>
+<p>ชุดคำสั่งต่อไปนี้รันบน Google Colab หรือเครื่องที่ติดตั้ง pandas, statsmodels และ scikit-learn โดยวางไฟล์ข้อมูลไว้ในโฟลเดอร์เดียวกัน คณะผู้เขียนทดสอบรันแล้วได้ผลตรงกับตารางที่ 2.3 และ 2.5 ทุกค่า ส่วน LASSO ในข้อ 6 เป็นการสาธิตวิธีเท่านั้น ข้อมูล 12 จุดเลือกค่า λ ต่ำสุดในช่วงที่ทดสอบและคงตัวแปรไว้ทั้งสามตัว ซึ่งสอดคล้องกับผลที่ทั้งสามตัวมีนัยสำคัญ</p>
+<pre>import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.stattools import durbin_watson
+from sklearn.linear_model import LassoCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import LeaveOneOut
+
+# 1. อ่านข้อมูลห้องเย็นอาคารที่ 2 (พ.ย. 25X1 ถึง ต.ค. 25X2) บมจ. สยามฟู้ดส์ตัวอย่าง
+data = pd.read_csv("coldstorage_b2.csv")
+X1, Y = data["X1_Tons"], data["Y_Cost_kTHB"]
+
+# 2. วิธีสูงต่ำ (เลือกจุดจาก X ไม่ใช่ Y)
+hi, lo = X1.idxmax(), X1.idxmin()
+b_hl = (Y[hi] - Y[lo]) / (X1[hi] - X1[lo])
+a_hl = Y[hi] - b_hl * X1[hi]
+print(f"High-Low: Y = {a_hl:.2f} + {b_hl:.4f} X1")
+
+# 3. OLS อย่างง่าย
+m1 = sm.OLS(Y, sm.add_constant(X1)).fit()
+print(f"Simple OLS: a={m1.params['const']:.2f} b={m1.params['X1_Tons']:.4f} "
+      f"R2={m1.rsquared:.4f} AdjR2={m1.rsquared_adj:.4f} Se={np.sqrt(m1.mse_resid):.2f}")
+
+# 4. OLS พหุคูณ พร้อม VIF และ Durbin-Watson
+X = sm.add_constant(data[["X1_Tons", "X2_Temp", "X3_Doors"]])
+m3 = sm.OLS(Y, X).fit()
+print(m3.summary())
+print("Durbin-Watson:", round(durbin_watson(m3.resid), 2))
+for i in range(1, X.shape[1]):
+    print(f"VIF ({X.columns[i]}):", round(variance_inflation_factor(X.values, i), 2))
+
+# 5. ชุดข้อมูลเปรียบเทียบ: จำนวนครั้งเปิดประตูเดินตามปริมาณสินค้า
+old = pd.read_csv("coldstorage_b2_original.csv")
+Xo = sm.add_constant(old[["X1_Tons", "X2_Temp", "X3_Doors"]])
+print("VIF ข้อมูลชุดเดิม:", [round(variance_inflation_factor(Xo.values, i), 1) for i in range(1, 4)])
+
+# 6. LASSO พร้อม leave-one-out cross-validation (สาธิตเท่านั้น ข้อมูล 12 จุดน้อยเกินไปสำหรับงานจริง)
+Z = StandardScaler().fit_transform(data[["X1_Tons", "X2_Temp", "X3_Doors"]])
+lasso = LassoCV(cv=LeaveOneOut(), alphas=np.logspace(-3, 1, 40)).fit(Z, Y)
+print("LASSO alpha:", round(lasso.alpha_, 4), "coef (standardized):", np.round(lasso.coef_, 2))
+
+# 7. เส้นโค้งการเรียนรู้ร้อยละ 80 (Wright และ Crawford) สูตรใหม่ของสายโปรตีนพืช
+a, r = 800.0, 0.80
+b_lc = np.log(r) / np.log(2)
+for lots in [1, 2, 4, 8, 16]:
+    y_avg = a * lots ** b_lc
+    t_craw = sum(a * i ** b_lc for i in range(1, lots + 1))
+    print(f"Lots={lots:2d}: Wright avg={y_avg:7.2f} total={lots * y_avg:8.2f} | Crawford total={t_craw:8.2f}")</pre>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>ข้อมูลตัวอย่าง:</b> ชุดที่ 1 ข้อมูลห้องเย็นอาคารที่ 2 ของ บมจ. สยามฟู้ดส์ตัวอย่าง 12 เดือน (ตารางที่ 2.2) และสูตรใหม่ของสายโปรตีนพืช (ตารางที่ 2.5) · ชุดที่ 2 ข้อมูลสหกรณ์การเกษตรโรงสีข้าวตัวอย่าง จำกัด 36 เดือน (ตารางที่ 2.9) ซึ่งมีตัวแปรปริมาณข้าวเปลือก ชั่วโมงเดินเครื่องอบ และความชื้นเฉลี่ยของข้าวเปลือกขาเข้า</p>
+<p><b>แท็บตามลำดับงาน:</b></p>
+<ol>
+<li><b>นำเข้าและสำรวจข้อมูล:</b> อัปโหลดไฟล์ข้อความคั่นด้วยจุลภาค (comma-separated values: CSV) หรือเลือกชุดข้อมูลตัวอย่าง แสดงแผนภูมิการกระจายและเน้นจุดที่อยู่นอกช่วงที่เกี่ยวข้อง</li>
+<li><b>เปรียบเทียบวิธีสูงต่ำกับการถดถอย:</b> คำนวณสมการสูงต่ำ OLS อย่างง่าย และ OLS พหุคูณพร้อมกัน แสดง R² Adjusted R² Se ค่า t ค่า p VIF และ Durbin-Watson</li>
+<li><b>วินิจฉัยส่วนเหลือ:</b> แผนภูมิส่วนเหลือรายเดือนและเทียบกับตัวแปรที่ไม่ได้อยู่ในสมการ เพื่อค้นหาตัวผลักดันที่ขาด</li>
+<li><b>เส้นโค้งการเรียนรู้:</b> ปรับอัตราการเรียนรู้ร้อยละ 70 ถึง 95 เทียบแบบจำลองของ Wright กับ Crawford และคำนวณต้นทุนส่วนเพิ่มของคำสั่งซื้อเพิ่มเติม</li>
+<li><b>คลาวด์และโทเคน:</b> จำลองสัดส่วนสัญญาจองกับการใช้งานจริง และคำนวณต้นทุนโทเคนรายเดือน</li>
+</ol>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 2: Cost Concepts, Cost Behavior and Data-Driven Cost Estimation</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> Building on Clark's principle of "different costs for different purposes," this chapter develops the conceptual and quantitative basis for cost classification, cost behavior analysis, and data-driven cost estimation. It contrasts inventoriable costs under Thai Accounting Standard No. 2 (TAS 2, aligned with IAS 2) with value-chain and carbon cost objects, and examines unit-, batch-, product-, and facility-level cost drivers across variable, committed and discretionary fixed, mixed, and step costs within the relevant range. Using twelve months of illustrative cold-storage data from Siam Foods Example Public Company Limited, a fictitious teaching company, the chapter compares the high-low method (variable cost of 490.00 baht per ton) with simple ordinary least squares regression (507.73 baht per ton) and shows how a multiple regression that adds outside temperature and door openings separates energy cost per ton (416.43 baht), per degree Celsius, and per door opening, with all variance inflation factors below 1.4. A contrasting dataset with highly correlated drivers (VIF above 200) illustrates multicollinearity. Diagnostics based on economic plausibility, adjusted R², t- and F-tests, the Durbin-Watson statistic, and variance inflation factors are linked to supervised machine learning, which Ranta et al. (2023) describe as still in its infancy in management accounting research. The chapter then analyses Wright's and Crawford's learning-curve models and asymmetric (sticky) cost behavior following Anderson et al. (2003) and Banker and Byzalov (2014). It closes with kinked cost functions for cloud contracts and token-based large language model services, a 36-month illustrative rice-mill cooperative case, and an international case on sticky labor costs.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

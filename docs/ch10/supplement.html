@@ -1,0 +1,126 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 10</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 10 การจ่ายลงทุน: โครงการดิจิทัล ความยั่งยืน และราคาคาร์บอน</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง สองไฟล์ ซึ่งเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ ได้แก่ <code>SiamFoods_Ch10_Solar_CashFlows_25X4.csv</code> (ข้อมูลรายปีของโครงการโซลาร์ ปีที่ 0 ถึง 5 คอลัมน์ <code>Investment</code> <code>NWC_Change</code> <code>Savings_PreTax</code> <code>Tax_Depreciation</code> <code>Salvage_PreTax</code> และ <code>Carbon_tCO2e</code> ตรงกับตารางที่ 10.2) และ <code>SiamFoods_Ch10_CapexPortfolio_25X4.csv</code> (โครงการโซลาร์และโครงการ A ถึง D ของกรณีศึกษาที่ 10.2 คอลัมน์ <code>Investment_MB</code> <code>NPV_MB</code> <code>tCO2e_per_year</code> และ <code>Life_years</code>) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ตารางกระแสเงินสดและเกณฑ์ประเมินด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างตารางพารามิเตอร์ ได้แก่ WACC ที่ <code>B2</code> (0.10) อัตราภาษีที่ <code>B3</code> (0.20) ผลประหยัดค่าไฟฟ้าก่อนภาษีที่ <code>B7</code> (5,200,000) ราคาคาร์บอนภายในที่ <code>B8</code> (1,200) และปริมาณคาร์บอนที่ลดได้ต่อปีที่ <code>B9</code> (1,000)</li>
+<li>ใส่ปีที่ 0 ถึง 5 ในแถว 4 คอลัมน์ B ถึง G และสร้างกระแสเงินสดสุทธิในแถว 5 ด้วยสูตรที่อ้างพารามิเตอร์ เช่น ปีที่ 1 <code>=$B$7*(1-$B$3)+4000000*$B$3</code> ผลที่ควรได้คือ <code>B5:G5</code> เท่ากับ −20,500,000 · 4,960,000 (สี่ปี) · 6,660,000</li>
+<li>คำนวณ <code>=NPV($B$2,C5:G5)+B5</code> ได้ −642,131 ฟังก์ชัน NPV ของ Excel ถือว่าค่าแรกในช่วงเกิด ณ สิ้นงวดที่ 1 (Microsoft, n.d.) ถ้าคลุมเซลล์ปีที่ 0 เข้าไปในฟังก์ชัน ผลจะคลาดเพราะฟังก์ชันคิดลดเงินลงทุนไปหนึ่งปี จากนั้นคำนวณ <code>=IRR(B5:G5)</code> ได้ร้อยละ 8.81 และ <code>=MIRR(B5:G5,B2,B2)</code> ได้ร้อยละ 9.30</li>
+<li>คำนวณ NPV ปรับคาร์บอนกรณี ก <code>=B11+B9*B8*PV(B2,5,-1)</code> เมื่อ <code>B11</code> คือ NPV ผลที่ควรได้คือ 3,906,813 แล้วใช้คำสั่ง Goal Seek ตั้งเซลล์นี้ให้เท่ากับ 0 โดยเปลี่ยน <code>B8</code> ได้ราคาคุ้มทุน 169.39 บาท</li>
+<li>สร้างตารางข้อมูลแบบหนึ่งตัวแปร (What-If Analysis และ Data Table) ให้ <code>B7</code> เปลี่ยนเป็น 4,680,000 · 5,200,000 · 5,720,000 ผล NPV ที่ควรได้คือ −2,219,099 · −642,131 · 934,836 ตรงกับตารางที่ 10.6</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดพอร์ตโครงการพร้อมราคาคาร์บอนด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์พอร์ตโครงการเป็นตาราง <code>Capex</code> แล้วสร้างพารามิเตอร์ What-if ชื่อ <code>ICP</code> ช่วง 0 ถึง 3,000 บาท ทีละ 100 ค่าตั้งต้น 1,200 Power BI จะสร้างมาตรวัด <code>ICP Value</code> ให้อัตโนมัติ</li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง ชื่อตารางและคอลัมน์ตรงกับไฟล์ข้อมูล ตัวคูณมูลค่าปัจจุบันของเงินงวดคำนวณจากอายุของแต่ละโครงการ</li>
+<li>วางแผนภูมิแท่งเปรียบเทียบ <code>NPV_MB</code> กับ <code>Green_NPV_MB</code> รายโครงการ และตารางเรียงตาม <code>Green_PI</code> แล้วเลื่อนพารามิเตอร์เพื่อสังเกตว่าลำดับของโครงการ A กับ B เปลี่ยนที่ราคาเท่าใด</li>
+</ol>
+<pre>Carbon_PV_MB = SUMX(Capex,
+    Capex[tCO2e_per_year] * 'ICP'[ICP Value]
+    * (1 - POWER(1.1, -Capex[Life_years])) / 0.1) / 1000000
+Green_NPV_MB = SUM(Capex[NPV_MB]) + [Carbon_PV_MB]
+Green_PI = DIVIDE(SUM(Capex[Investment_MB]) + [Green_NPV_MB],
+                  SUM(Capex[Investment_MB]))</pre>
+<p>ที่ราคา 1,200 บาท ผลที่ควรได้คือ <code>Green_NPV_MB</code> ของโครงการโซลาร์ 3.907 ล้านบาท โครงการ A 6.774 ล้านบาท และโครงการ B 5.565 ล้านบาท และ <code>Green_PI</code> ของโครงการ B (1.464) สูงกว่าโครงการ A (1.452) มาตรวัดใช้ข้อสมมติราคาเงาแบบไม่มีผลทางภาษี ถ้าต้องการกรณี ข ให้คูณ <code>Carbon_PV_MB</code> ด้วย 0.8</p>
+<h3 id="lab3">ระดับที่ 3: เกณฑ์ประเมิน ราคาคาร์บอน ทางเลือก และภาวะจำกัดเงินทุนด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งสอง คำนวณกระแสเงินสดหลังภาษี NPV IRR (วิธีแบ่งครึ่งช่วง) MIRR PI ระยะเวลาคืนทุนและคืนทุนคิดลด NPV ปรับคาร์บอนสองกรณีพร้อมราคาคุ้มทุน ความไวต่อผลประหยัดค่าไฟฟ้า มูลค่าทางเลือกแบ่งระยะ และชุดโครงการที่ดีที่สุดภายใต้วงเงิน 30 ล้านบาท ทั้งแบบไม่รวมและรวมราคาคาร์บอน</p>
+<pre>import csv
+from itertools import combinations
+
+K, TAX, ICP = 0.10, 0.20, 1200      # WACC ภาษี ราคาคาร์บอนภายใน (บาทต่อ tCO2e)
+
+def npv(r, cfs):
+    return sum(cf / (1 + r) ** t for t, cf in enumerate(cfs))
+
+def irr(cfs, lo=-0.9, hi=1.0):       # แบ่งครึ่งช่วงจน NPV = 0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if npv(mid, cfs) &gt; 0 else (lo, mid)
+    return (lo + hi) / 2
+
+def mirr(cfs, r):
+    n = len(cfs) - 1
+    tv = sum(cf * (1 + r) ** (n - t) for t, cf in enumerate(cfs) if cf &gt; 0)
+    return (tv / -cfs[0]) ** (1 / n) - 1
+
+def payback(cfs, r=None):
+    cum = cfs[0]
+    for t in range(1, len(cfs)):
+        cf = cfs[t] if r is None else cfs[t] / (1 + r) ** t
+        if cum + cf &gt;= 0:
+            return t - 1 + -cum / cf
+        cum += cf
+    return None                       # ไม่คืนทุนภายในอายุโครงการ
+
+# 1) กระแสเงินสดหลังภาษีของโครงการโซลาร์จากไฟล์ (ตัวอย่างที่ 10.1)
+rows = list(csv.DictReader(open("SiamFoods_Ch10_Solar_CashFlows_25X4.csv", encoding="utf-8")))
+cfs, tons = [], []
+for r in rows:
+    inv, dnwc = float(r["Investment"]), float(r["NWC_Change"])
+    sav, dep, salv = float(r["Savings_PreTax"]), float(r["Tax_Depreciation"]), float(r["Salvage_PreTax"])
+    cfs.append(-inv - dnwc + sav * (1 - TAX) + dep * TAX + salv * (1 - TAX))  # มูลค่าตามบัญชีปีที่ 5 = 0
+    tons.append(float(r["Carbon_tCO2e"]))
+print("กระแสเงินสด:", [f"{c:,.0f}" for c in cfs])
+n0 = npv(K, cfs)
+print(f"NPV {n0:,.0f} | IRR {irr(cfs):.2%} | MIRR {mirr(cfs, K):.2%} | "
+      f"PI {1 + n0 / -cfs[0]:.4f} | คืนทุน {payback(cfs):.2f} ปี | คืนทุนคิดลด {payback(cfs, K) or 'ไม่คืนทุนภายใน 5 ปี'}")
+
+# 2) มูลค่าปัจจุบันสุทธิที่ปรับด้วยราคาคาร์บอน สองกรณี และราคาคาร์บอนคุ้มทุน (ตัวอย่างที่ 10.7)
+pv_t = npv(K, tons)                   # ตันคาร์บอนคิดลด
+for name, f in [("ก ราคาเงาไม่มีผลทางภาษี", 1.0), ("ข ค่าธรรมเนียมที่หักภาษีได้", 1 - TAX)]:
+    print(f"กรณี{name}: Green NPV {n0 + pv_t * ICP * f:,.0f} | ราคาคุ้มทุน {-n0 / (pv_t * f):,.2f} บาท/tCO2e")
+
+# 3) ความไวของ NPV ต่อผลประหยัดค่าไฟ (ตัวอย่างที่ 10.4)
+for g in (0.9, 1.0, 1.1):
+    c2 = [c + (g - 1) * float(r["Savings_PreTax"]) * (1 - TAX) for c, r in zip(cfs, rows)]
+    print(f"  ผลประหยัด {g:.0%}: NPV {npv(K, c2):,.0f}")
+
+# 4) ทางเลือกแบ่งระยะของโครงการ AI (ตัวอย่างที่ 10.5) หน่วยล้านบาท
+static = 0.5 * 22 + 0.5 * 6 - 15
+strat = -3 + 0.5 * max(22 - 13.2 / (1 + K), 0) + 0.5 * max(6 - 13.2 / (1 + K), 0)
+print(f"AI: NPV ลงทุนรวดเดียว {static:+.2f} | NPV เชิงกลยุทธ์ {strat:+.2f} | มูลค่าทางเลือก {strat - static:.2f} ล้านบาท")
+
+# 5) ภาวะจำกัดเงินทุน 30 ล้านบาท: ทุกชุดเทียบการเลือกตาม PI และเมื่อรวมราคาคาร์บอน (กรณีศึกษาที่ 10.2)
+P = {r["Project"]: r for r in csv.DictReader(open("SiamFoods_Ch10_CapexPortfolio_25X4.csv", encoding="utf-8"))
+     if r["Project"] != "SOLAR"}
+A5 = sum(1 / (1 + K) ** t for t in range(1, 6))
+def best(val):
+    sets = [c for n in range(1, 5) for c in combinations(P, n)
+            if sum(float(P[p]["Investment_MB"]) for p in c) &lt;= 30]
+    c = max(sets, key=lambda c: sum(val(p) for p in c))
+    return "+".join(c), round(sum(val(p) for p in c), 2)
+fin = lambda p: float(P[p]["NPV_MB"])
+grn = lambda p: fin(p) + float(P[p]["tCO2e_per_year"]) * ICP * A5 / 1e6
+print("ชุดที่ดีที่สุด (NPV การเงิน):", best(fin), "| เมื่อรวมราคาคาร์บอน:", best(grn))</pre>
+<div style="break-inside: avoid"><p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>กระแสเงินสด: ['-20,500,000', '4,960,000', '4,960,000', '4,960,000', '4,960,000', '6,660,000']
+NPV -642,131 | IRR 8.81% | MIRR 9.30% | PI 0.9687 | คืนทุน 4.10 ปี | คืนทุนคิดลด ไม่คืนทุนภายใน 5 ปี
+กรณีก ราคาเงาไม่มีผลทางภาษี: Green NPV 3,906,813 | ราคาคุ้มทุน 169.39 บาท/tCO2e
+กรณีข ค่าธรรมเนียมที่หักภาษีได้: Green NPV 2,997,024 | ราคาคุ้มทุน 211.74 บาท/tCO2e
+  ผลประหยัด 90%: NPV -2,219,099
+  ผลประหยัด 100%: NPV -642,131
+  ผลประหยัด 110%: NPV 934,836
+AI: NPV ลงทุนรวดเดียว -1.00 | NPV เชิงกลยุทธ์ +2.00 | มูลค่าทางเลือก 3.00 ล้านบาท
+ชุดที่ดีที่สุด (NPV การเงิน): ('B+C', 8.88) | เมื่อรวมราคาคาร์บอน: ('A+B', 12.34)</pre></div>
+<p>ผลรันตรงกับตารางที่ 10.2 10.3 10.6 และ 10.13 ภาพที่ 10.4 และกรณีศึกษาที่ 10.2 ทุกตัวเลข ผู้เรียนควรทดลองแก้ค่า <code>K</code> เป็น 0.08 แล้วสังเกตว่า IRR ไม่เปลี่ยนแต่ NPV เปลี่ยน และแก้ <code>ICP</code> เป็น 200 เพื่อเทียบกับตารางที่ 10.13</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ข้อมูลโครงการ: เลือกชุดข้อมูลและแก้ข้อสมมติ (2) กระแสเงินสดและเกณฑ์ประเมิน: ตารางรายปี NPV IRR MIRR PI ระยะเวลาคืนทุน คืนทุนคิดลด และ AARR (3) ราคาคาร์บอน: เลื่อนราคา 0 ถึง 3,000 บาท สลับกรณีราคาเงากับกรณีหักภาษีได้ และดูราคาคุ้มทุน (4) ความไวและสถานการณ์: ปรับผลประหยัด ปริมาณคาร์บอน อัตราคิดลด และราคาคาร์บอน (5) ทางเลือกแบ่งระยะ: ต้นไม้การตัดสินใจของโครงการปัญญาประดิษฐ์ (6) ภาวะจำกัดเงินทุน: ทุกชุดโครงการที่ไม่เกินวงเงินเทียบกับการเลือกตาม PI (7) ตรวจสอบภายหลังการลงทุน: ROI RI และ RI แบบค่าเสื่อมราคาเงินงวดรายปี (8) สรุปผลการเรียน: กิจกรรมสามระดับ พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ชุดที่ 1 โครงการโซลาร์รูฟท็อป 2.0 เมกะวัตต์ของ บมจ. สยามฟู้ดส์ตัวอย่าง (ตัวอย่างที่ 10.1 10.2 10.4 และ 10.7) ค่าตั้งต้นให้ NPV −642,131 บาท IRR ร้อยละ 8.81 MIRR ร้อยละ 9.30 และ NPV ปรับคาร์บอน 3,906,813 บาท (กรณี ก) · ชุดที่ 2 หม้อไอน้ำชีวมวลของ บริษัท อาหารโคราชตัวอย่าง จำกัด (ตัวอย่างที่ 10.8) ซึ่งแอปคำนวณด้วยตัวคูณเต็ม จึงได้ NPV −263,822 บาท NPV ปรับคาร์บอน 2,272,070 บาท และราคาคุ้มทุน 104.04 บาท · แท็บที่ 5 ใช้ตัวอย่างที่ 10.5 แท็บที่ 6 ใช้กรณีศึกษาที่ 10.2 และแท็บที่ 7 ใช้กรณีศึกษาที่ 10.3</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 10: Capital Budgeting for Digital and Sustainability Projects</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter develops capital budgeting for the digital and low-carbon investments that Thai firms now face. Using a 2.0 MW rooftop solar proposal and a staged artificial-intelligence inspection project at the fictional Siam Foods Example Public Company Limited, it first identifies after-tax incremental cash flows across the initial outlay, operating years, and termination, including the depreciation tax shield, tax on disposals, working-capital recovery, and inflation consistency. It then compares NPV, IRR, MIRR, the profitability index, payback, discounted payback, and the accounting rate of return, drawing on the survey evidence of Graham and Harvey (2001), and treats mutually exclusive projects and capital rationing. Risk is examined through sensitivity, scenario, and risk-adjusted discount-rate analysis, and managerial flexibility through real options (Myers, 1977; Dixit &amp; Pindyck, 1994; Trigeorgis, 1996). For digital projects the chapter separates cash savings from released capacity and option value. For sustainability projects it proposes, as the authors' synthesis, a carbon-adjusted NPV and break-even carbon price that distinguish a non-taxable shadow price from a tax-deductible charge, interpreted in light of Bento and Gianfrate (2020), IFRS S2 disclosure requirements, a European retail customer's carbon-footprint requirement, and the Thai context of investment promotion incentives, tax depreciation rules, and an emerging carbon price in fuel excise. The chapter closes with the design of post-completion audits and performance measures, showing that the present value of annual EVA equals NPV while its yearly pattern can still discourage long-term investment.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

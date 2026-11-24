@@ -1,0 +1,146 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 17</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 17 โมเดลธุรกิจดิจิทัล สินทรัพย์ไม่มีตัวตน และข้อมูลในฐานะสินทรัพย์</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ มีคอลัมน์ป้ายปีสัญลักษณ์ ได้แก่ <code>SiamFoods_Ch17_MonthlyClub_Cohorts_25X3_25X4.csv</code> (12 รุ่น อายุ 1 ถึง 12 เดือน) <code>SiamFoods_Ch17_MonthlyClub_Monthly_25X3_25X4.csv</code> (สมาชิก MRR และต้นทุนหาสมาชิกรายเดือน) และ <code>SiamFoods_Ch17_CloudBill_Aug25X4.csv</code> (บิลคลาวด์ 7 รายการพร้อมป้ายเจ้าของ) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ตารางรุ่นลูกค้าแบบแถบสี (cohort heat map) และ LTV ด้วย Microsoft Excel</h3>
+<ol>
+<li>ถ้ามีข้อมูลการชำระค่าสมาชิกรายรายการ (คอลัมน์ <code>Customer_ID</code> <code>Cohort_Month</code> <code>Activity_Month</code> <code>MRR_Amount</code>) ใช้สูตร <code>=DATEDIF(Cohort_Month,Activity_Month,"m")</code> หาลำดับเดือนที่ใช้งาน แล้วสร้าง PivotTable ที่วาง <code>Cohort_Month</code> เป็นแถว ลำดับเดือนเป็นคอลัมน์ และแสดงเป็นร้อยละของเดือนแรกของแถว สำหรับไฟล์รุ่นสมาชิกของบท ซึ่งสรุปเป็นตารางแล้ว ให้สร้างแผ่นงาน <code>Retention</code> ที่แต่ละช่องเท่ากับจำนวนสมาชิกหารด้วยสมาชิกใหม่ของรุ่น เช่น <code>=IF(Cohorts!E2="","",Cohorts!E2/Cohorts!$C2)</code> ใส่การจัดรูปแบบตามเงื่อนไข (conditional formatting) แบบแถบสี และตรวจว่ารุ่นกันยายน 25X3 อายุ 12 เดือนเท่ากับร้อยละ 54.67</li>
+<li>สร้างแถวอัตราการยกเลิกตามอายุโดยรวมเฉพาะรุ่นที่มีข้อมูลทั้งสองอายุ เช่น อายุ 1 ไป 2 ใช้แถว 2 ถึง 12 <code>=1-SUM(Cohorts!E2:E12)/SUM(Cohorts!D2:D12)</code> ผลควรใกล้ร้อยละ 12 8 6 และราวร้อยละ 4 ตั้งแต่อายุ 4 เดือน</li>
+<li>สร้างเซลล์คำนวณ <code>LTV = (ARPU*Gross_Margin_Pct)/Monthly_Churn_Rate</code> และ <code>CAC_Payback = CAC/(ARPU*Gross_Margin_Pct)</code> แล้วตรวจกับตัวอย่างที่ 17.2 (96,000 บาท และ 8.0 เดือน) จากนั้นสร้างแผ่นงาน <code>LTV_36</code> ที่มีเดือน 1 ถึง 36 ความน่าจะเป็นที่ยังเป็นสมาชิก และปัจจัยคิดลด ผลรวมของมันท์ลีคลับควรเท่ากับ 13,913 บาทตามตารางที่ 17.6</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แผนภูมิน้ำตกแสดงการกระทบยอด MRR และต้นทุนคลาวด์ด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์รายเดือนเป็นตาราง <code>Monthly</code> และไฟล์บิลคลาวด์เป็นตาราง <code>CloudBill</code> สร้างมาตรวัดตามโค้ดด้านล่าง แล้วแสดงการกระทบยอด MRR รายเดือนด้วยแผนภูมิน้ำตก ซึ่งแสดงยอดต้นงวด รายการเพิ่มลด และยอดปลายงวดเป็นแท่งต่อกัน โดยใช้ตารางที่คลายคอลัมน์ (Unpivot) เมื่อเลือกสิงหาคม 25X4 ผลควรตรงตารางที่ 17.4</li>
+<li>สร้างตัวติดตามต้นทุนคลาวด์ต่อหน่วย (FinOps unit cost tracker) ที่เทียบต้นทุนจริงกับงบประมาณยืดหยุ่นตามปริมาณงาน และตารางปันส่วนบิลคลาวด์ที่แสดงต้นทุนไม่มีป้ายแยก ผลควรตรงตารางที่ 17.13</li>
+</ol>
+<pre>MRR_Begin = CALCULATE(SUM(Monthly[MRR_End]), PREVIOUSMONTH('Date'[Date]))
+New_MRR = SUM(Monthly[New_Subs]) * 2500
+Churned_MRR = SUM(Monthly[Churned_Subs]) * 2500
+GRR = DIVIDE([MRR_Begin] - [Churned_MRR] - SUM(Monthly[Contraction_MRR]), [MRR_Begin])
+NRR = [GRR] + DIVIDE(SUM(Monthly[Expansion_MRR]), [MRR_Begin])
+CAC_Full = DIVIDE(SUM(Monthly[Media_Spend]) + SUM(Monthly[First_Box_Discount])
+           + SUM(Monthly[Team_FreeApp_Cost]), SUM(Monthly[New_Subs]))
+Tag_Coverage = 1 - DIVIDE(CALCULATE(SUM(CloudBill[Cost_THB]), CloudBill[Cost_Type] = "untagged"),
+           SUM(CloudBill[Cost_THB]))</pre>
+<p>มาตรวัด <code>MRR_Begin</code> ต้องการตารางวันที่ที่เชื่อมกับคอลัมน์วันที่สิ้นเดือนซึ่งผู้เรียนเพิ่มจาก <code>Month_Index</code> ถ้าเลือกทั้งปี <code>CAC_Full</code> ควรให้ 3,400 บาท และ <code>Tag_Coverage</code> ควรให้ร้อยละ 87.51</p>
+<h3 id="lab3">ระดับที่ 3: ตัวชี้วัดธุรกิจสมาชิก ผลต่างต้นทุนคลาวด์ และ EVI ด้วย Python</h3>
+<p>โค้ดต่อไปนี้คำนวณตัวอย่างที่ 17.2 17.4 และ 17.5 แล้วอ่านไฟล์ข้อมูลสามไฟล์ของมันท์ลีคลับ ประมาณอัตราการยกเลิกตามอายุ คำนวณ LTV จากเส้นโค้งการอยู่รอด เทียบกับอัตราเฉลี่ยรวม สร้างการกระทบยอด MRR คำนวณ CAC สองแบบ และปันส่วนบิลคลาวด์ตามนโยบายในตัวอย่างที่ 17.3 ผู้เรียนรันบน Google Colab หรือเครื่องของตนได้</p>
+<pre># ปฏิบัติการระดับที่ 3 บทที่ 17: ตัวชี้วัดธุรกิจสมาชิก ผลต่างต้นทุนคลาวด์ EVI รุ่นสมาชิก และการปันส่วนบิลคลาวด์
+import pandas as pd
+
+# 0) ตัวอย่าง SmartKitchen Cloud: การกระทบยอด MRR NRR LTV CAC และ Rule of 40
+mrr_start, new_mrr, exp_mrr, con_mrr, churn_mrr = 3_000_000, 360_000, 180_000, 30_000, 75_000
+mrr_end = mrr_start + new_mrr + exp_mrr - con_mrr - churn_mrr
+nrr = (mrr_start + exp_mrr - con_mrr - churn_mrr) / mrr_start
+arpu, gm_pct, logo_churn, d = 3_000.0, 0.80, 0.025, 0.010
+cac = 2_304_000 / 120
+gm = arpu * gm_pct                       # กำไรขั้นต้นต่อร้านต่อเดือน
+ltv, ltv_d = gm / logo_churn, gm / (logo_churn + d)
+print(f"SmartKitchen: MRR ปลายเดือน {mrr_end:,.0f} | NRR {nrr:.2%} | CAC {cac:,.0f}")
+print(f"  LTV {ltv:,.0f} ({ltv/cac:.2f} เท่า) | LTV คิดลด {ltv_d:,.2f} ({ltv_d/cac:.2f} เท่า) | คืนทุน {cac/gm:.1f} เดือน | Rule of 40 = {52.0 - 8.0:.1f}%")
+
+# 0.1) ตัวอย่างผลต่างต้นทุนคลาวด์
+sq = 250_000 * 0.04; sp, aq, ap = 45.0, 13_000.0, 52.0
+print(f"ผลต่างอัตรา {(ap - sp) * aq:,.0f} U | ผลต่างปริมาณ {(aq - sq) * sp:,.0f} U | รวม {aq * ap - sq * sp:,.0f} U")
+
+# 0.2) ตัวอย่าง EVI ของข้อมูลและแบบจำลองพยากรณ์ (อัตราคิดลดร้อยละ 10 ต่อปี 3 ปี)
+pvifa = sum(1 / 1.10 ** t for t in range(1, 4))
+net = 4.20 - (2_000_000 * 0.35 / 1e6 + 0.80)
+print(f"PVIFA {pvifa:.4f} | กระแสเงินสดสุทธิต่อปี {net:.2f} ล้านบาท | EVI สุทธิ {net * pvifa - 4.50:+.3f} ล้านบาท")
+
+
+coh = pd.read_csv('SiamFoods_Ch17_MonthlyClub_Cohorts_25X3_25X4.csv')
+mon = pd.read_csv('SiamFoods_Ch17_MonthlyClub_Monthly_25X3_25X4.csv')
+bill = pd.read_csv('SiamFoods_Ch17_CloudBill_Aug25X4.csv')
+# 1) มันท์ลีคลับ: ค่าสมาชิก กำไรส่วนเกินช่วงทดลอง และอัตราคิดลดต่อเดือน
+ARPU, CM, D = 2500, 950, 0.01
+
+# 1.1) อัตราการคงอยู่ตามอายุ (รวมทุกรุ่น) และอัตราการยกเลิกตามอายุ
+ages = [f'Age_{a}' for a in range(1, 13)]
+haz = []
+for a in range(1, 12):
+    both = coh[[ages[a - 1], ages[a]]].dropna()          # รุ่นที่สังเกตได้ทั้งอายุ a และ a+1
+    haz.append(1 - both[ages[a]].sum() / both[ages[a - 1]].sum())
+print('อัตราการยกเลิกตามอายุ (ปลายเดือนที่ 1-6):', [round(float(h), 4) for h in haz[:6]])
+tail = sum(haz[3:]) / len(haz[3:])                         # อายุ 4 เดือนขึ้นไปใช้ค่าเฉลี่ย
+print(f'อัตราการยกเลิกระยะยาว (อายุ 4-11 เดือน) = {tail:.4f}')
+
+# 2) LTV คิดลดจากเส้นโค้งการอยู่รอด เทียบอัตราการยกเลิกคงที่
+def ltv(h_list, h_tail, horizon=None):
+    v, s, t = 0.0, 1.0, 1
+    while t &lt;= (horizon or 3000):
+        v += s * CM / (1 + D) ** t
+        s *= 1 - (h_list[t - 1] if t - 1 &lt; 3 else h_tail)
+        t += 1
+    return v
+print(f'LTV คิดลด จากเส้นโค้งการอยู่รอด (ไม่จำกัดอายุ) = {ltv(haz, tail):,.0f} บาท')
+print(f'LTV คิดลด จากเส้นโค้งการอยู่รอด (36 เดือน)     = {ltv(haz, tail, 36):,.0f} บาท')
+blend = mon.Churned_Subs[1:].sum() / mon.Active_End[:-1].sum()
+print(f'อัตราการยกเลิกเฉลี่ยรวม 11 เดือน = {blend:.4f} → LTV คิดลด = {CM / (blend + D):,.0f} บาท')
+
+# 3) การกระทบยอด MRR เดือนล่าสุด
+b, e = mon.iloc[-2], mon.iloc[-1]
+new, churn = e.New_Subs * ARPU, e.Churned_Subs * ARPU
+end = b.MRR_End + new - churn + e.Expansion_MRR - e.Contraction_MRR
+assert end == e.MRR_End
+grr = (b.MRR_End - churn - e.Contraction_MRR) / b.MRR_End
+nrr = grr + e.Expansion_MRR / b.MRR_End
+print(f'MRR ต้นเดือน {b.MRR_End:,.0f} + ใหม่ {new:,.0f} - ยกเลิก {churn:,.0f} + ขยาย {e.Expansion_MRR:,.0f} - หด {e.Contraction_MRR:,.0f} = {end:,.0f}')
+print(f'GRR = {grr:.2%} · NRR = {nrr:.2%}')
+
+# 4) CAC เฉพาะค่าสื่อ และ CAC รวมทุกต้นทุน
+cac_media = mon.Media_Spend.sum() / mon.New_Subs.sum()
+cac_full = (mon.Media_Spend + mon.First_Box_Discount + mon.Team_FreeApp_Cost).sum() / mon.New_Subs.sum()
+l36 = ltv(haz, tail, 36)
+print(f'CAC ค่าสื่อ = {cac_media:,.0f} · CAC รวม = {cac_full:,.0f} · LTV(36) ต่อ CAC รวม = {l36 / cac_full:.2f} เท่า')
+
+# 5) ปันส่วนบิลคลาวด์ ส.ค. 25X4 (ส่วนที่ไม่มีป้ายแสดงแยก ไม่ปันส่วน)
+direct = bill[bill.Cost_Type == 'direct'].groupby('Key').Cost_THB.sum()
+shared = bill.loc[bill.Cost_Type == 'shared_proportional', 'Cost_THB'].sum()
+dw = bill.loc[bill.Cost_Type == 'shared_usage', 'Cost_THB'].sum()
+dw_key = pd.Series({'mc': 0.40, 'fpa': 0.35, 'iot': 0.25})       # สัดส่วนชั่วโมงสืบค้นข้อมูล
+show = direct + shared * direct / direct.sum() + dw * dw_key
+show['untagged'] = bill.loc[bill.Cost_Type == 'untagged', 'Cost_THB'].sum()
+print(show.round(0).to_string())
+subs = (b.Active_End + e.Active_End) / 2
+print(f'ต้นทุนคลาวด์มันท์ลีคลับต่อสมาชิก = {show["mc"] / subs:.2f} บาท · สัดส่วนติดป้าย = {1 - show["untagged"] / bill.Cost_THB.sum():.2%}')</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>SmartKitchen: MRR ปลายเดือน 3,435,000 | NRR 102.50% | CAC 19,200
+  LTV 96,000 (5.00 เท่า) | LTV คิดลด 68,571.43 (3.57 เท่า) | คืนทุน 8.0 เดือน | Rule of 40 = 44.0%
+ผลต่างอัตรา 91,000 U | ผลต่างปริมาณ 135,000 U | รวม 226,000 U
+PVIFA 2.4869 | กระแสเงินสดสุทธิต่อปี 2.70 ล้านบาท | EVI สุทธิ +2.215 ล้านบาท
+อัตราการยกเลิกตามอายุ (ปลายเดือนที่ 1-6): [0.1198, 0.08, 0.0604, 0.0391, 0.0425, 0.0384]
+อัตราการยกเลิกระยะยาว (อายุ 4-11 เดือน) = 0.0408
+LTV คิดลด จากเส้นโค้งการอยู่รอด (ไม่จำกัดอายุ) = 16,323 บาท
+LTV คิดลด จากเส้นโค้งการอยู่รอด (36 เดือน)     = 13,805 บาท
+อัตราการยกเลิกเฉลี่ยรวม 11 เดือน = 0.0694 → LTV คิดลด = 11,958 บาท
+MRR ต้นเดือน 4,687,500 + ใหม่ 850,000 - ยกเลิก 290,000 + ขยาย 30,000 - หด 18,000 = 5,259,500
+GRR = 93.43% · NRR = 94.07%
+CAC ค่าสื่อ = 2,400 · CAC รวม = 3,400 · LTV(36) ต่อ CAC รวม = 4.06 เท่า
+Key
+fpa         81750.0
+iot         49750.0
+mc          92800.0
+untagged    32000.0
+ต้นทุนคลาวด์มันท์ลีคลับต่อสมาชิก = 46.70 บาท · สัดส่วนติดป้าย = 87.51%</pre>
+<p>ผลรันตรงกับตัวอย่างที่ 17.2 17.4 17.5 และตารางที่ 17.4 17.7 17.13 ทุกตัวเลข ส่วน LTV จากเส้นโค้งการอยู่รอดที่ประมาณจากข้อมูลจริง (16,323 และ 13,805 บาท) ต่างจากตารางที่ 17.6 (16,541 และ 13,913 บาท) เล็กน้อย เพราะโค้ดประมาณอัตราการยกเลิกจากจำนวนสมาชิกที่ปัดเป็นจำนวนเต็มแล้ว (เช่น ร้อยละ 11.98 แทน 12) และใช้ค่าเฉลี่ยอายุ 4 ถึง 11 เดือนเป็นอัตราระยะยาว (ร้อยละ 4.08) ผู้เรียนควรทดลอง (1) ใช้อายุ 6 ถึง 11 เดือนเป็นอัตราระยะยาว (2) เปลี่ยนสัดส่วนชั่วโมงสืบค้นของคลังข้อมูลเป็นร้อยละ 50 30 และ 20 และ (3) หาปริมาณคำขอที่ทำให้ EVI สุทธิเท่ากับศูนย์</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) เศรษฐศาสตร์แพลตฟอร์ม (2) ตัวชี้วัดซอฟต์แวร์บริการ (3) รุ่นสมาชิกและ LTV (4) FinOps (5) จุดตัดสินใจ (6) ข้อมูลและแบบจำลองปัญญาประดิษฐ์ (7) สรุปผลการเรียน พร้อมกิจกรรมสามระดับ การพิมพ์เป็น PDF และการดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตัวอย่างที่ 17.2 (MRR ปลายเดือน 3,435,000 บาท LTV 96,000 บาท) ตัวอย่างที่ 17.4 (ผลต่างรวม 226,000 บาท) ตัวอย่างที่ 17.5 (EVI สุทธิ 2.215 ล้านบาท) กรณีศึกษาที่ 17.1 (CM2 −40 บาทต่อคำสั่งซื้อ) ตารางที่ 17.6 (LTV จำกัด 36 เดือน 13,913 บาท) ตารางที่ 17.7 (CAC รวม 3,400 บาท) ตารางที่ 17.13 (มันท์ลีคลับ 92,800 บาท) ตารางที่ 17.16 (คะแนน 3.65) และตารางที่ 17.19 (สินทรัพย์ 2,520,000 บาท)</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 17: Digital Business Models, Intangibles and Data as an Asset</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that digital businesses create value through multi-period customer relationships, two-sided networks and accumulated data, much of which financial accounting expenses immediately or never recognises. Using the fictional Siam Foods Example Public Company Limited, its B2B ordering platform, its kitchen-management SaaS and the twelve-month trial of a meal subscription continued from Chapter 8, the chapter builds on earlier formulas rather than repeating them. It separates gross merchandise value from net platform revenue under TFRS 15 and two-sided market theory; analyses MRR bridges, revenue retention, LTV, CAC payback and the Rule of 40; and shows with cohort survival curves that blended churn of a young customer base understates lifetime value while uncapped models rely on unobserved months. A three-tier contribution margin hierarchy locates losses in small subsidised orders. The FinOps definition (2024) and framework (2025) are applied to tagging, showback and rate versus usage variances, and stage-gate reviews with must-meet thresholds support a conditional, phased scale-up. Finally, the chapter values data with cost, market and economic value models, maps AI lifecycle costs, and explains TAS 38 recognition of development costs and SaaS configuration under the IFRS Interpretations Committee agenda decisions, proposing a management data asset register.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

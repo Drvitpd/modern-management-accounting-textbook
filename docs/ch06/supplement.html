@@ -1,0 +1,136 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 6</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 6 ต้นทุนผันแปร ต้นทุนเต็ม กำลังการผลิต และการบัญชีแบบลีน</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง สามไฟล์ ซึ่งเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ 25X2 ได้แก่ <code>SiamFoods_Ch06_Quarterly_25X2.csv</code> (ปริมาณผลิต ปริมาณขาย และพารามิเตอร์ต้นทุนรายไตรมาส 3 แถว ตรงกับตารางที่ 6.3) <code>SiamFoods_Ch06_ValueStream_Weekly_25X2.csv</code> (ข้อมูลรายสัปดาห์ของสายธารคุณค่า สัปดาห์ที่ 14 ถึง 39 จำนวน 26 แถว คอลัมน์ <code>Revenue</code> <code>Material_Purchased</code> <code>Conversion_Cost</code> <code>Units_Produced</code> และ <code>Units_Sold</code> ซึ่งรวมรายไตรมาสแล้วตรงกับตารางที่ 6.7) และ <code>SiamFoods_Ch06_TOC_Products_25X2.csv</code> (สินค้า 3 ชนิดของกรณีศึกษาที่ 6.2) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: แบบจำลองกระทบยอดกำไรสามวิธีด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างตารางพารามิเตอร์ในช่วง <code>B2:B8</code> ได้แก่ ราคาขาย <code>B2</code> (200) วัตถุดิบทางตรง <code>B3</code> (75) ค่าแรงและโสหุ้ยผันแปร <code>B4</code> (35) ค่าใช้จ่ายขายผันแปร <code>B5</code> (10) โสหุ้ยการผลิตคงที่ต่อไตรมาส <code>B6</code> (4,500,000) กำลังการผลิตปกติ <code>B7</code> (100,000) และค่าใช้จ่ายขายและบริหารคงที่ <code>B8</code> (2,000,000)</li>
+<li>นำเข้าไฟล์รายไตรมาสไว้ในแผ่นงานใหม่ ให้ปริมาณผลิตอยู่แถว 11 และปริมาณขายอยู่แถว 12 คอลัมน์ C ถึง E แล้วคำนวณสินค้าปลายงวดในแถว 13 ด้วย <code>=B13+C11-C12</code> (ใส่ 0 ใน <code>B13</code> เป็นสินค้าต้นไตรมาสที่ 1)</li>
+<li>คำนวณกำไรวิธีต้นทุนผันแปร <code>=C12*($B$2-$B$3-$B$4-$B$5)-$B$6-$B$8</code> และกำไรวิธีต้นทุนเต็มแบบต้นทุนปกติ <code>=C14+(C13-B13)*($B$6/$B$7)</code> (เมื่อแถว 14 คือกำไรวิธีต้นทุนผันแปร)</li>
+<li>คำนวณกำไรตามมาตรฐานการบัญชี ฉบับที่ 2 โดยหาอัตราโสหุ้ยต่อหน่วยของไตรมาส <code>=$B$6/MAX(C11,$B$7)</code> แล้วใช้สมการรูปทั่วไป (โสหุ้ยในสินค้าปลายงวดลบต้นงวด) และกำไรวิธีต้นทุนปริมาณงานผ่านระบบ <code>=C14-(C13-B13)*$B$4</code></li>
+<li>สร้างแถวตรวจสอบ <code>=ROUND(SUM(C15:E15)-SUM(C14:E14),0)=0</code> เพื่อยืนยันว่ากำไรรวมสามไตรมาสเท่ากันทุกวิธี การตรวจนี้ใช้ได้เฉพาะเมื่อสินค้าคงเหลือปลายไตรมาสที่ 3 เป็นศูนย์ (เท่ากับต้นไตรมาสที่ 1) จากนั้นทดลองเปลี่ยนปริมาณผลิตไตรมาสที่ 2 เป็น 140,000 กล่อง สังเกตผลต่อแต่ละวิธี และสังเกตว่าแถวตรวจสอบเปลี่ยนเป็น FALSE เพราะสินค้าปลายไตรมาสที่ 3 ไม่เป็นศูนย์</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดตารางคะแนนแบบลีนด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์รายสัปดาห์เป็นตาราง <code>ValueStream</code> และไฟล์รายไตรมาสเป็นตาราง <code>Quarterly</code> สร้างความสัมพันธ์ด้วยคอลัมน์ <code>Quarter</code></li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง ชื่อตารางและคอลัมน์ตรงกับไฟล์ข้อมูล</li>
+<li>วางมาตรวัด <code>VS_Profit</code> และ <code>Deferred_FMOH</code> คู่กันในแผนภูมิรายไตรมาส เพื่อให้เห็นว่ากำไรตามวิธีต้นทุนเต็มที่สูงในไตรมาสที่ 2 มาพร้อมกำไรของสายที่ติดลบ</li>
+</ol>
+<pre>FMOH_Rate = DIVIDE(SUM(Quarterly[Fixed_MOH]),
+                   SUM(Quarterly[Normal_Capacity]))
+Inv_Change_Units = SUM(ValueStream[Units_Produced])
+                   - SUM(ValueStream[Units_Sold])
+-- โสหุ้ยคงที่ที่เลื่อนไปอยู่ในสินค้า (บวก = ต้นทุนเต็มสูงกว่า)
+Deferred_FMOH = [Inv_Change_Units] * [FMOH_Rate]
+VS_Profit = SUM(ValueStream[Revenue])
+            - SUM(ValueStream[Material_Purchased])
+            - SUM(ValueStream[Conversion_Cost])</pre>
+<p>มาตรวัด <code>FMOH_Rate</code> ให้ผลถูกต้องเมื่อกรองทีละไตรมาส เพราะแต่ละไตรมาสมีหนึ่งแถว ถ้าแสดงรวมหลายไตรมาส ผลหารของผลรวมยังเท่ากับ 45 บาทเพราะพารามิเตอร์เท่ากันทุกไตรมาส ผลที่ควรได้คือ <code>VS_Profit</code> ไตรมาสที่ 2 เท่ากับ −1,250,000 บาท ไตรมาสที่ 3 เท่ากับ 4,650,000 บาท และ <code>Deferred_FMOH</code> เท่ากับ 1,125,000 และ −1,125,000 บาท</p>
+<h3 id="lab3">ระดับที่ 3: งบกำไรขาดทุนสามวิธี ต้นทุนสายธารคุณค่า และการจัดลำดับตามทฤษฎีข้อจำกัดด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งสาม คำนวณกำไรสี่แบบ (ต้นทุนผันแปร ต้นทุนเต็มแบบต้นทุนปกติ ต้นทุนเต็มตามมาตรฐานการบัญชี ฉบับที่ 2 ด้วยชั้นสินค้าเข้าก่อนออกก่อน และต้นทุนปริมาณงานผ่านระบบ) กำไรของสายธารคุณค่าจากข้อมูลรายสัปดาห์ และจัดลำดับการผลิตตามทฤษฎีข้อจำกัด</p>
+<pre>import pandas as pd
+
+q = pd.read_csv("SiamFoods_Ch06_Quarterly_25X2.csv")
+p = q.iloc[0]                          # พารามิเตอร์เท่ากันทุกไตรมาส
+VPC = p.DM_per_Unit + p.DL_VMOH_per_Unit          # 110 บาท
+RATE = p.Fixed_MOH / p.Normal_Capacity           # 45 บาท
+
+
+# 1. กำไรสามวิธี (พันบาท) · ต้นทุนเต็มแบบต้นทุนปกติและตาม TAS 2
+def profits(df):
+    # layers = ชั้นสินค้าแบบ FIFO [หน่วย, โสหุ้ยคงที่ต่อหน่วย]
+    out, beg_u, layers = [], 0, []
+    for _, r in df.iterrows():
+        prod, sold = r.Units_Produced, r.Units_Sold
+        cm = sold * (r.Price - VPC - r.Var_Selling_per_Unit)
+        vc = cm - r.Fixed_MOH - r.Fixed_SGA
+        end_u = beg_u + prod - sold
+        ac = vc + (end_u - beg_u) * RATE           # สูตรลัด อัตราคงที่
+        tc = vc - (end_u - beg_u) * r.DL_VMOH_per_Unit
+        # TAS 2 ย่อหน้า 13: ผลิตสูงผิดปกติ ใช้ปริมาณผลิตจริงเป็นตัวหาร
+        rate_t = r.Fixed_MOH / max(prod, r.Normal_Capacity)
+        fix_beg = sum(u * f for u, f in layers)
+        layers.append([prod, rate_t])
+        need = sold
+        while need &gt; 0:
+            take = min(need, layers[0][0])
+            layers[0][0] -= take
+            need -= take
+            if layers[0][0] == 0:
+                layers.pop(0)
+        fix_end = sum(u * f for u, f in layers)
+        tas2 = vc + fix_end - fix_beg
+        out.append(dict(Quarter=r.Quarter, VC=vc / 1e3, AC_normal=ac / 1e3,
+                        AC_TAS2=tas2 / 1e3, TC=tc / 1e3))
+        beg_u = end_u
+    return pd.DataFrame(out).set_index("Quarter")
+
+
+res = profits(q)
+print(res.to_string())
+print("รวม 3 ไตรมาส:", res.sum().round(1).to_dict())
+
+# 2. กำไรสายธารคุณค่าจากข้อมูลรายสัปดาห์ (พันบาท)
+w = pd.read_csv("SiamFoods_Ch06_ValueStream_Weekly_25X2.csv")
+w["VS_Profit"] = w.Revenue - w.Material_Purchased - w.Conversion_Cost
+vs = w.groupby("Quarter")[["Revenue", "Material_Purchased",
+                           "Conversion_Cost", "VS_Profit"]].sum() / 1e3
+print(vs.to_string())
+
+
+# 3. จัดลำดับการผลิตตามทฤษฎีข้อจำกัด (throughput ต่อนาทีคอขวด)
+def toc_mix(df, minutes):
+    d = df.copy()
+    d["T_unit"] = d.Price - d.DM
+    d["T_per_min"] = d.T_unit / d.Seal_Min
+    d = d.sort_values("T_per_min", ascending=False)
+    plan = []
+    for _, r in d.iterrows():
+        units = int(min(r.Demand_Week, minutes // r.Seal_Min))
+        minutes -= units * r.Seal_Min
+        plan.append((r.Product, r.T_per_min, units, units * r.T_unit))
+    cols = ["Product", "T_per_min", "Units", "Throughput"]
+    return pd.DataFrame(plan, columns=cols)
+
+
+prod = pd.read_csv("SiamFoods_Ch06_TOC_Products_25X2.csv")
+mix = toc_mix(prod, 6000)
+print(mix.to_string(index=False))
+print("throughput รวม =", f"{mix.Throughput.sum():,.0f}", "บาทต่อสัปดาห์")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>             VC  AC_normal  AC_TAS2      TC
+Quarter                                    
+Q1       1500.0     1500.0   1500.0  1500.0
+Q2       1500.0     2625.0   2400.0   625.0
+Q3       1900.0      775.0   1000.0  2775.0
+รวม 3 ไตรมาส: {'VC': 4900.0, 'AC_normal': 4900.0, 'AC_TAS2': 4900.0, 'TC': 4900.0}
+         Revenue  Material_Purchased  Conversion_Cost  VS_Profit
+Quarter                                                         
+Q2       20000.0              9375.0          11875.0    -1250.0
+Q3       21000.0              6000.0          10350.0     4650.0
+Product  T_per_min  Units  Throughput
+     P1       40.0   2000      120000
+     P2       32.0   1200       96000
+     P3       30.0      0           0
+throughput รวม = 216,000 บาทต่อสัปดาห์</pre>
+<p>ผลรันตรงกับตารางที่ 6.3 6.4 และ 6.7 และกรณีศึกษาที่ 6.2 ทุกตัวเลข กำไรรวมสามไตรมาสของทุกวิธีเท่ากับ 4,900 พันบาท ผู้เรียนควรทดลองแก้ไฟล์รายไตรมาสให้ไตรมาสที่ 2 ผลิต 140,000 กล่อง แล้วเทียบผลกับแอปข้อ 1 และทดลองเพิ่มนาทีคอขวดในฟังก์ชัน <code>toc_mix</code> เป็น 6,900 นาที เพื่อตรวจคำตอบอัตนัยข้อ 3</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ข้อมูลตั้งต้น: เลือกชุดข้อมูลและแก้พารามิเตอร์ (2) งบกำไรขาดทุนสามวิธี: สลับต้นทุนเต็มแบบต้นทุนปกติกับตามมาตรฐานการบัญชี ฉบับที่ 2 ย่อหน้า 13 (3) ฝึกกระทบยอด: ตรวจคำตอบทันทีและแยกความผิดด้านขนาดกับด้านทิศทาง (4) แรงจูงใจผลิตเกินและ TAS 2: เลื่อนปริมาณผลิตไตรมาสที่ 2 (5) ระดับกำลังการผลิต: เทียบตัวหารสี่ระดับ (6) ลีนและทฤษฎีข้อจำกัด: ตารางคะแนนและการจัดลำดับการผลิต (7) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ชุดที่ 1 สายอาหารทะเลชุบเกล็ดขนมปังของ บมจ. สยามฟู้ดส์ตัวอย่าง (ตารางที่ 6.3 6.4 6.6 6.7 และกรณีศึกษาที่ 6.2) ค่าตั้งต้นให้กำไรวิธีต้นทุนผันแปร 1,500 · 1,500 · 1,900 พันบาท ต้นทุนเต็มแบบต้นทุนปกติ 1,500 · 2,625 · 775 พันบาท และตามมาตรฐานการบัญชี ฉบับที่ 2 1,500 · 2,400 · 1,000 พันบาท · ชุดที่ 2 บริษัท สยามออโต้พาร์ทตัวอย่าง จำกัด ในกรณีศึกษาที่ 6.1 (หน่วยงวดเป็นเดือน)</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 6: Variable and Absorption Costing, Capacity and Lean Accounting</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter examines how the treatment of fixed manufacturing overhead and the choice of capacity denominator shape reported profit, managerial incentives, and the transition to lean operations. Using three quarters of data for a product line of the fictional Siam Foods Example Public Company Limited, it prepares income statements under variable, absorption, and throughput costing and derives the general and short-cut profit reconciliation equations. The chapter distinguishes an internal normal-costing report from a version consistent with Thai Accounting Standard No. 2 (TAS 2, para. 13), which prohibits higher unit overhead in low-output periods and requires lower unit overhead in abnormally high-output periods; overproduction still raises TAS 2 profit, although by less than under internal normal costing. Drawing on Roychowdhury (2006), it analyses overproduction as real earnings management to avoid reporting losses and evaluates governance safeguards. It compares theoretical, practical, normal, and master-budget capacity, explains the downward demand spiral, and reports the cost of unused capacity for internal use only. Goldratt and Cox's theory of constraints is applied to product-mix decisions per bottleneck minute, and value stream costing with a three-dimensional lean box score (Maskell et al., 2011; Fullerton et al., 2013, 2014) reveals a value stream loss in the high-profit quarter and a strong gain in the inventory-reduction quarter. A Thai Tier-2 automotive supplier facing COVID-19 demand shocks and the electric vehicle transition, and a European packaging case, extend the analysis.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

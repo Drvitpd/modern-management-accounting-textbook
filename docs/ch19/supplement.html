@@ -1,0 +1,109 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 19</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 19 ธรรมาภิบาลปัญญาประดิษฐ์ จริยธรรม และนักบัญชีบริหารในฐานะหุ้นส่วนทางธุรกิจ</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลสี่ไฟล์ของบทนี้ ได้แก่ SiamFoods_Ch19_BoardPack_Crossref_25X4.csv (ตัวเลขจากบทที่ 1, 7 และ 10 ถึง 18 จำนวน 73 รายการ พร้อมบทที่มาและสถานะ) SiamFoods_Ch19_HR_Selection_25X4.csv SiamFoods_Ch19_AI_Register_25X4.csv และ SiamFoods_Ch19_Copilot_Usage_25X4.csv ทุกไฟล์มีคอลัมน์ป้ายปีสัญลักษณ์ และเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างขึ้น</p>
+<h3 id="lab1">ระดับที่ 1: ตารางตรวจความเป็นธรรม ต้นทุนโทเคน และตัวเลขข้ามบทด้วย Microsoft Excel</h3>
+<ol>
+<li>นำเข้าไฟล์ HR_Selection แล้วเพิ่มคอลัมน์อัตราการคัดเลือก =E2/D2 คำนวณ DIR ด้วย =MIN(F2:F3)/MAX(F2:F3) ตรวจว่าได้ 0.68</li>
+<li>สร้างตารางความถี่ที่คาดหมายของตาราง 2 × 2 แล้วใช้ =CHISQ.TEST(ช่วงค่าจริง, ช่วงค่าคาดหมาย) ตรวจว่าค่า p ประมาณ 0.0037 ทำสีแดงเมื่อ DIR ต่ำกว่า 0.80 และค่า p ต่ำกว่า 0.05 พร้อมกัน</li>
+<li>นำเข้าไฟล์ Copilot_Usage คำนวณต้นทุนโทเคน =B2*(C2*100+D2*300)/1000000 ตรวจว่าเดือนตุลาคม 25X4 ได้ 5,040 บาท แล้วคำนวณอัตราข้อผิดพลาด =F2/E2</li>
+<li>นำเข้าไฟล์ BoardPack_Crossref ใช้ XLOOKUP ดึงค่าขอบเขตที่ 1 ขอบเขตที่ 2 และยอดรวม แล้วเขียนสูตรกระทบยอดที่แสดง "ผ่าน" หรือ "ไม่ผ่าน" และกรองแถวที่ Status เท่ากับ pending เพื่อทำหมายเหตุ † ในชุดรายงาน</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดชุดรายงานต่อคณะกรรมการด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ BoardPack_Crossref และ AI_Register สร้างหน้ารายงานหนึ่งหน้าขนาดกระดาษ A4 แนวนอน</li>
+<li>สร้างการ์ดตัวชี้วัด 6 ใบจากคอลัมน์ Value โดยใช้ตัวกรอง Key เช่น sales25x3 gm25x3 scope12 readiness_now club_ltvcac np_impair และใส่บทที่มาในคำบรรยายการ์ด</li>
+<li>สร้างหน่วยวัด DAX สำหรับเครื่องหมาย † เช่น <code>Flag = IF(SELECTEDVALUE(Crossref[Status]) = "pending", " †", "")</code> แล้วต่อท้ายชื่อการ์ด</li>
+<li>สร้างแผนภูมิแท่งจำนวนแบบจำลองแยกตามระดับความเสี่ยงจากทะเบียน และตารางวาระขออนุมัติตามตารางที่ 19.13</li>
+<li>ทดสอบกับผู้อ่านหนึ่งคนว่าอ่านหน้าแดชบอร์ดแล้วบอกได้ภายในหนึ่งนาทีหรือไม่ว่าคณะกรรมการต้องตัดสินใจเรื่องใด</li>
+</ol>
+<h3 id="lab3">ระดับที่ 3: ตรวจตัวเลข ความเป็นธรรม และทะเบียนแบบจำลองด้วย Python</h3>
+<p>สคริปต์ต่อไปนี้ใช้ไลบรารี pandas และ scipy ทำงานห้าส่วน ได้แก่ กระทบยอดตัวเลขข้ามบท คำนวณ DIR และการทดสอบไคสแควร์ คำนวณต้นทุนโทเคนรายเดือน จัดระดับความเสี่ยงของแบบจำลองตามเกณฑ์ในหัวข้อ 19.2.1 และคำนวณงบลงทุนที่เหมาะสมตามตัวอย่างที่ 19.4</p>
+<pre># ปฏิบัติการระดับที่ 3 บทที่ 19: ตรวจตัวเลขข้ามบท ความเป็นธรรม ต้นทุนโทเคน และระดับความเสี่ยงของแบบจำลอง
+import math
+import pandas as pd
+from scipy.stats import chi2_contingency
+
+# 1) ตัวเลขข้ามบทสำหรับชุดรายงานต่อคณะกรรมการ (ตารางที่ 19.12)
+x = pd.read_csv('SiamFoods_Ch19_BoardPack_Crossref_25X4.csv').set_index('Key')['Value']
+checks = {
+    'ขอบเขต 1+2 = รวม': x['scope1'] + x['scope2'] == x['scope12'],
+    'LTV/CAC ตรงกับ LTV ÷ CAC': round(x['club_ltv'] / x['club_cac'], 2) == x['club_ltvcac'],
+    'งบคงที่ + ผลต่าง = กำไรจริงไตรมาส 1': x['q1_static'] + 199_700 == x['q1_profit'],
+    'สัดส่วนเวลา FP&amp;A รวมร้อยละ 100': x['fpa_data'] + x['fpa_ctrl'] + x['fpa_anal'] == 100,
+}
+for k, ok in checks.items():
+    print(f'{k:&lt;38}', 'ผ่าน' if ok else 'ไม่ผ่าน')
+pending = pd.read_csv('SiamFoods_Ch19_BoardPack_Crossref_25X4.csv').query('Status == "pending"')['Key'].tolist()
+print('ค่าที่รอยืนยัน:', ', '.join(pending) if pending else 'ไม่มี')
+
+# 2) ความเป็นธรรมของแบบจำลองคัดเลือกพนักงาน (ตัวอย่างที่ 19.2)
+hr = pd.read_csv('SiamFoods_Ch19_HR_Selection_25X4.csv').set_index('Group')
+rate = hr['Selected'] / hr['Eligible']
+dir_ = rate.min() / rate.max()
+tab = [[r.Selected, r.Eligible - r.Selected] for r in hr.itertuples()]
+chi, p, _, _ = chi2_contingency(tab, correction=False)
+print(f'อัตราคัดเลือก: ' + ' · '.join(f'{g} {v:.3f}' for g, v in rate.items()))
+print(f'DIR = {dir_:.2f} · ไคสแควร์ = {chi:.2f} · p = {p:.4f}')
+need = math.ceil(0.8 * rate.max() * hr.loc['หญิง', 'Eligible'])
+print(f'จำนวนที่ต้องคัดเลือกในกลุ่มหญิงเพื่อให้ DIR ถึง 0.80 = {need} คน')
+
+# 3) ต้นทุนโทเคนรายเดือน (ราคาสมมติ 100 และ 300 บาทต่อหนึ่งล้านโทเคน)
+u = pd.read_csv('SiamFoods_Ch19_Copilot_Usage_25X4.csv')
+u['Token_Cost'] = u.Queries * (u.Input_Tokens_Avg * 100 + u.Output_Tokens_Avg * 300) / 1e6
+u['Error_Rate_%'] = u.Errors_Found / u.Flagged_For_Review * 100
+print(u[['Month_Label', 'Queries', 'Token_Cost', 'Error_Rate_%']].round(2).to_string(index=False))
+
+# 4) ระดับความเสี่ยงของแบบจำลองในทะเบียน (เกณฑ์ของคณะผู้เขียน)
+r = pd.read_csv('SiamFoods_Ch19_AI_Register_25X4.csv')
+r['Impact'] = 2 * r.Affects_People + r.Feeds_Financial_Report + r.Autonomy + r.External_Data
+r['Control_Gap'] = 3 - (r.Validated + r.Monitoring + r.Human_Review)
+r['Tier'] = pd.cut(r.Impact + r.Control_Gap, [-1, 3, 5, 99], labels=['ต่ำ', 'กลาง', 'สูง'])
+print(r[['Model_ID', 'Impact', 'Control_Gap', 'Tier']].to_string(index=False))
+
+# 5) งบลงทุนความมั่นคงปลอดภัยที่เหมาะสม (ตัวอย่างที่ 19.4, ล้านบาท)
+L, t, v, a = 200, 0.5, 0.4, 0.5
+zs = (math.sqrt(v * t * L * a) - 1) / a
+nb = v * t * L - v / (1 + a * zs) * t * L - zs
+print(f'z* = {zs:.2f} · ผลประโยชน์สุทธิ = {nb:.2f} · เพดาน 1/e = {v * t * L / math.e:.2f}')</pre>
+<p>ผลการรันจริง</p>
+<pre>ขอบเขต 1+2 = รวม                       ผ่าน
+LTV/CAC ตรงกับ LTV ÷ CAC               ผ่าน
+งบคงที่ + ผลต่าง = กำไรจริงไตรมาส 1    ผ่าน
+สัดส่วนเวลา FP&amp;A รวมร้อยละ 100         ผ่าน
+ค่าที่รอยืนยัน: ไม่มี
+อัตราคัดเลือก: ชาย 0.250 · หญิง 0.170
+DIR = 0.68 · ไคสแควร์ = 8.44 · p = 0.0037
+จำนวนที่ต้องคัดเลือกในกลุ่มหญิงเพื่อให้ DIR ถึง 0.80 = 80 คน
+Month_Label  Queries  Token_Cost  Error_Rate_%
+  ก.ค. 25X4     4200      3528.0          3.23
+  ส.ค. 25X4     5100      4284.0          2.57
+  ก.ย. 25X4     5600      4704.0          1.91
+  ต.ค. 25X4     6000      5040.0          1.50
+Model_ID  Impact  Control_Gap Tier
+     M01       3            0  ต่ำ
+     M02       2            2 กลาง
+     M03       4            3  สูง
+     M04       6            1  สูง
+     M05       3            2 กลาง
+z* = 6.94 · ผลประโยชน์สุทธิ = 24.11 · เพดาน 1/e = 14.72</pre>
+<p>ผลการรันตรงกับตัวเลขในบททุกตัว ได้แก่ DIR 0.68 ค่าไคสแควร์ 8.44 ต้นทุนโทเคนเดือนตุลาคม 5,040 บาท ระดับความเสี่ยงในตารางที่ 19.5 และ z* 6.94 ล้านบาท ผู้เรียนควรทดลองเปลี่ยนค่าในไฟล์ crossref แล้วรันใหม่ เพื่อเห็นว่าการรวมตัวเลขข้ามบทไว้ในแหล่งเดียวทำให้แก้ชุดรายงานได้ในครั้งเดียว</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ชุดรายงานคณะกรรมการ: เลือกตัวชี้วัด 5 ถึง 7 ตัวจากตัวเลขข้ามบท 73 รายการ เรียงตามบท แอปสร้างหน้าสรุปพร้อมบทที่มาและเครื่องหมาย † · (2) ทะเบียนแบบจำลอง: ค่าตั้งต้นห้าแบบจำลองตามตารางที่ 19.5 ปรับคะแนนแล้วเห็นระดับความเสี่ยงทันที · (3) ความเป็นธรรมและ SHAP: ค่าตั้งต้น 500 ต่อ 125 และ 400 ต่อ 68 คำนวณ DIR และไคสแควร์ พร้อมแผนภูมิน้ำตกตามตัวอย่างที่ 19.1 · (4) ต้นทุนการควบคุม: ต้นทุนโทเคนและเวลาสอบทานตามตัวอย่างที่ 19.3 และแบบจำลอง Gordon–Loeb ตามตัวอย่างที่ 19.4 · (5) ทักษะและการพัฒนา: แผนใช้เวลาของทีม FP&amp;A ตามตัวอย่างที่ 19.5 และนำเข้าไฟล์แผนพัฒนารายบุคคลจากแอปบทที่ 1 · (6) นโยบาย: เลือกข้อนโยบายแปดองค์ประกอบแล้วส่งออกเป็นข้อความ · (7) กิจกรรมสามระดับ: ตรวจคำตอบทันที</p>
+<p><b>ข้อมูลตัวอย่าง</b> ตัวเลขข้ามบททั้งหมดดึงจากแหล่งเดียวกับตารางที่ 19.12 ค่าตั้งต้นทุกแท็บตรงกับตัวอย่างในบท ส่งออก CSV และพิมพ์เป็น PDF ได้</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 19 AI Governance, Ethics and the Management Accountant as Business Partner (Capstone).</b> This concluding chapter argues that artificial intelligence shifts the management accountant's value from producing numbers to making numbers explainable, traceable and fair. It analyses accountability, explainability (SHAP values) and model bias (the disparate impact ratio with a significance test), positioning the four-fifths rule as a US rule of thumb rather than a universal standard. It compares the EU AI Act as amended in 2026, ISO/IEC 42001, the voluntary NIST AI RMF and Thai guidance, including the draft Thai AI Act and the Personal Data Protection Act. Internal control over AI models is built on a model inventory, risk tiering, the Three Lines Model and five control layers for retrieval-augmented generation; worked examples show that human review costs exceed token costs by more than ten times and that the optimal Gordon–Loeb security budget lies well below the 1/e ceiling. It then distinguishes freed hours from cash savings in finance work, evaluates executive storytelling, and develops a finance generative AI policy anchored in data classification. The capstone builds a Board Pack for Siam Foods Example Public Company Limited that integrates and reconciles figures from Chapters 1, 7 and 10 to 18 and presents fiscal 25X5 approval requests with conditions and review dates.</p>
+<p><b>Keywords:</b> AI governance, explainability, algorithmic fairness, internal control, generative AI policy, Board Pack</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

@@ -1,0 +1,5 @@
+Year_Label,Item,Unit,X_GreenCurry_Pouch,Y_Panang_Pouch,Limit_per_Month
+25X3 (ประมาณการ),Contribution_Margin,บาทต่อหน่วย,48,35,
+25X3 (ประมาณการ),Retort_Hours,ชั่วโมง,0.04,0.02,2400
+25X3 (ประมาณการ),Grading_Packing_Labor_Hours,ชั่วโมง,0.03,0.03,2700
+25X3 (ประมาณการ),Carbon_kgCO2e,กก. CO2e,0.6,1.2,72000

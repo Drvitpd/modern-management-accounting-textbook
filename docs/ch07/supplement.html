@@ -1,0 +1,129 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 7</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 7 การบริหารต้นทุนเชิงกลยุทธ์และห่วงโซ่คุณค่าที่ยืดหยุ่น</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง สามไฟล์ ซึ่งเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ ได้แก่ <code>SiamFoods_Ch07_Suppliers_25X1.csv</code> (ผู้ส่งมอบ 12 ราย งวดเดือนมกราคมถึงธันวาคม 25X1 คอลัมน์ <code>Qty</code> <code>Unit_Price</code> <code>POs</code> <code>Lots_Inspected</code> <code>Returns</code> <code>Spoiled_Meals</code> <code>Downtime_Hours</code> และ <code>Avg_Inventory_Value</code> โดยแถว S01 และ S02 ตรงกับตารางที่ 7.8) <code>SiamFoods_Ch07_VE_GreenCurry_25X3.csv</code> (สี่กลุ่มหน้าที่ของตารางที่ 7.4) และ <code>SiamFoods_Ch07_COQ_Quarterly_25X1.csv</code> (ต้นทุนคุณภาพรายไตรมาสของกรณีศึกษาที่ 7.3 หน่วยล้านบาท) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ตารางต้นทุนรวมการเป็นเจ้าของและ Goal Seek ด้วย Microsoft Excel</h3>
+<ol>
+<li>นำเข้าไฟล์ผู้ส่งมอบไว้ในแผ่นงาน <code>Supplier_TCO</code> ให้ข้อมูลอยู่แถว 2 ถึง 13 จัดคอลัมน์ <code>A:B</code> เป็นรหัสและชื่อ <code>C</code> ปริมาณซื้อ <code>D</code> ราคาต่อหน่วย <code>E</code> มูลค่าซื้อ (<code>=C2*D2</code>) <code>F:J</code> ปริมาณตัวผลักดันห้าตัว (ใบสั่งซื้อ ล็อตที่ตรวจ ครั้งที่ส่งคืน ถาดอาหารที่เสีย ชั่วโมงที่สายหยุด) และ <code>K</code> มูลค่าสต็อกเฉลี่ย</li>
+<li>ใส่อัตราต้นทุนต่อตัวผลักดันในแถว 15 ได้แก่ <code>F15</code> 1,500 <code>G15</code> 2,500 <code>H15</code> 4,000 <code>I15</code> 80 <code>J15</code> 65,000 และอัตราถือครอง <code>K15</code> 0.18</li>
+<li>คำนวณต้นทุนกิจกรรมในคอลัมน์ <code>L</code> ด้วย <code>=SUMPRODUCT(F2:J2,$F$15:$J$15)+K2*$K$15</code> การตรึงแถวอัตราด้วยเครื่องหมาย $ ทำให้คัดลอกสูตรลงถึงแถว 13 ได้โดยช่วงอัตราไม่เลื่อน จากนั้นคำนวณต้นทุนรวมการเป็นเจ้าของในคอลัมน์ <code>M</code> (<code>=E2+L2</code>) และ SPI ในคอลัมน์ <code>N</code> (<code>=M2/E2</code>) ผลที่ควรได้ของแถว S01 และ S02 คือ 1.2785 และ 1.0220</li>
+<li>สร้างแผ่นงาน <code>Disruption</code> ใส่ p ที่ <code>B20</code> (0.20) C แหล่งเดียวที่ <code>B21</code> C สองแหล่งที่ <code>B22</code> L แหล่งเดียวที่ <code>B23</code> และ L สองแหล่งที่ <code>B24</code> คำนวณ <code>B25</code> <code>=B21+B20*B23</code> <code>B26</code> <code>=B22+B20*B24</code> และผลต่าง <code>B27</code> <code>=B26-B25</code> แล้วใช้ Data &gt; What-If Analysis &gt; Goal Seek กำหนด Set cell เป็น <code>B27</code> To value เป็น 0 และ By changing cell เป็น <code>B20</code> ผลที่ควรได้คือ p* = 0.1125</li>
+<li>เพิ่มเซลล์ <code>B28</code> <code>=(B22-B21)/(B23-B24)</code> ซึ่งคำนวณ p* โดยตรง แล้วสร้าง Data Table แบบหนึ่งตัวแปรที่อ้าง <code>B28</code> เป็นผลลัพธ์ และให้ <code>B23</code> มีค่า 4,000,000 ถึง 12,000,000 บาท ทีละ 1,000,000 บาท สังเกตว่าค่า p* เปลี่ยนตามภาพที่ 7.6</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ด (dashboard) ต้นทุนคุณภาพและผู้ส่งมอบด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ต้นทุนคุณภาพเป็นตาราง <code>COQ</code> และไฟล์ผู้ส่งมอบเป็นตาราง <code>Suppliers</code></li>
+<li>สร้างคอลัมน์คำนวณและมาตรวัดตามโค้ดด้านล่าง ชื่อตารางและคอลัมน์ตรงกับไฟล์ข้อมูล</li>
+<li>วางมาตรวัด <code>Failure_Pct</code> คู่กับผลรวม <code>Prevention</code> ในแผนภูมิรายไตรมาส และสร้างแผนภูมิฟองที่แกน X เป็นราคาต่อหน่วย แกน Y เป็น <code>SPI</code> และขนาดฟองเป็นมูลค่าซื้อ ผู้ส่งมอบที่ราคาต่ำแต่ SPI สูงอยู่มุมซ้ายบนของแผนภูมิ ซึ่งเป็นกลุ่มที่ควรพัฒนาหรือทบทวนการจัดหา</li>
+</ol>
+<pre>Purchase = Suppliers[Qty] * Suppliers[Unit_Price]
+Activity = Suppliers[POs] * 1500 + Suppliers[Lots_Inspected] * 2500
+         + Suppliers[Returns] * 4000 + Suppliers[Spoiled_Meals] * 80
+         + Suppliers[Downtime_Hours] * 65000
+         + Suppliers[Avg_Inventory_Value] * 0.18
+-- สองนิยามแรก (Purchase และ Activity) เป็นคอลัมน์คำนวณ สองนิยามหลังเป็นมาตรวัด
+SPI = DIVIDE(SUM(Suppliers[Purchase]) + SUM(Suppliers[Activity]),
+             SUM(Suppliers[Purchase]))
+Failure_Pct = DIVIDE(SUM(COQ[Internal_Failure])
+                     + SUM(COQ[External_Failure]),
+                     SUM(COQ[Sales]))</pre>
+<p>ผลที่ควรได้คือ <code>Failure_Pct</code> ทั้งปีเท่ากับร้อยละ 10.0 (20.0 ÷ 200.0 ล้านบาท) ซึ่งเป็นต้นทุนความล้มเหลวที่บันทึกบัญชีเท่านั้น ไม่รวมกำไรส่วนเกินที่เสียไป 7.0 ล้านบาทของกรณีศึกษาที่ 7.3 เพราะเป็นค่าประมาณที่ไม่อยู่ในไฟล์ <code>SPI</code> ของแถว S01 เท่ากับ 1.2785 ถ้าไม่กรอง มาตรวัดจะให้ SPI รวมของผู้ส่งมอบทั้ง 12 รายซึ่งถ่วงน้ำหนักตามมูลค่าซื้อ</p>
+<h3 id="lab3">ระดับที่ 3: ดัชนีคุณค่า ต้นทุนรวมการเป็นเจ้าของ และจุดเปลี่ยนทางเลือกด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งสาม คำนวณดัชนีคุณค่าของตัวอย่างที่ 7.1 ต้นทุนรวมการเป็นเจ้าของและ SPI ของผู้ส่งมอบ 12 ราย ค่า p* ของตัวอย่างที่ 7.3 ต้นทุนคาดหมายที่ค่า p ต่าง ๆ ความไวต่อความเสียหาย และ p* เมื่อรวมต้นทุนคาร์บอน</p>
+<pre>import pandas as pd
+
+# 1) ดัชนีคุณค่าและต้นทุนเป้าหมาย (ตัวอย่างที่ 7.1)
+ve = pd.read_csv("SiamFoods_Ch07_VE_GreenCurry_25X3.csv")
+price, margin = 120.0, 0.25
+target = price * (1 - margin)
+ve["Cost_Share"] = ve["Current_Cost"] / ve["Current_Cost"].sum()
+ve["VI"] = ve["Customer_Weight"] / ve["Cost_Share"]
+ve["Value_Target"] = target * ve["Customer_Weight"]
+ve["After_VE"] = ve["Current_Cost"] - ve["VE_Saving"]
+print(ve[["Component_ID", "Current_Cost", "VI",
+          "Value_Target", "After_VE"]].round(2).to_string(index=False))
+print(f"ต้นทุนเป้าหมาย {target:.2f} · หลัง VE "
+      f"{ve['After_VE'].sum():.2f}")
+
+# 2) TCO และ SPI ของผู้ส่งมอบ 12 ราย ปี 25X1 (ตัวอย่างที่ 7.2)
+s = pd.read_csv("SiamFoods_Ch07_Suppliers_25X1.csv")
+rate = {"POs": 1500, "Lots_Inspected": 2500, "Returns": 4000,
+        "Spoiled_Meals": 80, "Downtime_Hours": 65000}
+s["Purchase"] = s["Qty"] * s["Unit_Price"]
+s["Activity"] = sum(s[c] * r for c, r in rate.items())
+s["Activity"] += s["Avg_Inventory_Value"] * 0.18
+s["Purchase"] = s["Purchase"].round().astype(int)
+s["Activity"] = s["Activity"].round().astype(int)
+s["TCO"] = s["Purchase"] + s["Activity"]
+s["SPI"] = s["TCO"] / s["Purchase"]
+top = s.sort_values("SPI", ascending=False).head(4)
+print(top[["Supplier_ID", "Purchase", "Activity", "SPI"]]
+      .round(4).to_string(index=False))
+ab = s.set_index("Supplier_ID").loc[["S01", "S02"]]
+print("TCO ต่อถาด A และ B:",
+      (ab["TCO"] / ab["Qty"]).round(3).tolist())
+
+# 3) แหล่งเดียวกับสองแหล่ง (ตัวอย่างที่ 7.3) และความไว
+
+
+def p_star(c_s, c_d, l_s, l_d):
+    return (c_d - c_s) / (l_s - l_d)
+
+
+c_s, c_d = 12_000_000, 12_720_000
+l_s, l_d = 8_000_000, 1_600_000
+print(f"p* = {p_star(c_s, c_d, l_s, l_d):.4f}")
+for p in (0.05, 0.1125, 0.20, 0.30):
+    e_s, e_d = c_s + p * l_s, c_d + p * l_d
+    print(f"p={p:.4f} E[TC] แหล่งเดียว {e_s:,.0f}"
+          f" สองแหล่ง {e_d:,.0f}")
+for ls in (5_600_000, 8_000_000, 9_600_000):
+    print(f"L แหล่งเดียว {ls:,} -&gt; p* "
+          f"{p_star(c_s, c_d, ls, l_d):.4f}")
+# เพิ่มต้นทุนคาร์บอนขนส่ง 1,200 บาท/tCO2e (ค่าสัมประสิทธิ์สมมติ)
+co2_s, co2_d, cp = 50.0, 38.0, 1200
+pc = p_star(c_s + co2_s * cp, c_d + co2_d * cp, l_s, l_d)
+print(f"p* เมื่อรวมต้นทุนคาร์บอน = {pc:.4f}")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>Component_ID  Current_Cost   VI  Value_Target  After_VE
+          C1          41.6 1.25          45.0      41.6
+          C2          20.8 1.25          22.5      20.8
+          C3          26.0 0.60          13.5      15.5
+          C4          15.6 0.67           9.0      11.6
+ต้นทุนเป้าหมาย 90.00 · หลัง VE 89.50
+Supplier_ID  Purchase  Activity    SPI
+        S01   4000000   1114000 1.2785
+        S11   4400000    453000 1.1030
+        S04   3000000    265000 1.0883
+        S10   8100000    654000 1.0807
+TCO ต่อถาด A และ B: [10.228, 8.994]
+p* = 0.1125
+p=0.0500 E[TC] แหล่งเดียว 12,400,000 สองแหล่ง 12,800,000
+p=0.1125 E[TC] แหล่งเดียว 12,900,000 สองแหล่ง 12,900,000
+p=0.2000 E[TC] แหล่งเดียว 13,600,000 สองแหล่ง 13,040,000
+p=0.3000 E[TC] แหล่งเดียว 14,400,000 สองแหล่ง 13,200,000
+L แหล่งเดียว 5,600,000 -&gt; p* 0.1800
+L แหล่งเดียว 8,000,000 -&gt; p* 0.1125
+L แหล่งเดียว 9,600,000 -&gt; p* 0.0900
+p* เมื่อรวมต้นทุนคาร์บอน = 0.1103</pre>
+<p>ผลรันตรงกับตารางที่ 7.4 7.8 และ 7.12 และภาพที่ 7.5 และ 7.6 ทุกตัวเลข ผู้ส่งมอบ A (S01) มี SPI สูงที่สุดในกลุ่ม รองลงมาคือเครื่องปรุงรสนำเข้า (S11) ซึ่งเป็นผู้ส่งมอบต่างประเทศเช่นกัน ผู้เรียนควรทดลองแก้ข้อมูลของ S01 ให้ชั่วโมงสายหยุดเป็น 0 และครั้งที่ส่งคืนเป็น 5 แล้วเทียบผลกับแอปข้อ 2</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ต้นทุนเป้าหมายและวิศวกรรมคุณค่า: ตารางดัชนีคุณค่า เป้าตามคุณค่า ผลหลังวิศวกรรมคุณค่า และเป้าต้นทุนไคเซ็น (2) ต้นทุนรวมการเป็นเจ้าของ: ผู้ส่งมอบ A และ B พร้อมมูลค่าสต็อกเฉลี่ย SPI และการจัดอันดับผู้ส่งมอบ 12 ราย (3) ต้นทุนคุณภาพ: รายงานสี่หมวดและการจำลองการลงทุนในการป้องกันที่แยกผลทางบัญชีกับค่าเสียโอกาส (4) การหยุดชะงักและ p*: แถบเลื่อน p และความเสียหาย กราฟต้นทุนคาดหมาย กล่องสมมติฐาน และกราฟความไว (5) โครงงานออกแบบ: เปรียบเทียบสามทางเลือกพร้อมต้นทุนคาร์บอนและสร้างร่างข้อเสนอหนึ่งหน้า (6) ฝึกและสรุปผล: กิจกรรมสามระดับที่ตรวจคำตอบทันที พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> แท็บที่ 1 ใช้ตารางที่ 7.4 และ 7.6 (ต้นทุนเป้าหมาย 90 บาท ต้นทุนหลังวิศวกรรมคุณค่า 89.50 บาท) · แท็บที่ 2 ใช้ตารางที่ 7.8 (SPI 1.2785 และ 1.0220) และไฟล์ผู้ส่งมอบ 12 ราย · แท็บที่ 3 ใช้กรณีศึกษาที่ 7.3 · แท็บที่ 4 มีสองชุดข้อมูล ชุดที่ 1 แผ่น CPET ของตัวอย่างที่ 7.3 (p* = 0.1125) และชุดที่ 2 ซอสของกรณีศึกษาที่ 7.1 (p* = 0.15) · แท็บที่ 5 ใช้ข้อมูลของอัตนัยข้อ 5</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 7: Strategic Cost Management and Resilient Value Chains</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter extends management accounting beyond the factory walls to the whole value chain. Drawing on Shank and Govindarajan (1993) and Porter (1985), it contrasts internal value-added analysis with value chain analysis, distinguishes Porter's primary and support activities from the six business functions used in cost accounting texts, and classifies structural and executional cost drivers. Using the fictional Siam Foods Example Public Company Limited, it applies target costing and value engineering to a plant-based ready meal, showing that a value-index plan closes a 14-baht cost gap while component-level value targets serve as guides rather than ceilings, and adds kaizen and life-cycle costing. It then uses total cost of ownership, following Ellram (1995), and a supplier performance index to show that a supplier with a 10 percent higher price can have a lower total cost. The chapter presents the four-category cost of quality framework rooted in Feigenbaum (1956), treats the 1:10:100 rule as an illustrative heuristic, and separates recorded failure costs from estimated opportunity costs. Interorganizational cost management and open-book accounting are discussed using Cooper and Slagmulder (2004) and Kajüter and Kulmala (2005), with attention to fair gain-sharing in Thai supply chains. Finally, building on Christopher and Peck (2004), Ivanov and Dolgui (2020), and Ivanov (2020), the authors develop a teaching model of expected cost that derives the indifference disruption probability between single and dual sourcing and examines its assumptions, sensitivity to loss estimates, and internal carbon pricing. Fictitious Thai, European, and company cases, three-level analytics labs, and a companion app support the analysis.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

@@ -1,0 +1,126 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 13</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 13 ระบบควบคุมการจัดการและการบัญชีบริหารเชิงพฤติกรรม</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ป้ายปี ได้แก่ <code>SiamFoods_Ch13_TransferPricing_25X4.csv</code> (สามสถานการณ์กำลังการผลิตของตัวอย่างที่ 13.4) <code>SiamFoods_Ch13_ResponsibilityReport_25X4.csv</code> (รายการของตัวอย่างที่ 13.1 พร้อมระดับในรายงาน) และ <code>SiamFoods_Ch13_ControlWorksheet.csv</code> (แบบบันทึกที่กรอกแล้วของ บมจ. สยามฟู้ดส์ตัวอย่าง) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<p><b>แบบบันทึกวิเคราะห์ระบบควบคุมขององค์กรจริง</b> องค์ประกอบบางอย่าง เช่น การอบรม เป็นการควบคุมบุคลากรที่กรอบของ Simons ไม่ได้จัดไว้โดยตรง แบบบันทึกจึงระบุคันโยกที่ใกล้ที่สุดและให้ผู้เรียนบันทึกเหตุผล ปฏิบัติการเริ่มจากการเก็บข้อมูลระบบควบคุมขององค์กรจริงหนึ่งแห่ง เช่น กิจการที่ผู้เรียนฝึกงาน หรือองค์กรที่ผู้เรียนสัมภาษณ์ผู้จัดการได้ แล้วกรอกแบบบันทึกตามตารางที่ 13.21 ทีละองค์ประกอบ ตัวอย่างสองแถวแรกมาจากไฟล์ของ บมจ. สยามฟู้ดส์ตัวอย่าง ผู้เรียนควรขอความยินยอมก่อนสัมภาษณ์ และไม่ระบุชื่อบุคคลในรายงาน</p>
+<p class="tcap">ตารางที่ 13.21 แบบบันทึกวิเคราะห์ระบบควบคุมขององค์กร</p>
+<table class="compact keep">
+<thead><tr><th style="width:22%">องค์ประกอบของระบบ</th><th style="width:12%">คันโยกของ Simons</th><th style="width:13%">กลุ่มตาม Malmi และ Brown</th><th style="width:11%">สิ่งที่ถูกควบคุม</th><th style="width:20%">หลักฐานที่พบ</th><th class="num" style="width:8%">ความสอดคล้อง (1–5)</th><th style="width:14%">นัยเชิงวิเคราะห์</th></tr></thead>
+<tbody>
+<tr><td>โบนัสผู้จัดการโรงงานจากกำไรของศูนย์กำไร</td><td>วินิจฉัย</td><td>รางวัลและค่าตอบแทน</td><td>ผลลัพธ์</td><td>สูตรโบนัสปี 25X4 และข้อพิพาทราคาโอน</td><td class="num">2</td><td>ขัดกับการไม่มีนโยบายราคาโอน</td></tr>
+<tr><td>นโยบายราคาโอนกุ้งต้มสุกระหว่างโรงงาน</td><td>ขอบเขต</td><td>การบริหาร</td><td>ผลลัพธ์</td><td>ใช้ราคาตลาดชั่วคราวตั้งแต่เปิดสาย</td><td class="num">2</td><td>ไม่ปรับตามกำลังการผลิตว่าง</td></tr>
+<tr><td>(ผู้เรียนกรอกองค์ประกอบขององค์กรที่ศึกษา)</td><td></td><td></td><td></td><td></td><td class="num"></td><td></td></tr>
+</tbody>
+</table>
+<p class="src">ที่มา: คณะผู้เขียน (แบบบันทึกของเล่ม) ไฟล์ <code>SiamFoods_Ch13_ControlWorksheet.csv</code> มีตัวอย่างครบ 7 แถว</p>
+<h3 id="lab1">ระดับที่ 1: แบบจำลองราคาโอนและรายงานตามความรับผิดชอบด้วย Microsoft Excel</h3>
+<ol>
+<li>นำเข้า <code>SiamFoods_Ch13_TransferPricing_25X4.csv</code> ลงแผ่นงาน <code>TP</code> แล้วเพิ่มคอลัมน์ M ชื่อ <code>Lost_kg</code> ด้วยสูตร <code>=MAX(0,E2-D2)</code> เมื่อ E คือปริมาณที่ขอโอน และ D คือกำลังการผลิตว่าง</li>
+<li>เพิ่มคอลัมน์ N เป็นราคาโอนขั้นต่ำ <code>=F2+M2*(G2-F2-H2)/E2</code> เมื่อ F คือต้นทุนผันแปร G คือราคาตลาด และ H คือค่าใช้จ่ายขายที่ประหยัดได้ จากนั้นใช้ <code>=IF(N2&lt;=J2,"โอนภายใน","ซื้อภายนอก")</code> ตัดสินใจ เมื่อ J คือราคาผู้แปรรูปภายนอก ตรวจว่าได้ 320.00 · 388.00 และ 347.20 ตามลำดับแถว ตรงกับตารางที่ 13.11 แล้วเพิ่มคอลัมน์ผลของทางเลือกแบ่งล็อต <code>=(J2-F2)*MIN(D2,E2)</code> เปรียบเทียบกับผลของการโอนทั้งล็อต <code>=(J2-N2)*E2</code> แถวว่างบางส่วนควรได้ 234,000 และ 226,800 บาท</li>
+<li>สร้างตารางข้อมูล (What-If Analysis แบบ Data Table) หนึ่งทาง ให้กำลังการผลิตว่างตั้งแต่ 0 ถึง 10,000 กิโลกรัม ทีละ 500 กิโลกรัม แล้วหาจุดที่ราคาโอนขั้นต่ำเท่ากับเพดาน 385 บาท ซึ่งเป็นกำลังการผลิตว่างขั้นต่ำที่การโอนทั้งล็อตยังคุ้ม และสังเกตว่าทางเลือกแบ่งล็อตให้ผลไม่ต่ำกว่าการโอนทั้งล็อตทุกระดับ</li>
+<li>นำเข้า <code>SiamFoods_Ch13_ResponsibilityReport_25X4.csv</code> ลงแผ่นงาน <code>Report</code> แล้วใช้ <code>=SUMIFS(C:C,E:E,"Controllable")</code> หากำไรที่ผู้จัดการสายควบคุมได้ และ <code>=SUMIFS(C:C,E:E,"Controllable")+SUMIFS(C:C,E:E,"Traceable")</code> หากำไรส่วนงาน เมื่อ C คือจำนวนเงินและ E คือระดับในรายงาน ตรวจว่าได้ 7,760,000 และ 5,305,000 บาท ตรงกับตารางที่ 13.4</li>
+<li>สร้างแผ่นงาน <code>Weitzman</code> ที่คำนวณโบนัสด้วย <code>=IF(X&gt;=B,b0*B+b1*(X-B),b0*B-b2*(B-X))</code> โดยตั้งชื่อเซลล์ <code>X</code> <code>B</code> <code>b0</code> <code>b1</code> <code>b2</code> แล้วสร้างกราฟโบนัสเทียบ B ตั้งแต่ 70 ถึง 130 ให้ตรงภาพที่ 13.6</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดศูนย์ความรับผิดชอบและราคาโอนด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ทั้งสาม ตั้งชื่อตาราง <code>RR</code> <code>TP</code> และ <code>WS</code></li>
+<li>สร้างมาตรวัดด้วย DAX เช่น <code>Controllable Margin = CALCULATE(SUM(RR[Amount]), RR[Level] = "Controllable")</code> และ <code>Segment Margin = CALCULATE(SUM(RR[Amount]), RR[Level] IN {"Controllable", "Traceable"})</code> แล้วแสดงเป็นแผนภูมิน้ำตก (waterfall chart) จากรายได้ถึงกำไรก่อนภาษี</li>
+<li>สร้างพารามิเตอร์ What-if ชื่อ <code>Idle</code> ช่วง 0 ถึง 10,000 และมาตรวัด <code>TP Min = 320 + MAX(0, 6000 - [Idle Value]) * 68 / 6000</code> แสดงเป็นการ์ดคู่กับเส้นเพดาน 385 บาท</li>
+<li>สร้างกราฟแท่งคะแนนความสอดคล้องจากตาราง <code>WS</code> แยกตามคันโยกของ Simons เพื่อดูว่าระบบให้น้ำหนักกับแรงกำหนดข้อจำกัดหรือไม่ ตามข้อสรุปเชิงวิเคราะห์ 13.2</li>
+<li>เขียนข้อความอธิบายบนแดชบอร์ดไม่เกินสามบรรทัด ระบุว่าตัวเลขใดใช้ประเมินผู้จัดการ และตัวเลขใดใช้ตัดสินใจระดับบริษัท</li>
+</ol>
+<h3 id="lab3">ระดับที่ 3: ราคาโอน สัญญาเชิงเส้น และสัญญาแบบ Weitzman ด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ข้อมูลสองไฟล์ จัดทำรายงานตามความรับผิดชอบสามระดับ คำนวณราคาโอนขั้นต่ำและการตัดสินใจทั้งสามสถานการณ์ ทดสอบความไวของสัญญาเชิงเส้นต่อ σ² และใช้การจำลองหาเป้าที่ให้โบนัสที่คาดหมายสูงสุดภายใต้สัญญาแบบ Weitzman เพื่อเทียบกับสูตร F(B*)</p>
+<pre>import numpy as np
+import pandas as pd
+
+# ---- ส่วนที่ 1 รายงานตามความรับผิดชอบ (ตารางที่ 13.4)
+rr = pd.read_csv("SiamFoods_Ch13_ResponsibilityReport_25X4.csv")
+levels = {"Controllable": "กำไรที่ผู้จัดการสายควบคุมได้",
+          "Traceable": "กำไรส่วนงานของสาย",
+          "Financing": "กำไรก่อนภาษีของสาย"}
+running = 0
+for lv, label in levels.items():
+    running += rr.loc[rr["Level"] == lv, "Amount"].sum()
+    print(f"{label:&lt;30}{running:&gt;12,.0f} บาท")
+
+# ---- ส่วนที่ 2 ราคาโอนขั้นต่ำสามสถานการณ์ (ตารางที่ 13.11)
+tp = pd.read_csv("SiamFoods_Ch13_TransferPricing_25X4.csv")
+cm_ext = tp["Market_Price"] - tp["VC_per_kg"] - tp["Selling_Saved"]
+lost = (tp["Request_kg"] - tp["Idle_kg"]).clip(lower=0)
+tp["TP_min"] = tp["VC_per_kg"] + lost * cm_ext / tp["Request_kg"]
+# ผลต่อกำไรรวมเทียบการซื้อภายนอกทั้งล็อต (บวก = กำไรรวมเพิ่ม · ลบ = ลดลง)
+tp["Gain_FullLot"] = (tp["Outside_Price"] - tp["TP_min"]) * tp["Request_kg"]
+tp["Gain_Split"] = ((tp["Outside_Price"] - tp["VC_per_kg"])
+                    * np.minimum(tp["Idle_kg"], tp["Request_kg"]).astype(float))   # โอนเท่ากำลังว่าง
+best = tp[["Gain_FullLot", "Gain_Split"]].max(axis=1)
+tp["Best"] = np.where(best &lt;= 0, "Buy_outside",
+                      np.where(tp["Gain_Split"] &gt; tp["Gain_FullLot"], "Split", "Full_lot"))
+print()
+print(tp[["Scenario", "TP_min", "Gain_FullLot", "Gain_Split", "Best"]]
+      .to_string(index=False, float_format=lambda v: f"{v:,.2f}"))
+
+# ---- ส่วนที่ 3 ความไวของสัญญาเชิงเส้นต่อ σ² (ตัวอย่างที่ 13.2)
+r, c, W0, a = 2.0, 0.50, 1.20, 2.00
+print("\n  s2      b*      e*      RP  surplus  firm (ล้านบาท)")
+for s2 in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0):
+    b = 1 / (1 + r * c * s2)
+    e = b / c
+    C, RP = 0.5 * c * e ** 2, 0.5 * r * b ** 2 * s2
+    firm = a + e - (W0 + C + RP)
+    print(f"{s2:4.1f} {b:7.4f} {e:7.4f} {RP:7.4f} {e - C - RP:8.4f} {firm:6.4f}")
+
+# ---- ส่วนที่ 4 เป้าที่ดีที่สุดของสัญญา Weitzman (ตัวอย่างที่ 13.5)
+rng = np.random.default_rng(13)
+X = rng.uniform(80, 120, 200_000)          # ผลจริงที่อาจเกิด (ล้านบาท)
+
+def bonus(B, X, b0, b1, b2):
+    return np.where(X &gt;= B, b0 * B + b1 * (X - B), b0 * B - b2 * (B - X))
+
+grid = np.arange(80, 120.5, 0.5)
+for b0, b1, b2 in ((0.005, 0.003, 0.007), (0.005, 0.003, 0.008)):
+    eb = [bonus(B, X, b0, b1, b2).mean() for B in grid]
+    best = grid[int(np.argmax(eb))]
+    F = (b0 - b1) / (b2 - b1)
+    print(f"b2 = {b2:.1%}: เป้าจากการจำลอง {best:.1f} · สูตร {80 + 40 * F:.1f}"
+          f" · โบนัสที่คาดหมาย {max(eb):.4f} ล้านบาท")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>กำไรที่ผู้จัดการสายควบคุมได้     7,760,000 บาท
+กำไรส่วนงานของสาย                5,305,000 บาท
+กำไรก่อนภาษีของสาย               5,147,500 บาท
+
+ Scenario  TP_min  Gain_FullLot  Gain_Split        Best
+  A_Ample  320.00    390,000.00  390,000.00    Full_lot
+   B_Full  388.00    -18,000.00        0.00 Buy_outside
+C_Partial  347.20    226,800.00  234,000.00       Split
+
+  s2      b*      e*      RP  surplus  firm (ล้านบาท)
+ 0.0  1.0000  2.0000  0.0000   1.0000 1.8000
+ 0.5  0.6667  1.3333  0.2222   0.6667 1.4667
+ 1.0  0.5000  1.0000  0.2500   0.5000 1.3000
+ 1.5  0.4000  0.8000  0.2400   0.4000 1.2000
+ 2.0  0.3333  0.6667  0.2222   0.3333 1.1333
+ 3.0  0.2500  0.5000  0.1875   0.2500 1.0500
+b2 = 0.7%: เป้าจากการจำลอง 100.0 · สูตร 100.0 · โบนัสที่คาดหมาย 0.4800 ล้านบาท
+b2 = 0.8%: เป้าจากการจำลอง 96.0 · สูตร 96.0 · โบนัสที่คาดหมาย 0.4760 ล้านบาท</pre>
+<p>ผลรันยืนยันตัวเลขในตารางที่ 13.4 13.5 และ 13.11 คอลัมน์ <code>Gain_FullLot</code> และ <code>Gain_Split</code> คือผลต่อกำไรรวมเทียบการซื้อภายนอกทั้งล็อต ค่าบวกหมายถึงกำไรรวมเพิ่มขึ้น ค่าลบหมายถึงลดลง ส่วน <code>Best</code> คือทางเลือกที่ดีที่สุดเมื่อแบ่งล็อตได้ และแสดงว่าเป้าที่ได้จากการจำลอง 200,000 รอบตรงกับสูตร F(B*) ทั้งเมื่อ b₂ เท่ากับร้อยละ 0.7 (เป้า 100 ล้านบาท) และร้อยละ 0.8 (เป้า 96 ล้านบาท) ผู้เรียนควรลองเปลี่ยนการกระจายของผลจริงเป็นการแจกแจงปกติ แล้วสังเกตว่าเป้าที่ดีที่สุดยังเป็นไปตามสูตรเดียวกันหรือไม่</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) วินิจฉัยชุดการควบคุม: ให้คะแนนองค์ประกอบตามสิ่งที่ถูกควบคุมและกลุ่มของ Malmi และ Brown แล้วแอปเสนอจุดที่ขัดกัน (2) คันโยกของ Simons: จัดเครื่องมือเป็นการใช้แบบวินิจฉัยหรือแบบโต้ตอบ และแสดงแผนภาพความสมดุลสี่คันโยก (3) เอื้ออำนวยหรือบังคับ: ให้คะแนนสี่ลักษณะของระบบเตือนจากเซนเซอร์ห้องเย็นและรายงานต้นทุนจาก ERP (4) สัญญาจูงใจเชิงเส้น: แถบเลื่อน r c σ² W₀ และกำไรฐาน พร้อมกราฟ b* เทียบ σ² (5) สัญญาแบบ Weitzman: อัตราสามอัตรา ผลจริง และโหมดผลไม่แน่นอนที่คำนวณเป้าที่ดีที่สุด (6) ราคาโอน: กำลังการผลิตว่าง ราคาภายนอก ต้นทุน และราคาคาร์บอนภายใน พร้อมผลของห้าวิธี (7) การบิดเบือนตัวชี้วัดและ 6 Rs: การ์ดสถานการณ์และแบบตรวจการออกแบบ (8) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV ซึ่งรวมแบบบันทึกในตารางที่ 13.21</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 13.5 (r = 2.0 c = 0.50 σ² = 1.50 W₀ = 1.20 และกำไรฐาน 2.00 ล้านบาท ได้ b* = 0.40) ตารางที่ 13.9 (คะแนนลักษณะการควบคุม) ตารางที่ 13.11 และ 13.13 (กำลังการผลิตว่าง 3,600 กิโลกรัม ราคาโอนขั้นต่ำ 347.20 บาท) และตารางที่ 13.17 (อัตราร้อยละ 0.5 0.3 และ 0.7 กับผลจริง 100 ล้านบาท)</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 13: Management Control Systems and Behavioral Management Accounting</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that management accounting numbers shape behavior because of how organizations use them to measure and reward people, so that a good control system is not the most precise one but a package whose structure of responsibility, transfer prices, incentives and use of information is internally consistent. Using the continuing case of the fictional Siam Foods Example Public Company Limited, whose two plants became profit centers in 25X4, the chapter first sets out goal congruence, the three causes of control problems, decentralization, the four types of responsibility centers and the controllability principle, illustrated by a three-level responsibility report. A linear agency model (Holmström &amp; Milgrom, 1987) shows that filtering uncontrollable noise from a performance measure raises the optimal incentive rate and firm profit. It then applies Simons' (1995) levers of control, Merchant and Van der Stede's (2023) objects of control, Malmi and Brown's (2008) control package, Adler and Borys's (1996) enabling and coercive formalization, and Hopwood's (1972) evaluative styles, including an internal contradiction between reward and boundary systems. A cooked-shrimp transfer between plants demonstrates the general transfer pricing rule under ample, partial and full capacity, the full-cost trap, five practical methods, arm's length requirements under Thai Revenue Code Sections 71 bis and 71 ter, the Thai top-up tax, and an internal carbon price of THB 1,200 per tonne CO2e. The chapter closes with gaming, Weitzman's truth-inducing scheme under uncertainty, cognitive biases, hybrid work, and Kellogg et al.'s (2020) six mechanisms of algorithmic control with human-in-the-loop safeguards. A Thai family business group case and a German cold-chain logistics case extend the analysis.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

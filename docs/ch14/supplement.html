@@ -1,0 +1,92 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 14</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 14 การวัดผลเชิงกลยุทธ์: ดัชนีวัดผลสมดุล OKR และค่าตอบแทน</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับฝึกออกแบบแผนที่กลยุทธ์และแดชบอร์ด KPI บนชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ป้ายปี ได้แก่ <code>SiamFoods_Ch14_InvestmentCenters_25X3.csv</code> (ข้อมูลสองโรงงานของตัวอย่างที่ 14.1 14.4 และ 14.7) <code>SiamFoods_Ch14_BSC_KPI_25X4.csv</code> (ตัวชี้วัด 12 ตัวของตารางที่ 14.9 พร้อมเป้าครึ่งปีแรกและผลประมาณการ) และ <code>SiamFoods_Ch14_OTIF_Orders_12Q.csv</code> (ข้อมูล 12 ไตรมาสของตัวอย่างที่ 14.9) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ROI กำไรส่วนที่เหลือ EVA และฐานสินทรัพย์ลงทุนด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างแผ่นงาน <code>Inputs</code> ใส่อัตราภาษี 20% ในเซลล์ <code>B1</code> WACC 10% ใน <code>B2</code> และราคาคาร์บอนภายใน 1,200 ใน <code>B3</code> แล้วคำนวณ k ก่อนภาษีใน <code>B4</code> ด้วยสูตร <code>=B2/(1-B1)</code> ซึ่งควรได้ 12.5% ตั้งชื่อเซลล์ <code>B4</code> ว่า <code>k_pre</code></li>
+<li>นำเข้าไฟล์ศูนย์ลงทุนเป็นตาราง <code>IC</code> แล้วเพิ่มคอลัมน์ <code>ROS =[@EBIT_MB]/[@Sales_MB]</code> · <code>AT =[@Sales_MB]/[@Assets_Begin_MB]</code> · <code>ROI =[@ROS]*[@AT]</code> · <code>RI =[@EBIT_MB]-k_pre*[@Assets_Begin_MB]</code> · <code>EVA =[@EBIT_MB]*(1-Inputs!$B$1)-Inputs!$B$2*([@Assets_Begin_MB]-[@NIBCL_MB])</code> ตรวจว่าโรงงานสมุทรสาครได้ ROI 13.5% RI 21.6 และ EVA 53.28 ล้านบาทตรงตารางที่ 14.5</li>
+<li>เพิ่มคอลัมน์ EVA ปรับรายจ่ายวิจัยของโรงงานนครปฐม และ EVA ปรับต้นทุนเงาคาร์บอน <code>=[@EVA_adj]-([@Scope1_tCO2e]+[@kWh]*0.475/1000)*Inputs!$B$3/1000000</code> ตรวจว่าได้ 37.08 และ 52.08 ล้านบาทตรงตารางที่ 14.11</li>
+<li>สร้างแผ่นงาน <code>Project</code> ใส่เงินลงทุน 140 และผลตอบแทนของโครงการเป็นตัวแปร แล้วใช้ตารางข้อมูล (What-If Analysis แบบ Data Table) ทางเดียว ให้ผลตอบแทนร้อยละ 8 ถึง 20 เป็นแถว และคำนวณ ROI หลังรับโครงการกับ RI ส่วนเพิ่มของโรงงานนครปฐม เพื่อสร้างภาพที่ 14.1 ด้วยกราฟเส้น</li>
+<li>สร้างแผ่นงาน <code>AssetBase</code> ตามตัวอย่างที่ 14.5 คำนวณ NBV ต้นปี <code>=Cost-Cost/Life*Age</code> แล้ว ROI และ RI ภายใต้ฐานสามแบบ ตรวจว่าสายที่ 1 ภายใต้ NBV ได้ ROI 55.0% และ RI 25.5 ล้านบาท</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แผนที่กลยุทธ์และแดชบอร์ด KPI ด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ <code>SiamFoods_Ch14_BSC_KPI_25X4.csv</code> เป็นตาราง <code>KPI</code> และสร้างตาราง <code>Links</code> สองคอลัมน์ (<code>From</code> <code>To</code>) จากลูกศรในภาพที่ 14.3 เช่น <code>L2 → P2</code> <code>P2 → C3</code> <code>C3 → C1</code> <code>C1 → F1</code></li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง แล้ววางการ์ดคะแนนรวมถ่วงน้ำหนัก ตารางตัวชี้วัดพร้อมการจัดรูปแบบตามเงื่อนไข (conditional formatting) ตามคอลัมน์ <code>Status</code> และตัวแบ่งส่วนข้อมูลตามมุมมองและประเภทนำหรือตาม</li>
+<li>วาดแผนที่กลยุทธ์เป็นภาพพื้นหลังของหน้ารายงาน แล้ววางการ์ดสัญญาณไฟของตัวชี้วัดแต่ละตัวบนวัตถุประสงค์ที่ตรงกัน ผู้ใช้จะเห็นทั้งเหตุและผลและสถานะในหน้าเดียว ผลที่ควรได้ตรงภาพที่ 14.4 เช่น P3 ได้ร้อยละ 84.6 สีแดง และคะแนนรวมถ่วงน้ำหนักเท่ากับร้อยละ 99.0 เมื่อจำกัดแต่ละตัวไม่เกินร้อยละ 120</li>
+</ol>
+<pre>Achievement =
+VAR t = SELECTEDVALUE(KPI[Target_H1_25X4])
+VAR a = SELECTEDVALUE(KPI[Estimate_H1_25X4])
+RETURN IF(SELECTEDVALUE(KPI[Direction]) = "higher", DIVIDE(a, t), DIVIDE(t, a))
+Status = SWITCH(TRUE(), [Achievement] &gt;= 1, "เขียว", [Achievement] &gt;= 0.95, "เหลือง", "แดง")
+Weighted_Score = DIVIDE(
+    SUMX(KPI, MIN(CALCULATE([Achievement]), 1.2) * KPI[Weight]), SUM(KPI[Weight]))
+Fin_Share = DIVIDE(CALCULATE(SUM(KPI[Weight]), KPI[Perspective] = "การเงิน"), SUM(KPI[Weight]))</pre>
+<p>มาตรวัด <code>Fin_Share</code> ใช้เตือนเมื่อชุดตัวชี้วัดให้น้ำหนักด้านการเงินมากเกินไป ชุดในตารางที่ 14.9 ได้ร้อยละ 25 การเพดานคะแนนแต่ละตัวที่ร้อยละ 120 ป้องกันไม่ให้ตัวชี้วัดตัวเดียวที่เกินเป้ามากชดเชยตัวอื่นที่ต่ำ ซึ่งเป็นปัญหาเดียวกับรูปแบบบวกในหัวข้อ 14.6</p>
+<h3 id="lab3">ระดับที่ 3: ศูนย์ลงทุน แดชบอร์ด และการทดสอบตัวชี้วัดนำด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ข้อมูลสามไฟล์ คำนวณ ROI กำไรส่วนที่เหลือ EVA ที่ปรับรายจ่ายวิจัยและต้นทุนเงาคาร์บอน สร้างสถานะแดชบอร์ดพร้อมตรวจความสมดุลของชุดตัวชี้วัด และทดสอบว่า OTIF เป็นตัวชี้วัดนำของคำสั่งซื้อหรือไม่</p>
+<pre>import numpy as np
+import pandas as pd
+
+TAX, WACC, CP, EF = 0.20, 0.10, 1200, 0.4750    # ภาษี WACC ราคาคาร์บอนภายใน (บาท/tCO2e) EF ไฟฟ้า (kgCO2e/kWh)
+K = WACC / (1 - TAX)                            # อัตราขั้นต่ำก่อนภาษีที่เทียบเท่า = 12.5%
+
+# ---------- ส่วนที่ 1 ROI RI EVA และ EVA ปรับต้นทุนเงาคาร์บอน (ตารางที่ 14.2 14.5 และ 14.11)
+ic = pd.read_csv("SiamFoods_Ch14_InvestmentCenters_25X3.csv")
+ic["ROS"] = ic["EBIT_MB"] / ic["Sales_MB"]
+ic["AT"] = ic["Sales_MB"] / ic["Assets_Begin_MB"]
+ic["ROI"] = ic["ROS"] * ic["AT"]
+ic["RI"] = ic["EBIT_MB"] - K * ic["Assets_Begin_MB"]
+ic["Capital"] = ic["Assets_Begin_MB"] - ic["NIBCL_MB"]
+amort = np.where(ic["RD_Life_Yr"] &gt; 0, ic["RD_Expensed_MB"] / ic["RD_Life_Yr"].replace(0, 1), 0)
+ic["NOPAT_adj"] = ic["EBIT_MB"] * (1 - TAX) + (ic["RD_Expensed_MB"] - amort) * (1 - TAX)
+ic["Capital_adj"] = ic["Capital"] + ic["RD_Expensed_MB"]          # R&amp;D จ่ายต้นปี จึงอยู่ในทุนต้นปี
+ic["EVA_adj"] = ic["NOPAT_adj"] - WACC * ic["Capital_adj"]
+ic["tCO2e"] = ic["Scope1_tCO2e"] + ic["kWh"] * EF / 1000
+ic["Intensity"] = ic["tCO2e"] / ic["Output_t"]
+ic["EVA_carbon"] = ic["EVA_adj"] - ic["tCO2e"] * CP / 1e6         # ราคาเงาก่อนภาษี แสดงนอกต้นทุนสินค้า
+cols = ["Center", "ROS", "AT", "ROI", "RI", "EVA_adj", "tCO2e", "Intensity", "EVA_carbon"]
+print(ic[cols].to_string(index=False, float_format=lambda v: f"{v:,.4f}"))
+
+# ---------- ส่วนที่ 2 แดชบอร์ด KPI: ร้อยละของเป้าครึ่งปีแรก สัญญาณไฟ และการตรวจความสมดุล (ภาพที่ 14.4)
+k = pd.read_csv("SiamFoods_Ch14_BSC_KPI_25X4.csv")
+k["Ach"] = np.where(k["Direction"] == "higher", k["Estimate_H1_25X4"] / k["Target_H1_25X4"],
+                    k["Target_H1_25X4"] / k["Estimate_H1_25X4"])
+k["Status"] = pd.cut(k["Ach"], [0, 0.95, 1.0, 9], right=False, labels=["แดง", "เหลือง", "เขียว"])
+print("\n" + k[["Code", "Lead_Lag", "Ach", "Status"]].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+w = k.groupby("Perspective")["Weight"].sum()
+print("\nน้ำหนักรายมุมมอง:", w.to_dict(), "| สัดส่วนการเงิน", round(w["การเงิน"] / w.sum(), 2))
+print("มุมมองที่ไม่มีตัวชี้วัดนำ:", sorted(set(k["Perspective"]) - set(k.loc[k["Lead_Lag"] == "lead", "Perspective"])))
+
+# ---------- ส่วนที่ 3 ทดสอบตัวชี้วัดนำ: OTIF ไตรมาส t กับคำสั่งซื้อไตรมาส t+1 (ตัวอย่างที่ 14.9)
+d = pd.read_csv("SiamFoods_Ch14_OTIF_Orders_12Q.csv")
+x, y = d["OTIF_pct"].to_numpy()[:-1], d["EU_Orders_MB"].to_numpy()[1:]
+slope, icpt = np.polyfit(x, y, 1)
+r_lead = np.corrcoef(x, y)[0, 1]
+r_same = np.corrcoef(d["OTIF_pct"], d["EU_Orders_MB"])[0, 1]
+print(f"\nn = {len(x)} | ความชัน = {slope:.2f} ล้านบาทต่อจุดร้อยละ | ค่าคงที่ = {icpt:.2f} | r นำหนึ่งไตรมาส = {r_lead:.2f} "
+      f"(R² = {r_lead**2:.2f}) | r ไตรมาสเดียวกัน = {r_same:.2f}")</pre>
+<p>ผลที่ควรได้ ส่วนที่ 1 ให้ ROI ร้อยละ 13.5 และ 15.4 EVA ที่ปรับแล้ว 53.28 และ 62.88 ล้านบาท ความเข้มข้น 1.50 และ 0.75 tCO2e ต่อตัน และ EVA ปรับต้นทุนเงาคาร์บอน 37.08 และ 52.08 ล้านบาท ส่วนที่ 2 ให้สถานะตรงภาพที่ 14.4 น้ำหนักมุมมองละ 25 และรายงานว่ามุมมองการเงินไม่มีตัวชี้วัดนำ ซึ่งเป็นธรรมชาติของมุมมองนี้ ผู้เรียนควรแก้เงื่อนไขให้เตือนเฉพาะมุมมองที่ไม่ใช่การเงิน ส่วนที่ 3 ให้ความชัน 4.26 ค่าคงที่ −172.05 r นำหนึ่งไตรมาส 0.84 (R² 0.71) และ r ไตรมาสเดียวกัน 0.33 ทดลองต่อยอดด้วยการเลื่อนสองไตรมาส หรือเพิ่มตัวแปรฤดูกาล แล้วอภิปรายว่าข้อสรุปเปลี่ยนหรือไม่</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ROI RI EVA: สองโรงงานและสายรีทอร์ตเพาช์ พร้อมทดสอบโครงการใหม่และการปรับรายจ่ายวิจัย (2) ฐานสินทรัพย์ลงทุน: สายแปรรูปกุ้งสองสายภายใต้ NBV GBV และราคาเปลี่ยนแทน พร้อมต้นทุนเงาคาร์บอน (3) แผนที่กลยุทธ์: เลือกผนวกความยั่งยืนในสี่มุมมองหรือเพิ่มมุมมองที่ห้า และเลือกลูกศรเหตุและผล (4) แดชบอร์ด KPI: กำหนดน้ำหนัก เป้า และผล พร้อมสัญญาณไฟและคำเตือนเมื่อน้ำหนักการเงินเกินร้อยละ 60 หรือมุมมองที่ไม่ใช่การเงินไม่มีตัวชี้วัดนำ (5) OKR: ให้คะแนนผลลัพธ์หลักและเตือนเมื่อผูกคะแนนกับโบนัส (6) ค่าตอบแทน ESG: เทียบรูปแบบบวกกับรูปแบบตัวคูณ เงื่อนไขขั้นต่ำ และธนาคารโบนัส (7) สรุปผลการเรียน: กิจกรรมสามระดับ พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 14.2 14.3 และ 14.5 (EVA สมุทรสาคร 53.28 ล้านบาท สายรีทอร์ตเพาช์ −556,000 บาท) ตารางที่ 14.6 (ROI สายที่ 1 ภายใต้ NBV ร้อยละ 55.0) ตารางที่ 14.9 ภาพที่ 14.4 ตารางที่ 14.13 (คะแนน OKR รวม 0.52) ตารางที่ 14.15 (โบนัส 1,287,000 และ 1,171,800 บาท) และตารางที่ 14.16</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 14: Strategic Performance Measurement: BSC, OKR and Incentives</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that the measures an organization chooses, and the way it ties them to pay, determine what managers invest in and what they neglect. Using a continuous case of the fictional Siam Foods Example Public Company Limited, it first computes return on investment with DuPont decomposition, residual income and economic value added for two plants and a new retort-pouch line, using beginning-of-year capital and a pre-tax hurdle rate equivalent to a 10 percent after-tax WACC. The examples show how ROI induces a high-return plant to reject a value-creating project, how R&amp;D capitalization changes EVA rankings, and how net book value makes old, energy-intensive assets look more profitable than new ones. The chapter then traces the balanced scorecard from a set of measures to a strategy management system and strategy maps, builds a twelve-measure scorecard and dashboard, and reviews evidence on untested causal links, subjectivity and the common-measure bias. It analyzes sustainability balanced scorecard architectures and introduces carbon-adjusted EVA at an internal carbon price of 1,200 baht per tonne. It contrasts OKRs with KPIs, grounding the comparison in goal-setting research and its documented side effects, and recommends separating OKR scores from bonus formulas. It proposes eight criteria for nonfinancial measures and demonstrates a simple test of whether on-time-in-full delivery leads customer orders. Finally, it compares additive and multiplicative ESG-linked bonus designs with gatekeeper conditions and a bonus bank, in light of evidence from Flammer et al. (2019) and Cohen et al. (2023) and the remuneration disclosure in IFRS S2.</p>
+<p><i>Keywords:</i> residual income; economic value added; balanced scorecard; strategy map; sustainability balanced scorecard; OKR; nonfinancial measures; ESG-linked compensation</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

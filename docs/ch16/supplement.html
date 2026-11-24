@@ -1,0 +1,136 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 16</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 16 ความเสี่ยง การจัดการผลการดำเนินงานแบบบูรณาการ และ IFRS S1 และ S2</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ได้แก่ ไฟล์สายธุรกิจ (ตัวอย่างที่ 16.2) ทะเบียนความเสี่ยง (ตัวอย่างที่ 16.1 และ 16.3) ข้อมูลกิจกรรมรายเดือน (ตัวอย่างที่ 16.4) สถานการณ์โรงงานนครปฐม (ตัวอย่างที่ 16.5) ความพร้อม (ตัวอย่างที่ 16.6 และกรณีศึกษาที่ 16.2) และทะเบียนข้อมูล (ตารางที่ 16.13) ชื่อไฟล์ขึ้นต้นด้วย <code>SiamFoods_Ch16_</code> และอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ตารางคำนวณ CFaR RAROC สถานการณ์ และดัชนีความพร้อมด้วย Microsoft Excel</h3>
+<ol>
+<li><b>CFaR และ RAROC</b> สร้างตารางรับค่า <code>E_CF</code> <code>Sigma_CF</code> <code>NOPAT</code> <code>Expected_Loss</code> และ <code>Economic_Capital</code> แล้วคำนวณ CFaR ด้วย <code>=NORM.S.INV(0.95)*Sigma_CF</code> RAROC ด้วย <code>=(NOPAT-Expected_Loss)/Economic_Capital</code> และมูลค่าเพิ่มทางเศรษฐกิจที่ปรับตามความเสี่ยงด้วย <code>=(NOPAT-Expected_Loss)-Economic_Capital*Hurdle</code> ทำสีแดงเมื่อ RAROC ต่ำกว่าอัตราขั้นต่ำ ตรวจว่าสาย B ได้ร้อยละ 15.00 และ (6.00) ล้านบาท (ฟังก์ชันให้ค่า Z เต็ม 1.64485 ผล CFaR จึงต่างจากตารางที่ 16.5 ในทศนิยมตำแหน่งที่สาม)</li>
+<li><b>สถานการณ์ด้วย Scenario Manager</b> ที่ Data แล้ว What-If Analysis สร้างสามสถานการณ์ <code>Orderly_15C</code> <code>Delayed_20C</code> และ <code>HotHouse_30C</code> ให้เซลล์ที่เปลี่ยนคือราคาคาร์บอนและความเสียหายทางกายภาพ คำนวณมูลค่าจากการใช้ด้วย <code>=PV(Discount_Rate,Remaining_Life,-Climate_Adjusted_CF)</code> ตรวจว่าสถานการณ์ ก ได้ราว 240.72 ล้านบาท (PV ใช้ตัวคูณเต็ม 3.79079 จึงต่างกันไม่เกิน 0.01) แล้วใช้ Goal Seek หาราคาคาร์บอนที่ทำให้มูลค่าจากการใช้เท่ากับ 250 ล้านบาท</li>
+<li><b>ดัชนีความพร้อม</b> ใส่น้ำหนักห้ามิติในช่วง <code>B2:B6</code> และคะแนนในช่วง <code>C2:C6</code> แล้วคำนวณ <code>=SUMPRODUCT(B2:B6,C2:C6)</code> ตรวจว่าได้ 1.925 และคำนวณศักยภาพเพิ่ม <code>=B2*(4-C2)</code> เพื่อจัดลำดับ</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดความเสี่ยงและความพร้อมด้วย Power BI</h3>
+<ol>
+<li>นำเข้าทะเบียนความเสี่ยง สร้างแผนภูมิกระจาย แกน X คะแนนโอกาส แกน Y ผลขาดทุน ขนาดฟองคือผลขาดทุนที่คาดหมาย และให้สีฟองตามความเร็วของความเสี่ยงที่ผู้เรียนประเมินเอง</li>
+<li>นำเข้าไฟล์ความพร้อม สร้างแผนภูมิแท่งก่อนและหลังปรับปรุง และหน่วยวัด DAX <code>Readiness_Index = SUMX(Readiness, Readiness[Weight] * Readiness[Score_SiamFoods_Before])</code> พร้อมตัวกรองเปรียบเทียบกับ บมจ. ไพลินบรรจุภัณฑ์ตัวอย่าง</li>
+<li>นำเข้าทะเบียนข้อมูล ทำตารางสัญญาณสามสีและการ์ดนับตัวชี้วัดสีแดงตามเจ้าของ</li>
+</ol>
+<h3 id="lab3">ระดับที่ 3: ตัววัดที่ปรับตามความเสี่ยง สถานการณ์ ความพร้อม และคุณภาพข้อมูลด้วย Python</h3>
+<p>โค้ดต่อไปนี้รันได้บน Python 3 ที่มี pandas numpy และ scipy วางไว้ในโฟลเดอร์เดียวกับไฟล์ข้อมูล ผลรันแสดงด้านล่างและตรงกับตารางที่ 16.5 16.6 16.10 16.12 และ 16.15</p>
+<pre># ปฏิบัติการระดับที่ 3 บทที่ 16 (ข้อมูลสมมติเพื่อการอธิบาย ไฟล์ CSV อยู่ในโฟลเดอร์เดียวกัน)
+import itertools
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+# 1) CFaR (ร้อยละ 95) RAROC และมูลค่าเพิ่มทางเศรษฐกิจที่ปรับตามความเสี่ยง (ตัวอย่างที่ 16.2)
+z95, hurdle = round(norm.ppf(0.95), 3), 0.16  # 1.645 ตามบท
+dv = pd.read_csv("SiamFoods_Ch16_Divisions_25X5.csv")
+dv["CFaR_95"] = z95 * dv.Sigma_CF_MTHB
+dv["Worst_CF"] = dv.E_CF_MTHB - dv.CFaR_95
+dv["RAROC_pct"] = (dv.NOPAT_MTHB - dv.Expected_Loss_MTHB) / dv.Economic_Capital_MTHB * 100
+dv["RA_EVA"] = dv.NOPAT_MTHB - dv.Expected_Loss_MTHB - dv.Economic_Capital_MTHB * hurdle
+print("== 1 CFaR และ RAROC (ล้านบาท)")
+print(dv[["Division", "CFaR_95", "Worst_CF", "RAROC_pct", "RA_EVA"]].round(3).to_string(index=False))
+
+# 2) สถานการณ์ด้านสภาพภูมิอากาศและมูลค่าจากการใช้ตาม TAS 36 (ตัวอย่างที่ 16.5)
+sc = pd.read_csv("SiamFoods_Ch16_ClimateScenarios_NakhonPathom.csv")
+pv = 3.7908  # PVIFA 10% 5 ปี ตามบท
+sc["Carbon_MTHB"] = sc.Emissions_tCO2e * sc.Carbon_Price_THB / 1e6
+sc["Adj_CF"] = sc.Baseline_CF_MTHB - sc.Carbon_MTHB - sc.Physical_Loss_MTHB
+sc["VIU"] = sc.Adj_CF * pv
+sc["Impairment"] = np.maximum(0, sc.Carrying_Amount_MTHB - sc.VIU)
+e_viu = (sc.Probability * sc.VIU).sum()
+print("\n== 2 สถานการณ์และ TAS 36 (ล้านบาท)")
+print(sc[["Scenario", "Adj_CF", "VIU", "Impairment"]].round(2).to_string(index=False))
+print(f"VIU คาดหมาย {e_viu:,.2f} · ผลขาดทุนจากการด้อยค่าคาดหมาย {250 - e_viu:,.2f}")
+crit = (80 - 3 - 250 / pv) * 1e6 / sc.Emissions_tCO2e.iloc[0]
+print(f"ราคาคาร์บอนวิกฤตของสถานการณ์ ก (VIU = 250) = {crit:,.2f} บาทต่อ tCO2e")
+
+# 3) ดัชนีความพร้อมห้ามิติ (ตัวอย่างที่ 16.6)
+rd = pd.read_csv("SiamFoods_Ch16_Readiness_25X4.csv")
+for col in ["Score_SiamFoods_Before", "Score_SiamFoods_Target", "Score_Pailin_SET50"]:
+    ri = (rd.Weight * rd[col]).sum()
+    print(f"\n== 3 ดัชนีความพร้อม {col}: {ri:.3f} (ร้อยละ {ri * 20:.2f})" if col.endswith("Before") else f"   ดัชนีความพร้อม {col}: {ri:.3f} (ร้อยละ {ri * 20:.2f})", end="")
+gain = (rd.Weight * (4 - rd.Score_SiamFoods_Before)).round(3)
+print("\nศักยภาพเพิ่มของดัชนีความพร้อมถ้ายกถึงระดับ 4:", dict(zip(rd.Dim_No, gain)))
+
+# 4) ก๊าซเรือนกระจก โรงงานสมุทรสาคร ปี 25X3 และการตรวจคุณภาพข้อมูล (ตัวอย่างที่ 16.4 ค่าตรงบทที่ 15)
+act = pd.read_csv("SiamFoods_Ch16_GHG_Activity_25X3.csv")
+EF = {"LPG_kg": 3.10, "Diesel_L": 2.70, "CH4_kg": 27.0}
+GWP = {"AR6": 0.5 * 771 + 0.5 * 3740, "AR4": 0.5 * 675 + 0.5 * 3500}
+base = sum(act[c].sum() * f for c, f in EF.items()) / 1000
+print("\n== 4 ก๊าซเรือนกระจกสมุทรสาคร (tCO2e)")
+for v, g in GWP.items():
+    print(f"ขอบเขตที่ 1 ({v}) = {base + act.R410A_TopUp_kg.sum() * g / 1000:,.2f}")
+print(f"ขอบเขตที่ 2 ตามพื้นที่ตั้ง = {act.kWh_Bill.sum() * 0.4750 / 1000:,.2f} · ตามตลาด = {(act.kWh_Bill.sum() - act.REC_kWh.sum()) * 0.4750 / 1000:,.2f}")
+act["Diff_pct"] = (act.kWh_IoT_SubMeter_Sum / act.kWh_Bill - 1) * 100
+print("มิเตอร์ย่อยหาย:", act[act.kWh_IoT_SubMeter_Sum.isna()].Month.tolist(),
+      "· ต่างจากใบแจ้งหนี้เกินร้อยละ 2:", act[act.Diff_pct.abs() &gt; 2].Month.tolist(),
+      "· ดีเซลประมาณการ:", act[act.Diesel_Source != "ใบเสร็จบัตรน้ำมัน"].Month.tolist())
+
+# 5) แผนกำไรที่ปรับตามความเสี่ยง โรงงานสมุทรสาคร ปี 25X5 (ตัวอย่างที่ 16.3)
+OP, FLOOR = 240.0, 150.0
+rk = pd.read_csv("SiamFoods_Ch16_RiskRegister_25X5.csv")
+def summary(p, loss, cost=0.0):
+    rows = []
+    for c in itertools.product([0, 1], repeat=len(p)):
+        pr = np.prod([pi if ci else 1 - pi for ci, pi in zip(c, p)])
+        rows.append((OP - cost - sum(l for ci, l in zip(c, loss) if ci), pr))
+    d = pd.DataFrame(rows, columns=["profit", "prob"]).sort_values("profit")
+    d["cum"] = d.prob.cumsum()
+    return sum(a * b for a, b in zip(p, loss)), d[d.cum &gt;= 0.1 - 1e-12].profit.iloc[0], d[d.profit &lt; FLOOR].prob.sum() * 100
+p, loss = rk.Probability.tolist(), rk.Loss_MTHB.tolist()
+print("\n== 5 แผนกำไรปรับตามความเสี่ยง")
+el, p10, below = summary(p, loss)
+print(f"แผนเดิม: ผลขาดทุนที่คาดหมาย {el:,.2f} · P10 {p10:,.2f} · โอกาสต่ำกว่า {FLOOR:.0f} = {below:.2f}%")
+p1 = p.copy(); p1[1], p1[4] = 0.05, 0.04
+el, p10, below = summary(p1, loss, 4.5)
+print(f"มาตรการ M1: ผลขาดทุนที่คาดหมาย {el:,.2f} · P10 {p10:,.2f} · โอกาสต่ำกว่า {FLOOR:.0f} = {below:.2f}%")</pre>
+<p>ผลรัน</p>
+<pre>== 1 CFaR และ RAROC (ล้านบาท)
+Division  CFaR_95  Worst_CF  RAROC_pct  RA_EVA
+       A   24.675    95.325       20.0    16.0
+       B   74.025    75.975       15.0    -6.0
+
+== 2 สถานการณ์และ TAS 36 (ล้านบาท)
+                                       Scenario  Adj_CF    VIU  Impairment
+     ก. เปลี่ยนผ่านอย่างเป็นระเบียบ (ราว 1.5°C)    63.5 240.72        9.28
+ข. เปลี่ยนผ่านล่าช้าและไม่เป็นระเบียบ (ราว 2°C)    64.4 244.13        5.87
+                 ค. โลกร้อนรุนแรง (มากกว่า 3°C)    55.6 210.77       39.23
+VIU คาดหมาย 236.43 · ผลขาดทุนจากการด้อยค่าคาดหมาย 13.57
+ราคาคาร์บอนวิกฤตของสถานการณ์ ก (VIU = 250) = 1,227.87 บาทต่อ tCO2e
+
+== 3 ดัชนีความพร้อม Score_SiamFoods_Before: 1.925 (ร้อยละ 38.50)   ดัชนีความพร้อม Score_SiamFoods_Target: 4.270 (ร้อยละ 85.40)   ดัชนีความพร้อม Score_Pailin_SET50: 2.370 (ร้อยละ 47.40)
+ศักยภาพเพิ่มของดัชนีความพร้อมถ้ายกถึงระดับ 4: {1: 0.225, 2: 0.5, 3: 0.55, 4: 0.5, 5: 0.3}
+
+== 4 ก๊าซเรือนกระจกสมุทรสาคร (tCO2e)
+ขอบเขตที่ 1 (AR6) = 3,240.00
+ขอบเขตที่ 1 (AR4) = 3,219.84
+ขอบเขตที่ 2 ตามพื้นที่ตั้ง = 10,260.00 · ตามตลาด = 9,547.50
+มิเตอร์ย่อยหาย: [11] · ต่างจากใบแจ้งหนี้เกินร้อยละ 2: [6] · ดีเซลประมาณการ: [3]
+
+== 5 แผนกำไรปรับตามความเสี่ยง
+แผนเดิม: ผลขาดทุนที่คาดหมาย 44.67 · P10 126.02 · โอกาสต่ำกว่า 150 = 15.21%
+มาตรการ M1: ผลขาดทุนที่คาดหมาย 30.75 · P10 165.92 · โอกาสต่ำกว่า 150 = 7.60%</pre>
+<p>ผู้เรียนควรทดลอง (1) เปลี่ยน σ ของสาย B เป็น 30 ล้านบาท แล้วอธิบายว่าเหตุใด RAROC ไม่เปลี่ยน (2) เพิ่มความเสียหายทางกายภาพของสถานการณ์ ค ร้อยละ 20 แล้วคำนวณมูลค่าจากการใช้คาดหมายใหม่ และ (3) ใส่ค่ามิเตอร์ย่อยเดือนที่ 11 เท่ากับร้อยละ 97 ของใบแจ้งหนี้ แล้วดูรายงานข้อยกเว้น</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ความพร้อมห้ามิติ: แถบเลื่อนคะแนน ดัชนี แผนภาพเรดาร์ และลำดับตามศักยภาพเพิ่ม (2) CFaR และ RAROC: ระดับความเชื่อมั่นร้อยละ 95 หรือ 99 (3) สถานการณ์และ TAS 36: ราคาคาร์บอน ความเสียหายทางกายภาพ ความน่าจะเป็น และราคาคาร์บอนวิกฤต (4) ตรวจความสอดคล้องของสมมติฐาน: หม้อไอน้ำและหุ้นกู้จากกรณีศึกษาที่ 16.1 (5) ทะเบียนความเสี่ยงและแผนปรับตามความเสี่ยง: มาตรการ M1 ถึง M3 และโอกาสที่กำไรต่ำกว่าเกณฑ์ (6) ก๊าซเรือนกระจกขอบเขตที่ 1 และ 2: ค่า GWP แบบ AR4 หรือ AR6 (7) สรุปผลและส่งออก: การพิมพ์ ไฟล์ CSV และไฟล์ JSON สำหรับแอปบทที่ 19</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 16.3 (44.67 ล้านบาท) 16.5 (ร้อยละ 20.00 และ 15.00) 16.6 (ร้อยละ 15.21 และ 7.60) 16.10 (22,500 tCO<sub>2</sub>e จากบทที่ 15) 16.12 (236.43 ล้านบาท) และ 16.15 (1.925)</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 16: Risk, Integrated Performance Management and IFRS S1 and S2</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that disclosures under IFRS S1 and IFRS S2 are credible only when an entity manages sustainability risks through the same systems it uses for planning, budgeting, and performance measurement. Using the continuous case of the fictional Siam Foods Example Public Company Limited, it applies the COSO (2017) enterprise risk management framework and a monetised climate risk register, develops cash flow at risk (CFaR), risk-adjusted return on capital (RAROC), and risk-adjusted EVA, and tests a risk-adjusted profit plan against a quantified risk appetite. Drawing on integrated thinking, the six capitals, and the management control evidence of Rahi et al. (2022) and Beusch et al. (2022), it analyses the four core content areas, financial materiality, connected information, transition reliefs, and the 2025 amendments to IFRS S2, with a Scope 1 and 2 example. It models three climate scenarios and their effects on value in use under TAS 36. Finally, it proposes the authors' five-dimension readiness model, a synthesis not yet statistically validated, and links it to COSO (2023) guidance on internal control over sustainability reporting, ISSA 5000, and the regulations of the Securities and Exchange Commission of Thailand, effective 26 October 2026, which phase in mandatory reporting from SET50 companies for 2027 to all listed companies and funds by 2030, with transition reliefs and required verification of greenhouse gas data.</p>
+<p><i>Keywords:</i> enterprise risk management; cash flow at risk; RAROC; integrated thinking; IFRS S1; IFRS S2; climate scenario analysis; internal control over sustainability reporting</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

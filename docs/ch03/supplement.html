@@ -1,0 +1,149 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 3</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 3 การวิเคราะห์ข้อมูล ระบบธุรกิจอัจฉริยะ และปัญญาประดิษฐ์สำหรับการบัญชีบริหาร</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการนี้ใช้ชุดข้อมูลสมมติประกอบตำราของ บมจ. สยามฟู้ดส์ตัวอย่าง ซึ่งคณะผู้เขียนสร้างด้วยโปรแกรมสุ่มที่กำหนดค่าเริ่มต้นคงที่ ประกอบด้วยสามไฟล์ (1) <code>production_orders.csv</code> ตัวอย่างใบสั่งผลิต 40 ใบที่ดึงจากเดือนตุลาคม 25X2 ครอบคลุมสินค้าสี่กลุ่ม (รหัส PLT โปรตีนพืช SHP กุ้ง SEA อาหารทะเลแปรรูป และ RTE อาหารพร้อมรับประทาน) คอลัมน์ <code>Order_ID</code> <code>Product_Code</code> (รูปแบบ ERP เช่น <code>SF-PLT-001</code>) <code>Order_Date</code> <code>Direct_Material_Cost</code> และ <code>Year_Label</code> (ป้ายปีสัญลักษณ์) ยอดควบคุม 5,800,000 บาท (2) <code>freezing_batches.csv</code> ล็อตแช่แข็ง 141 แถว คอลัมน์ <code>Batch_ID</code> <code>Order_ID</code> <code>WMS_Product_Code</code> (รูปแบบ WMS เช่น <code>PLT001</code>) <code>Batch_Weight_kg</code> <code>Freezing_Hours</code> <code>kWh_Used</code> และ <code>Doc_Status</code> มีเอกสารยกเลิก 2 แถว และ (3) <code>expense_claims.csv</code> รายการเบิกจ่ายค่าขนส่งและโสหุ้ย 6,000 รายการ 24 เดือน (พฤศจิกายน 25X1 − 1 ถึงตุลาคม 25X2) พร้อมตัวแปรเป้าหมาย <code>Is_Anomaly</code> และป้ายปีสัญลักษณ์ <code>Year_Label</code> ดาวน์โหลดทั้งสามไฟล์ได้ที่ drvitpd.github.io/modern-management-accounting-textbook/ch03/data/ หรือจากแอปประจำบท</p>
+<h3>ระดับที่ 1: การทำ ETL และป้องกันการนับซ้ำด้วย Power Query ใน Microsoft Excel <span class="tag">[LO 3.2 · วิเคราะห์]</span></h3>
+<ol>
+<li>ไปที่ <code>Data &gt; Get Data &gt; From File</code> นำเข้า <code>production_orders.csv</code> (ระดับใบสั่งผลิต) และ <code>freezing_batches.csv</code> (ระดับล็อต) เข้า Power Query Editor</li>
+<li>สร้างคอลัมน์รหัสสินค้ามาตรฐานในตารางใบสั่งผลิต ด้วย <code>Transform &gt; Replace Values</code> สองครั้ง ครั้งแรกแทน <code>SF-</code> ด้วยค่าว่าง ครั้งที่สองแทน <code>-</code> ด้วยค่าว่าง รหัส <code>SF-PLT-001</code> จึงเป็น <code>PLT001</code> ตรงกับ WMS (ถ้าลบเฉพาะขีดจะได้ <code>SFPLT001</code> ซึ่งจับคู่ไม่ได้) สำหรับรหัสที่ไม่มีรูปแบบคงที่ ควรสร้างตารางจับคู่รหัสที่มีเจ้าของข้อมูลรับผิดชอบ แล้วกรองแถว <code>Doc_Status = "Cancelled"</code> ออก</li>
+<li>ก่อนเชื่อมตาราง เลือกตาราง <code>freezing_batches</code> แล้วใช้ <code>Home &gt; Group By</code> จัดกลุ่มตาม <code>Order_ID</code> เพื่อรวม <code>Freezing_Hours</code> <code>kWh_Used</code> และ <code>Batch_Weight_kg</code> เป็นระดับใบสั่งผลิต จากนั้นใช้ <code>Merge Queries</code> เชื่อมกับตารางใบสั่งผลิต แล้วตรวจว่าผลรวม <code>Direct_Material_Cost</code> ก่อนและหลังเชื่อมเท่ากันที่ 5,800,000 บาท</li>
+<li>ทดลองเชื่อมโดยไม่ยุบรวมก่อน แล้วบันทึกยอดที่ได้ (20,300,000 บาท) เพื่อเห็นขนาดของการนับซ้ำด้วยตนเอง</li>
+</ol>
+<p>สคริปต์ Python ต่อไปนี้ทำขั้นตอนเดียวกันเพื่อใช้ตรวจคำตอบ เมื่อรันแล้วควรได้ยอดควบคุม 5,800,000 บาท ยอดจากวิธีที่ผิด 20,300,000 บาท และยอดจากวิธีแก้ทั้งสองวิธี 5,800,000 บาท</p>
+<pre>import pandas as pd
+
+po = pd.read_csv("production_orders.csv")
+fb = pd.read_csv("freezing_batches.csv")
+
+# ขั้นที่ 2: ปรับรหัสสินค้าให้ตรงกัน และกรองเอกสารยกเลิก
+po["Product_Key"] = (po["Product_Code"]
+                     .str.replace("SF-", "", regex=False)
+                     .str.replace("-", "", regex=False))
+fb = fb[fb["Doc_Status"] != "Cancelled"].copy()
+# ยอดควบคุม 5,800,000 บาท
+control_total = po["Direct_Material_Cost"].sum()
+
+# วิธีที่ผิด: เชื่อมหนึ่งต่อกลุ่มแล้วรวม ได้ 20,300,000 บาท (fan trap)
+wrong = po.merge(fb, on="Order_ID")["Direct_Material_Cost"].sum()
+
+# วิธีแก้ที่ 1: ยุบรวมล็อตเป็นระดับใบสั่งผลิตก่อนเชื่อม (1:1)
+agg = fb.groupby("Order_ID", as_index=False).agg(
+    Freezing_Hours=("Freezing_Hours", "sum"),
+    kWh_Used=("kWh_Used", "sum"),
+    Weight_kg=("Batch_Weight_kg", "sum"))
+right = po.merge(agg, on="Order_ID", how="left")
+
+# วิธีแก้ที่ 2: ปันต้นทุนวัตถุดิบลงล็อตตามน้ำหนัก
+fb = fb.merge(po[["Order_ID", "Direct_Material_Cost"]], on="Order_ID")
+w_total = fb.groupby("Order_ID")["Batch_Weight_kg"].transform("sum")
+fb["DM_Allocated"] = (fb["Direct_Material_Cost"]
+                      * fb["Batch_Weight_kg"] / w_total)
+
+print(control_total, wrong,
+      right["Direct_Material_Cost"].sum(),
+      round(fb["DM_Allocated"].sum()))</pre>
+<h3>ระดับที่ 2: เค้าร่างแบบดาวและมาตรวัด DAX สำหรับแผนภูมิน้ำตกใน Power BI <span class="tag">[LO 3.3 · สร้างสรรค์]</span></h3>
+<ol>
+<li>ในมุมมอง <code>Model View</code> ของ Power BI Desktop สร้างความสัมพันธ์แบบหนึ่งต่อกลุ่ม (<code>1:*</code>, single cross-filter direction) จากตารางมิติ <code>Dim_Date</code> <code>Dim_Product</code> <code>Dim_CostCenter</code> และ <code>Dim_Customer</code> ไปยังตารางข้อเท็จจริง <code>Fact_Cost_Profit</code> ตามภาพที่ 3.2 และประกาศระดับความละเอียดของตารางข้อเท็จจริงในคำอธิบายตาราง</li>
+<li>สร้างมาตรวัด DAX สำหรับผลต่างรวมและผลต่างตามตัวผลักดัน แล้วใช้ภาพแผนภูมิน้ำตกแสดงจากกำไรตามงบไปยังกำไรจริง โดยกำหนดลำดับแท่งตามภาพที่ 3.3 และกำหนดสีตามผลต่อกำไร</li>
+</ol>
+<pre>Total_Actual_Cost = SUM('Fact_Cost_Profit'[Actual_Cost_THB])
+Total_Std_Cost    = SUM('Fact_Cost_Profit'[Std_Cost_THB])
+
+// ผลต่างต้นทุน (ค่าบวก = น่าพอใจ เมื่อต้นทุนจริงต่ำกว่ามาตรฐาน)
+Cost_Variance_THB = [Total_Std_Cost] - [Total_Actual_Cost]
+Cost_Variance_Pct = DIVIDE([Cost_Variance_THB], [Total_Std_Cost], 0)
+
+// ผลต่างตามตัวผลักดัน สำหรับแท่งของแผนภูมิน้ำตก
+Energy_Variance_THB =
+    SUM('Fact_Cost_Profit'[Std_Energy_THB])
+        - SUM('Fact_Cost_Profit'[Actual_Energy_THB])
+Variance_Label = IF([Cost_Variance_THB] &gt;= 0, "F", "U")</pre>
+<p>เมื่อสร้างแดชบอร์ดเสร็จ ให้เขียนเรื่องเล่าสามส่วนตามโครงสร้างการเล่าเรื่องด้วยข้อมูลในหัวข้อ 3.3.2 ไม่เกินครึ่งหน้า และระบุยอดควบคุมที่กระทบแล้วไว้ใต้แผนภูมิ ใช้เกณฑ์ให้คะแนนในตารางที่ 3.20</p>
+<h3>ระดับที่ 3: ตารางความสับสนและการเลือกจุดตัดด้วย Python <span class="tag">[LO 3.5 · ประยุกต์ใช้]</span></h3>
+<p>สคริปต์ส่วนที่ 1 และ 2 คำนวณตารางที่ 3.9 และ 3.10 จากความน่าจะเป็นที่กำหนดเพื่อการสอน ส่วนที่ 3 ฝึกแบบจำลองป่าสุ่มจริงบนข้อมูลเบิกจ่าย 24 เดือน แบ่งข้อมูลตามเวลา และเลือกจุดตัดบนชุดเลือกจุดตัดก่อนทดสอบครั้งเดียว</p>
+<pre>import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (confusion_matrix, precision_score,
+                             recall_score, f1_score)
+
+
+# 1. ตารางความสับสนและต้นทุนความผิดพลาดทางบัญชี
+#    (C_FP = 400 บาท, C_FN = 12,000 บาท)
+def evaluate_accounting_threshold(y_true, y_prob, threshold=0.50,
+                                  c_fp=400, c_fn=12000):
+    y_pred = (y_prob &gt;= threshold).astype(int)
+    tn, fp, fn, tp = confusion_matrix(
+        y_true, y_pred, labels=[0, 1]).ravel()
+    acc = (tp + tn) / len(y_true)
+    prec = precision_score(y_true, y_pred, zero_division=0)
+    rec = recall_score(y_true, y_pred, zero_division=0)
+    f1 = f1_score(y_true, y_pred, zero_division=0)
+    total_cost = (fp * c_fp) + (fn * c_fn)
+    print(f"Threshold={threshold:.2f} | TP={tp:3d}, FP={fp:3d}, "
+          f"FN={fn:3d}, TN={tn:4d}")
+    print(f"    Acc={acc:.2%} | Prec={prec:.2%} | Recall={rec:.2%} "
+          f"| F1={f1:.2%} | Cost={total_cost:,.0f} THB")
+    return total_cost
+
+
+# 2. ตัวอย่างตารางที่ 3.9 (N = 1,000: ผิดปกติจริง 50 ปกติจริง 950)
+#    ความน่าจะเป็นกำหนดเพื่อการสอน
+y_true_test = np.array([1] * 50 + [0] * 950)
+y_prob_test = np.concatenate([
+    # รายการผิดปกติจริง 50 รายการ
+    np.array([0.85] * 32 + [0.35] * 14 + [0.10] * 4),
+    # รายการปกติจริง 950 รายการ
+    np.array([0.65] * 12 + [0.30] * 32 + [0.05] * 906),
+])
+evaluate_accounting_threshold(y_true_test, y_prob_test, 0.50)
+evaluate_accounting_threshold(y_true_test, y_prob_test, 0.25)
+# ตารางที่ 3.10
+for t in [0.05, 0.10, 0.25, 0.35, 0.50, 0.70, 0.90]:
+    evaluate_accounting_threshold(y_true_test, y_prob_test, t)
+
+# 3. ฝึกป่าสุ่มบนข้อมูลเบิกจ่าย 24 เดือน แบ่งตามลำดับเวลา
+#    เพื่อป้องกันการรั่วไหลของข้อมูลอนาคต
+df = pd.read_csv("expense_claims.csv")
+feats = ["Amount_THB", "Weekend_Post", "Dup_Ref_30d",
+         "Round_Amount", "New_Vendor", "Approve_Gap_Hours"]
+m = df["Month_Index"]
+train = df[m &lt; 18]
+valid = df[(m &gt;= 18) &amp; (m &lt; 21)]
+test = df[m &gt;= 21]
+rf = RandomForestClassifier(n_estimators=300, min_samples_leaf=10,
+                            random_state=2569)
+rf.fit(train[feats], train["Is_Anomaly"])
+p_valid = rf.predict_proba(valid[feats])[:, 1]
+p_test = rf.predict_proba(test[feats])[:, 1]
+y_valid = valid["Is_Anomaly"].values
+grid = np.round(np.arange(0.01, 0.96, 0.01), 2)
+costs = [(t, ((p_valid &gt;= t) &amp; (y_valid == 0)).sum() * 400
+          + ((p_valid &lt; t) &amp; (y_valid == 1)).sum() * 12000)
+         for t in grid]
+# ได้ 0.02 (t* เชิงทฤษฎี 0.032)
+best_t = min(costs, key=lambda x: x[1])[0]
+y_test = test["Is_Anomaly"].values
+evaluate_accounting_threshold(y_test, p_test, threshold=0.50)
+evaluate_accounting_threshold(y_test, p_test, threshold=best_t)</pre>
+<p>ผลรันที่ควรได้: ที่จุดตัด 0.50 และ 0.25 ได้ต้นทุน 220,800 และ 65,600 บาท ตามตารางที่ 3.9 และบนชุดทดสอบของป่าสุ่ม จุดตัด 0.50 ได้ความถูกต้องรวมร้อยละ 97.84 แต่ TP = 0 ต้นทุน 192,000 บาท ส่วนจุดตัด 0.02 ได้ TP = 13 จาก 16 ต้นทุน 82,800 บาท ให้ผู้เรียนอธิบายว่าเหตุใดจุดตัดที่ดีที่สุดจึงใกล้ t* และถ้าฝึกแบบจำลองด้วย <code>class_weight="balanced"</code> ผลจะเปลี่ยนอย่างไร</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>ข้อมูลตัวอย่าง</b> ชุดที่ 1 ข้อมูลใบสั่งผลิต ล็อตแช่แข็ง และรายการเบิกจ่ายของ บมจ. สยามฟู้ดส์ตัวอย่าง (ชุดเดียวกับปฏิบัติการ) ชุดที่ 2 ข้อมูลผลการดำเนินงานไตรมาสที่ 3 ปี 25X2 ของบริษัท สยามมาร์ทรีเทลตัวอย่าง จำกัด พร้อมร่างรายงานที่ปัญญาประดิษฐ์เขียน ซึ่งมีข้อผิดซ่อนอยู่ 5 จุด (กรณีศึกษาที่ 3.1)</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 3: Data Analytics, Business Intelligence and Artificial Intelligence for Management Accounting</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p>This chapter follows management accounting data from source systems to board-level decisions. It distinguishes the widely used four-level classification of analytics (descriptive, diagnostic, predictive and prescriptive) from the Managerial Accounting Data Analytics (MADA) framework of Appelbaum et al. (2017), which maps three types of analytics to cost accounting, performance measurement, and planning and decision making. The chapter explains how ERP systems integrate financial accounting and controlling, why analytics move from transaction databases to star-schema data warehouses, and how joining tables of different grain inflates totals (the fan trap), using a worked example from Siam Foods Example Public Company Limited, a fictitious company. It then covers chart selection and three-part data storytelling, evaluates robotic process automation with first-year ROI, payback, NPV and sensitivity analysis, and shows how cost-sensitive threshold selection, including the theoretical threshold equal to the false-positive cost divided by the sum of both error costs, outperforms accuracy-based evaluation on imbalanced data. As the book's main treatment of generative AI hallucination, the chapter classifies intrinsic and extrinsic hallucinations in variance reports, proposes retrieval-augmented generation with a five-step professional skepticism check, and closes with six data quality dimensions and the obligations of Thailand's Personal Data Protection Act B.E. 2562 (2019) for analytics and AI projects.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

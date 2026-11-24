@@ -1,0 +1,4 @@
+Year_Label,Scenario,Probability,Carbon_Price_THB,Physical_Loss_MTHB,Emissions_tCO2e,Baseline_CF_MTHB,Carrying_Amount_MTHB,Remaining_Life_Years
+25X5–25X9,ก. เปลี่ยนผ่านอย่างเป็นระเบียบ (ราว 1.5°C),0.3,1500,3.0,9000,80.0,250.0,5
+25X5–25X9,ข. เปลี่ยนผ่านล่าช้าและไม่เป็นระเบียบ (ราว 2°C),0.5,800,8.4,9000,80.0,250.0,5
+25X5–25X9,ค. โลกร้อนรุนแรง (มากกว่า 3°C),0.2,200,22.6,9000,80.0,250.0,5

@@ -1,0 +1,10 @@
+Parameter,Distribution,P1,P2,P3,Note_TH
+Common_Fixed,Constant,5000000,,,ต้นทุนคงที่ร่วมของสายรีทอร์ตเพาช์
+GC_Price,Constant,100,,,ราคาขายส่งให้ห้าง บาทต่อถุง
+GC_Fixed,Constant,7200000,,,ต้นทุนคงที่ระบุได้ของแกงเขียวหวาน
+GC_Q,Normal,200000,40000,,ค่าพยากรณ์ปริมาณขาย mean sd
+GC_V,Triangular,46,52,61,ต้นทุนผันแปร min mode max
+GC_Target_OI,Constant,4320000,,,กำไรสูงกว่าค่าคาดหมายหนึ่งส่วนเบี่ยงเบน (แบบจำลองปกติ)
+Plan_Q,Normal,500000,50000,,ปริมาณรวมสามสาย mean sd ส่วนผสมคงที่
+Option_B_Extra_Fixed,Constant,6000000,,,ทางเลือก ข เพิ่มต้นทุนคงที่
+Option_B_V_Saving,Constant,12,,,ทางเลือก ข ลดต้นทุนผันแปรต่อถุง

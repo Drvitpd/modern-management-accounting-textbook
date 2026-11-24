@@ -1,0 +1,4 @@
+﻿Scenario,Year_Label,Capacity_Note,Idle_kg,Request_kg,VC_per_kg,Market_Price,Selling_Saved,Fixed_per_kg,Outside_Price,CO2_internal_kg_per_kg,CO2_outside_kg_per_kg
+A_Ample,25X4 H2,กำลังการผลิตว่างเพียงพอ,10000,6000,320,400,12,40,385,0.8,1.3
+B_Full,25X4 H2,เดินเครื่องเต็มกำลังการผลิต,0,6000,320,400,12,40,385,0.8,1.3
+C_Partial,25X4 H2,กำลังการผลิตว่างบางส่วน,3600,6000,320,400,12,40,385,0.8,1.3

@@ -1,0 +1,96 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 4</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 4 ต้นทุนงานสั่งทำและต้นทุนช่วงการผลิตในสภาพแวดล้อม ERP</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง สองไฟล์ ซึ่งเป็นข้อมูลสมมติในรูปแบบข้อมูลส่งออกจาก ERP ได้แก่ <code>SiamFoods_Ch04_ERP_ProcessOrder_Oct25X2.csv</code> (รายการเคลื่อนไหวของใบสั่งกระบวนการ PRC-10002610 แผนกต้มสุกและปอกเปลือก เดือนตุลาคม 25X2 จำนวน 71 แถว ประกอบด้วยงานระหว่างทำยกมา การเบิกกุ้งสด 32 ครั้ง การยืนยันชั่วโมงแรงงาน 31 วัน การคิดโสหุ้ย การโอนออก และการตรวจนับงานปลายงวด) และ <code>SiamFoods_Ch04_MFCA_QtyCenter_Nov25X2.csv</code> (มวลและต้นทุนของศูนย์ปริมาณ (quantity center) สี่ศูนย์ รหัส QtyC1 ถึง QtyC4 เดือนพฤศจิกายน 25X2 ตั้งรหัสเช่นนี้เพื่อไม่ให้สับสนกับคำย่อ QC ของการควบคุมคุณภาพ ต้นทุนวัสดุของศูนย์ถัดไปรวมต้นทุนผลิตภัณฑ์ที่มีมูลค่าบวกที่รับต่อมา ซึ่งแยกไว้ในคอลัมน์ <code>Transferred_In_Cost</code>) ไฟล์ทั้งสองมีคอลัมน์ Year_Label ระบุปีสัญลักษณ์ 25X2 และอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: แม่แบบรายงานต้นทุนการผลิต 5 ขั้นตอนด้วย Microsoft Excel</h3>
+<ol>
+<li>สรุปข้อมูลส่งออกด้วย PivotTable หรือ SUMIFS เป็นตารางพารามิเตอร์ (parameter table) ในช่วง <code>B4:D8</code> ได้แก่ หน่วยต้นงวด <code>B4</code> (40) หน่วยเริ่มใหม่ <code>B5</code> (160) หน่วยโอนออก <code>B6</code> (150) หน่วยปลายงวด <code>B7</code> (50) ขั้นความสำเร็จด้านวัตถุดิบในคอลัมน์ C และด้านแปลงสภาพในคอลัมน์ D (<code>C4</code>=100%, <code>D4</code>=60%, <code>C7</code>=100%, <code>D7</code>=40%) และต้นทุนในแถว 8</li>
+<li>ตั้งสูตรตรวจสมดุลหน่วยกายภาพ <code>=IF(B4+B5=B6+B7,"สมดุล","หน่วยไม่สมดุล")</code></li>
+<li>หน่วยเทียบวิธี WA: วัตถุดิบ <code>=B6+B7*C7</code> แปลงสภาพ <code>=B6+B7*D7</code> · วิธี FIFO: วัตถุดิบ <code>=B4*(1-C4)+(B6-B4)+B7*C7</code> แปลงสภาพ <code>=B4*(1-D4)+(B6-B4)+B7*D7</code></li>
+<li>ทดลองเปลี่ยนราคากุ้งสดของเดือนตุลาคมจาก 161 เป็น 175 บาทต่อกิโลกรัม แล้วสังเกตว่าผลต่างต้นทุนต่อตันระหว่าง WA กับ FIFO กว้างขึ้นเท่าใด</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ด (dashboard) ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ MFCA เป็นตาราง <code>MFCA</code> สร้างแผนภูมิแท่งซ้อนเปรียบเทียบต้นทุนผลิตภัณฑ์ที่มีมูลค่าบวก (สีเขียว) กับต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบ (สีแดง) แยกตาม QtyC1 ถึง QtyC4</li>
+<li>สร้างมาตรวัดที่คำนวณรายศูนย์ปริมาณก่อนแล้วจึงรวมด้วย SUMX เพื่อให้ผลรวมระดับโรงงานถูกต้อง</li>
+</ol>
+<pre>Negative_Product_Cost =
+SUMX ( 'MFCA',
+    ( 1 - DIVIDE ( 'MFCA'[Positive_Output_kg], 'MFCA'[Total_Input_kg] ) )
+        * ( 'MFCA'[Material_Cost] + 'MFCA'[System_Cost] + 'MFCA'[Energy_Cost] )
+    + 'MFCA'[Waste_Mgmt_Cost] )
+
+Added_Cost =
+SUMX ( 'MFCA', 'MFCA'[Material_Cost] - 'MFCA'[Transferred_In_Cost]
+    + 'MFCA'[System_Cost] + 'MFCA'[Energy_Cost] + 'MFCA'[Waste_Mgmt_Cost] )
+
+Negative_Cost_Pct = DIVIDE ( [Negative_Product_Cost], [Added_Cost] )</pre>
+<p>ตัวเศษคำนวณรายศูนย์ก่อนแล้วจึงรวม ถ้าคำนวณสัดส่วนมวลจากผลรวมของทุกศูนย์ก่อนแล้วคูณกับผลรวมต้นทุน แถวรวมจะผิด เพราะศูนย์ที่สูญเสียสูงจะเฉลี่ยรวมกับศูนย์อื่น ตัวหารใช้ต้นทุนที่เพิ่มขึ้นในแต่ละศูนย์ (ไม่รวมต้นทุนรับโอน) เพราะต้นทุนวัสดุของ QtyC2 ถึง QtyC4 รวมต้นทุนผลิตภัณฑ์ที่มีมูลค่าบวกที่รับต่อมาจากศูนย์ก่อนหน้า ถ้านำต้นทุนวัสดุทั้งหมดของทุกศูนย์มารวมกัน ต้นทุนกุ้งสดจะนับซ้ำหลายครั้งจนฐานต้นทุนสูงถึงราว 180 ล้านบาท และสัดส่วนผลิตภัณฑ์ที่มีมูลค่าลบระดับโรงงานจะเหลือราวร้อยละ 8.3 ซึ่งต่ำเกินจริง ฐานที่ถูกต้องคือต้นทุนที่เกิดจริงทั้งเดือน 62.25 ล้านบาท ทำให้สัดส่วนผลิตภัณฑ์ที่มีมูลค่าลบเท่ากับราวร้อยละ 24.1</p>
+<h3 id="lab3">ระดับที่ 3: รายงานต้นทุนการผลิตและตาราง MFCA อัตโนมัติด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านข้อมูลส่งออกจาก ERP ตรวจสมดุลหน่วย คำนวณรายงานต้นทุนการผลิตทั้งวิธี WA และ FIFO ให้ตรงกับตารางที่ 4.6 แล้วคำนวณตาราง MFCA รายศูนย์ปริมาณ (รันทดสอบด้วย Python 3 และ pandas)</p>
+<pre>import pandas as pd
+pd.options.display.float_format = "{:,.2f}".format
+
+# 1. อ่านข้อมูลส่งออกจาก ERP (รูปแบบรหัสตัวอย่าง) แล้วสรุปเป็นข้อมูลรายงานต้นทุนการผลิต
+erp = pd.read_csv("SiamFoods_Ch04_ERP_ProcessOrder_Oct25X2.csv")
+beg = erp[erp.category == "BEG_WIP"].iloc[0]
+end = erp[erp.category == "END_WIP"].iloc[0]
+d = dict(beg_t=beg.qty_kg / 1000, beg_pct=float(beg.pct_cc), beg_dm=beg.amount_dm, beg_cc=beg.amount_cc,
+         start_t=erp.loc[erp.category == "DM", "qty_kg"].sum() / 1000,
+         trans_t=erp.loc[erp.category == "OUT", "qty_kg"].sum() / 1000,
+         end_t=end.qty_kg / 1000, end_pct=float(end.pct_cc),
+         cur_dm=erp.loc[erp.category == "DM", "amount_dm"].sum(),
+         cur_cc=erp.loc[erp.category == "CC", "amount_cc"].sum())
+assert abs(d["beg_t"] + d["start_t"] - d["trans_t"] - d["end_t"]) &lt; 1e-9, "หน่วยกายภาพไม่สมดุล"
+
+# 2. รายงานต้นทุนการผลิต วิธีถัวเฉลี่ยถ่วงน้ำหนัก (WA) และวิธีเข้าก่อนออกก่อน (FIFO)
+def process_cost(d, method):
+    if method == "WA":
+        eup_dm = d["trans_t"] + d["end_t"]
+        eup_cc = d["trans_t"] + d["end_t"] * d["end_pct"]
+        r_dm, r_cc = (d["beg_dm"] + d["cur_dm"]) / eup_dm, (d["beg_cc"] + d["cur_cc"]) / eup_cc
+        trans = d["trans_t"] * (r_dm + r_cc)
+    else:
+        sc = d["trans_t"] - d["beg_t"]                      # เริ่มและเสร็จในงวด
+        eup_dm = sc + d["end_t"]
+        eup_cc = d["beg_t"] * (1 - d["beg_pct"]) + sc + d["end_t"] * d["end_pct"]
+        r_dm, r_cc = d["cur_dm"] / eup_dm, d["cur_cc"] / eup_cc
+        trans = d["beg_dm"] + d["beg_cc"] + d["beg_t"] * (1 - d["beg_pct"]) * r_cc + sc * (r_dm + r_cc)
+    ending = d["end_t"] * r_dm + d["end_t"] * d["end_pct"] * r_cc
+    return dict(method=method, eup_dm=eup_dm, eup_cc=eup_cc, cost_per_t=r_dm + r_cc,
+                transferred=trans, ending_wip=ending, total=trans + ending)
+
+report = pd.DataFrame([process_cost(d, "WA"), process_cost(d, "FIFO")]).set_index("method")
+print(report.round(2).to_string())
+
+# 3. เมทริกซ์ MFCA รายศูนย์ปริมาณ (คำนวณรายศูนย์ก่อนแล้วจึงรวม)
+q = pd.read_csv("SiamFoods_Ch04_MFCA_QtyCenter_Nov25X2.csv")
+q["loss_ratio"] = 1 - q.Positive_Output_kg / q.Total_Input_kg
+base = q.Material_Cost + q.System_Cost + q.Energy_Cost
+q["Negative_Cost"] = q.loss_ratio * base + q.Waste_Mgmt_Cost
+q["Positive_Cost"] = (1 - q.loss_ratio) * base
+q["Negative_Pct"] = q.Negative_Cost / (base + q.Waste_Mgmt_Cost)
+print(q[["QtyC", "loss_ratio", "Positive_Cost", "Negative_Cost", "Negative_Pct"]].round(4).to_string(index=False))
+print(f"ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบรวมทุกศูนย์ = {q.Negative_Cost.sum():,.0f} บาท")
+</pre>
+<p>ผลรันแสดงต้นทุนต่อตันเทียบ 190,658.82 บาท (WA) และ 192,000.00 บาท (FIFO) ต้นทุนโอนออก 28,598,823.53 และ 28,536,000.00 บาท ตรงกับตารางที่ 4.6 ส่วนตาราง MFCA ให้สัดส่วนต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบของ QtyC1 เท่ากับร้อยละ 26.83 ซึ่งเท่ากับล็อตในตารางที่ 4.10 เพราะข้อมูลทั้งเดือนใช้โครงสร้างต้นทุนต่อกิโลกรัมเดียวกัน ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบรวมทั้งสี่ศูนย์เท่ากับ 14,989,288 บาทต่อเดือน หรือร้อยละ 24.08 ของต้นทุนที่เกิดจริง 62,250,000 บาท และร้อยละ 84 อยู่ที่ QtyC1 ข้อมูลนี้ชี้ว่าการลงทุนลดความสูญเสียควรเริ่มที่ศูนย์ปริมาณที่ 1</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) หน่วยเทียบสำเร็จรูปสองวิธี: รายงาน 5 ขั้นตอนแบบ WA และ FIFO พร้อมผลต่าง (2) จุดตรวจสอบคุณภาพและของเสีย: เลื่อนจุดตรวจตั้งแต่ร้อยละ 10 ถึง 100 และดูการเปลี่ยนของของเสียปกติ เกินปกติ และการปันเข้างานปลายงวด (3) ต้นทุนร่วมสี่วิธีและการแปรสภาพต่อ: เปรียบเทียบผลการปันส่วนและตารางกำไรส่วนเพิ่ม (4) MFCA: สมดุลมวลและเมทริกซ์ต้นทุนสี่หมวด พร้อมสถานการณ์ผลประหยัดเงินสด</p>
+<p><b>ข้อมูลตัวอย่าง</b> ชุดที่ 1 ข้อมูลสายกุ้งของ บมจ. สยามฟู้ดส์ตัวอย่าง (ตารางที่ 4.6, 4.7, 4.9 และ 4.10) · ชุดที่ 2 ข้อมูลโรงงานน้ำตาลของบริษัท อ้อยหวานอีสานตัวอย่าง จำกัด ในกรณีศึกษาที่ 4.1</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 4: Job Costing and Process Costing in ERP Environments</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> Opening Part 2 on costing systems and strategic cost management, this chapter explains how cost accumulation systems should follow the physical and technological nature of production and how enterprise resource planning (ERP) systems record cost flows from materials management and production into the general ledger and cost centers. Using the fictional Siam Foods Example Public Company Limited, the chapter contrasts actual and normal costing, builds job cost sheets, and shows that under- or overallocated overhead should first be split into an idle-capacity component, which Thai Accounting Standard No. 2 (TAS 2, para. 13) requires to be expensed, and a residual spending component that may be disposed of by the adjusted allocation-rate, proration, or write-off approach. A five-step production cost report compares the weighted-average and first-in, first-out methods with transferred-in costs. Two inspection-point scenarios demonstrate how inspection timing changes normal and abnormal spoilage and the allocation to ending work in process. Joint costs are allocated by four methods, and sell-or-process-further decisions rely on incremental analysis within Thailand's bio-circular-green (BCG) agro-industries. Finally, material flow cost accounting under ISO 14051 reveals negative product costs, while the chapter cautions that reductions in negative product cost are not equal to cash savings unless physical inputs or saleable outputs change.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

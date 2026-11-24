@@ -1,0 +1,106 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 8</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 8 การวิเคราะห์ต้นทุน ปริมาณ กำไร ภายใต้ความไม่แน่นอน</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์สองไฟล์ในชุดข้อมูลประกอบตำรา ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ 25X3 ได้แก่ <code>SiamFoods_Ch08_RetortLines_25X3.csv</code> (สามแถว ตรงกับตารางที่ 8.3 คอลัมน์ <code>Planned_Units</code> <code>Price_Wholesale</code> <code>Var_Prod_Cost</code> <code>Var_Sell_Cost</code> และ <code>Traceable_Fixed</code>) และ <code>SiamFoods_Ch08_MC_Params_25X3.csv</code> (พารามิเตอร์ของตัวอย่างที่ 8.4 และ 8.5 ต้นทุนคงที่ร่วม และพารามิเตอร์ของทางเลือก ข)</p>
+<h3 id="lab1">ระดับที่ 1: ตารางความไวสองมิติและมอนติคาร์โล 1,000 รอบด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างแผ่นงาน <code>CVP</code> ใส่ราคาขาย <code>B2</code> (100) ต้นทุนผันแปร <code>B3</code> (52) ต้นทุนคงที่ <code>B4</code> (7,200,000) และปริมาณขาย <code>B5</code> (200,000) แล้วเขียนกำไรที่ <code>B7</code> ด้วย <code>=(B2-B3)*B5-B4</code> ผลที่ควรได้คือ 2,400,000 บาท</li>
+<li>สร้างตารางความไวสองมิติ (two-variable data table) ให้แถวบนสุด <code>C9:I9</code> เป็นราคาขาย 85 ถึง 115 บาท ทีละ 5 บาท และคอลัมน์ซ้าย <code>B10:B17</code> เป็นปริมาณขาย 120,000 ถึง 260,000 ถุง ทีละ 20,000 ถุง ใส่ <code>=B7</code> ที่ <code>B9</code> แล้วใช้คำสั่ง Data ตามด้วย What-If Analysis และ Data Table โดยให้ row input cell เป็น <code>B2</code> และ column input cell เป็น <code>B5</code> ใช้การจัดรูปแบบตามเงื่อนไขระบายสีแดงในช่องที่ติดลบ ผลที่ควรสังเกตคือที่ราคา 90 บาท บริษัทต้องขายเกิน 189,474 ถุงจึงจะคุ้มทุน</li>
+<li>สร้างแผ่นงาน <code>MC</code> ให้แถว 2 ถึง 1001 เป็นรอบที่ 1 ถึง 1,000 คอลัมน์ B สุ่มปริมาณขาย <code>=NORM.INV(RAND(),200000,40000)</code> คอลัมน์ C สุ่มตัวเลขสม่ำเสมอ <code>=RAND()</code> คอลัมน์ D แปลงเป็นต้นทุนผันแปรแบบสามเหลี่ยม (46, 52, 61) ด้วยสูตรผกผัน <code>=IF(C2&lt;(52-46)/(61-46),46+SQRT(C2*(61-46)*(52-46)),61-SQRT((1-C2)*(61-46)*(61-52)))</code> และคอลัมน์ E คำนวณกำไร <code>=(100-D2)*B2-7200000</code></li>
+<li>สรุปผลด้วย <code>=AVERAGE(E2:E1001)</code> <code>=COUNTIF(E2:E1001,"&lt;0")/1000</code> <code>=PERCENTILE.INC(E2:E1001,0.05)</code> และ <code>=AVERAGE(D2:D1001)</code> กดปุ่ม F9 หลายครั้งเพื่อดูว่าผลเปลี่ยนไปเท่าใดเมื่อสุ่มใหม่ ผลจาก 1,000 รอบควรใกล้กับผลในตารางที่ 8.9 (โอกาสขาดทุนราวร้อยละ 12 ถึง 15 ค่าเฉลี่ยต้นทุนผันแปรราว 53 บาท) แต่ไม่ตรงทุกรอบ เพราะ Excel ไม่มีค่าเริ่มต้นตัวสุ่มคงที่ และจำนวนรอบน้อยกว่าปฏิบัติการระดับที่ 3 สิบเท่า</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดจำลองสถานการณ์ด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์สายผลิตภัณฑ์เป็นตาราง <code>RetortLines</code> แล้วสร้างพารามิเตอร์จำลองสถานการณ์ (what-if parameter) สามตัวจากเมนู Modeling และ New parameter ได้แก่ <code>Price Change</code> (−0.20 ถึง 0.20) <code>Volume Change</code> (−0.30 ถึง 0.30) และ <code>Fee Rate</code> สำหรับค่าคอมมิชชันช่องทาง (0 ถึง 0.35) Power BI จะสร้างตัวเลื่อนและมาตรวัด <code>[Price Change Value]</code> <code>[Volume Change Value]</code> และ <code>[Fee Rate Value]</code> ให้อัตโนมัติ</li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง ชื่อตารางและคอลัมน์ตรงกับไฟล์ข้อมูล</li>
+<li>วางการ์ดแสดง <code>Sim_OI</code> <code>Sim_BEP_Units</code> และ <code>Sim_MOS_Pct</code> และแผนภูมิแท่งกำไรส่วนเกินรายสายผลิตภัณฑ์ แล้วทดลองเลื่อนราคาลงร้อยละ 5 ร่วมกับปริมาณลงร้อยละ 10 เพื่อเห็นว่าสองความเสี่ยงซ้อนกันอย่างไร</li>
+</ol>
+<pre>Sim_Units = SUM(RetortLines[Planned_Units]) * (1 + [Volume Change Value])
+Sim_CM = SUMX(RetortLines,
+    RetortLines[Planned_Units] * (1 + [Volume Change Value])
+    * (RetortLines[Price_Wholesale] * (1 + [Price Change Value])
+       * (1 - [Fee Rate Value])
+       - RetortLines[Var_Prod_Cost] - RetortLines[Var_Sell_Cost]))
+Total_Fixed = SUM(RetortLines[Traceable_Fixed]) + 5000000
+Sim_OI = [Sim_CM] - [Total_Fixed]
+Sim_WACM = DIVIDE([Sim_CM], [Sim_Units])
+Sim_BEP_Units = DIVIDE([Total_Fixed], [Sim_WACM])
+Sim_MOS_Pct = DIVIDE([Sim_Units] - [Sim_BEP_Units], [Sim_Units])</pre>
+<p>เมื่อตัวเลื่อนทุกตัวอยู่ที่ศูนย์ <code>Sim_OI</code> ควรเท่ากับ 1,250,000 บาท <code>Sim_BEP_Units</code> 467,532.47 (ปัดขึ้นเป็น 467,533 ถุง) และ <code>Sim_MOS_Pct</code> ร้อยละ 6.49 ถ้าเลื่อนปริมาณลงร้อยละ 10 กำไรจะเป็น −675,000 บาท ตรงกับตารางที่ 8.6</p>
+<h3 id="lab3">ระดับที่ 3: CVP สามสายและการจำลองแบบมอนติคาร์โลด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งสอง คำนวณจุดคุ้มทุนสามวิธี จำลองกำไรของแกงเขียวหวาน 10,000 รอบ (ปริมาณแจกแจงปกติ ต้นทุนผันแปรแจกแจงสามเหลี่ยม ค่าเริ่มต้นตัวสุ่ม 42) และเปรียบเทียบโอกาสขาดทุนของแผนสามสายระหว่างทางเลือก ก กับ ข โดยใช้ปริมาณสุ่มชุดเดียวกัน ส่วน ค สมมติว่าปริมาณรวมแจกแจงปกติ (500,000, 50,000) และส่วนผสมคงที่</p>
+<pre># ปฏิบัติการระดับที่ 3: CVP สามสายและการจำลองมอนติคาร์โล (บมจ. สยามฟู้ดส์ตัวอย่าง ตัวเลขสมมติ)
+import math
+import numpy as np
+import pandas as pd
+
+lines = pd.read_csv("SiamFoods_Ch08_RetortLines_25X3.csv")
+prm = pd.read_csv("SiamFoods_Ch08_MC_Params_25X3.csv").set_index("Parameter")
+g = lambda k, c="P1": float(prm.loc[k, c])
+
+# ส่วน ก: จุดคุ้มทุนสามสายสามวิธี
+lines["V"] = lines["Var_Prod_Cost"] + lines["Var_Sell_Cost"]
+lines["CM"] = lines["Price_Wholesale"] - lines["V"]
+F = lines["Traceable_Fixed"].sum() + g("Common_Fixed")
+w = lines["Planned_Units"] / lines["Planned_Units"].sum()
+wacm = (w * lines["CM"]).sum()
+rev = lines["Planned_Units"] * lines["Price_Wholesale"]
+wacmr = (lines["Planned_Units"] * lines["CM"]).sum() / rev.sum()
+basket = (lines["Planned_Units"] / 50000 * lines["CM"]).sum()   # หน่วยผสม 5:3:2
+print(f"Total fixed cost: {F:,.0f} THB")
+print(f"WACMu: {wacm:.2f} THB/pouch -&gt; BEP {F / wacm:,.2f} -&gt; round up {math.ceil(F / wacm):,} pouches")
+print(f"WACMR: {wacmr:.4%} -&gt; BEP {F / wacmr:,.0f} THB")
+print(f"Basket CM: {basket:.0f} THB -&gt; {F / basket:,.2f} baskets -&gt; round up {math.ceil(F / basket):,} baskets")
+
+# ส่วน ข: มอนติคาร์โล 10,000 รอบ แกงเขียวหวาน (Q ปกติ และ V สามเหลี่ยม)
+np.random.seed(42)
+n = 10_000
+q = np.random.normal(g("GC_Q"), g("GC_Q", "P2"), n)
+v = np.random.triangular(g("GC_V"), g("GC_V", "P2"), g("GC_V", "P3"), n)
+oi = (g("GC_Price") - v) * q - g("GC_Fixed")
+p5 = np.percentile(oi, 5)
+print(f"Mean V (theory (46+52+61)/3 = 53.00): {v.mean():.2f}")
+print(f"Expected OI: {oi.mean():,.0f} THB | SD: {oi.std():,.0f} THB")
+print(f"P(loss): {np.mean(oi &lt; 0):.2%} | P(OI &gt; mean + 1 SD of normal model = 4.32M): {np.mean(oi &gt; g('GC_Target_OI')):.2%}")
+print(f"5th percentile OI: {p5:,.0f} THB | PaR(95%) = mean - P5: {oi.mean() - p5:,.0f} THB")
+
+# ส่วน ค: โอกาสขาดทุนของแผนสามสาย ทางเลือก ก และ ข (ใช้ปริมาณสุ่มชุดเดียวกัน)
+qt = np.random.normal(g("Plan_Q"), g("Plan_Q", "P2"), n)
+oi_a = wacm * qt - F
+oi_b = (wacm + g("Option_B_V_Saving")) * qt - (F + g("Option_B_Extra_Fixed"))
+print(f"Plan A: mean {oi_a.mean():,.0f} | P(loss) {np.mean(oi_a &lt; 0):.2%}")
+print(f"Plan B: mean {oi_b.mean():,.0f} | P(loss) {np.mean(oi_b &lt; 0):.2%}")
+print(f"P(B beats A): {np.mean(oi_b &gt; oi_a):.2%}")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>Total fixed cost: 18,000,000 THB
+WACMu: 38.50 THB/pouch -&gt; BEP 467,532.47 -&gt; round up 467,533 pouches
+WACMR: 41.3978% -&gt; BEP 43,480,519 THB
+Basket CM: 385 THB -&gt; 46,753.25 baskets -&gt; round up 46,754 baskets
+Mean V (theory (46+52+61)/3 = 53.00): 53.08
+Expected OI: 2,181,523 THB | SD: 1,988,785 THB
+P(loss): 13.46% | P(OI &gt; mean + 1 SD of normal model = 4.32M): 14.48%
+5th percentile OI: -1,018,919 THB | PaR(95%) = mean - P5: 3,200,443 THB
+Plan A: mean 1,241,865 | P(loss) 26.22%
+Plan B: mean 1,239,329 | P(loss) 31.27%
+P(B beats A): 49.89%</pre>
+<p>ส่วน ก ตรงกับตัวอย่างที่ 8.2 ส่วน ข ตรงกับตารางที่ 8.9 และค่าเฉลี่ยต้นทุนผันแปรที่สุ่มได้ (53.08 บาท) อธิบายว่าเหตุใดกำไรเฉลี่ยต่ำกว่ากรณีฐาน (กรณีฐานใช้ฐานนิยม 52 บาท ค่าตามทฤษฎี 2,200,000 บาท ส่วนต่างที่เหลือเกิดจากการสุ่ม) ส่วน ค ใกล้กับค่าจากสูตรในกล่องกลับไปที่เรื่องเปิดบท (ร้อยละ 25.8 และ 31.0) ความต่างเกิดจากการสุ่ม และโอกาสที่ทางเลือก ข ดีกว่า ก ราวร้อยละ 50 สะท้อนว่าแผนอยู่ที่จุดเปลี่ยนทางเลือกพอดี ผู้เรียนควรทดลองแก้ไฟล์พารามิเตอร์ แล้วเทียบผลกับแอปข้อ 2 และข้อ 3</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) จุดคุ้มทุนและกราฟ CVP: ผลิตภัณฑ์เดียว กำไรเป้าหมายหลังภาษี และราคาคาร์บอน (2) ส่วนผสมการขาย: สามวิธีและการเลื่อนส่วนผสม (3) เลเวอเรจและโครงสร้างต้นทุน: MOS DOL จุดเปลี่ยนทางเลือก ต้นทุนเหนียว และโอกาสขาดทุนของทางเลือก ก กับ ข (4) ความไวและสถานการณ์: แผนภาพทอร์นาโดและสามสถานการณ์ (5) มอนติคาร์โล: จำลอง 10,000 รอบพร้อมค่าที่ควรได้จากโค้ดในบท (6) สมาชิกรายเดือนและแพลตฟอร์ม (7) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตัวอย่างในบททุกตัวเลข ได้แก่ แกงเขียวหวานในตัวอย่างที่ 8.1 (ราคาขายส่ง 100 บาท ต้นทุนผันแปร 52 บาท ต้นทุนคงที่ที่ระบุได้ 7.2 ล้านบาท แยกจากต้นทุนคงที่ร่วม) สามสายผลิตภัณฑ์ในตารางที่ 8.3 ทางเลือก ก และ ข ในตัวอย่างที่ 8.3 พารามิเตอร์ของตัวอย่างที่ 8.4 และ 8.5 และในแท็บที่ 6 มีชุดข้อมูลให้เลือกสองชุด ได้แก่ ตัวอย่างที่ 8.6 กับ 8.7 และกรณีศึกษาที่ 8.1 กับ 8.3 · ค่าที่ควรได้ในแท็บที่ 5 คือผลรันของโค้ดในปฏิบัติการระดับที่ 3 ส่วนการจำลองในแอปใช้ตัวสุ่มของแอปเอง ผลจึงใกล้เคียงแต่ไม่ตรงทุกหลัก</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract" style="break-inside: avoid">
+<p><b>Chapter 8: Cost-Volume-Profit Analysis under Uncertainty</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> Opening Part III on information for decision making, this chapter extends cost-volume-profit (CVP) analysis from single-point break-even calculations to the assessment of profit risk. Using a planned retort-pouch curry line of the fictional Siam Foods Example Public Company Limited, it establishes the contribution margin, break-even point and after-tax target profit, stressing that the price received by the firm, not the suggested retail price, drives the analysis. It compares three multi-product break-even methods and shows that an adverse sales-mix shift can turn a planned profit into a loss at the same total volume. It analyses margin of safety, operating leverage and the indifference volume between two packing systems, and interprets the evidence on sticky costs (Anderson et al., 2003; Banker &amp; Byzalov, 2014) and on demand uncertainty, which finds that firms facing higher uncertainty tend to choose more rigid cost structures (Banker et al., 2014). Moving from sensitivity and scenario analysis to the normal model of Jaedicke and Robichek (1964) and to Monte Carlo simulation, it shows that a base case built on the most likely value of a right-skewed variable cost overstates expected profit, and that cost uncertainty raises the probability of loss. Finally, it applies CVP to subscription businesses and to sales through two-sided platforms (Rochet &amp; Tirole, 2003). The authors argue that investment proposals should report the probability of loss and a crisis break-even point alongside the conventional break-even point.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

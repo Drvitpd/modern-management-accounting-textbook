@@ -1,0 +1,97 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 1</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 1 บทบาท วิวัฒนาการ และจริยธรรมของนักบัญชีบริหาร</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการนี้ใช้ชุดข้อมูลต่อเนื่อง <code>SiamFoods_Ch01_FinanceTeam_Competency_TimeLog.csv</code> ซึ่งเป็น <b>ชุดข้อมูลสมมติ</b> ที่คณะผู้เขียนสร้างขึ้น (เผยแพร่ในชุดข้อมูลประกอบตำรา) ข้อมูลครอบคลุมพนักงานฝ่ายบัญชีและการเงิน 24 คนของ บมจ. สยามฟู้ดส์ตัวอย่าง ค่าเฉลี่ยคะแนนรายด้านตรงกับภาพที่ 1.3 และชั่วโมงทำงานของทีม FP&amp;A ตรงกับตัวอย่างในหัวข้อ 1.3.3</p>
+<p class="tcap">ตารางที่ 1.10 พจนานุกรมข้อมูลของชุดข้อมูลปฏิบัติการบทที่ 1</p>
+<table class="compact">
+<thead><tr><th style="width:30%">คอลัมน์</th><th style="width:45%">ความหมาย</th><th style="width:25%">ค่า</th></tr></thead>
+<tbody>
+<tr><td><code>Employee_ID</code></td><td>รหัสพนักงาน</td><td>SF-FIN-01 ถึง SF-FIN-24</td></tr>
+<tr><td><code>Department</code></td><td>แผนกย่อย: บัญชีเจ้าหนี้และลูกหนี้ (AP_AR) 6 คน · บัญชีต้นทุนโรงงาน (Plant_Cost) 5 คน · บัญชีการเงินและภาษี (FinAcct_Tax) 3 คน · ทีม FP&amp;A (FPA) 10 คน</td><td>ข้อความ</td></tr>
+<tr><td><code>Data_Prep_Hours</code> <code>Control_Reporting_Hours</code> <code>Analytics_Hours</code> <code>Partnering_Hours</code></td><td>ชั่วโมงทำงานรายปีแยกสี่กิจกรรม: ดึงและกระทบยอดข้อมูล · ควบคุมและรายงาน · วิเคราะห์ข้อมูล · หุ้นส่วนทางธุรกิจ</td><td>ชั่วโมง</td></tr>
+<tr><td><code>Total_Hours</code></td><td>ชั่วโมงทำงานรวมต่อปี</td><td>2,000</td></tr>
+<tr><td><code>D1_...</code> ถึง <code>D10_...</code></td><td>คะแนนสมรรถนะ 10 ด้านตามลำดับในหัวข้อ 1.4.1 ใช้เกณฑ์ 5 ระดับของคณะผู้เขียน: D1 กลยุทธ์ การวางแผน และผลการดำเนินงาน · D2 การรายงานและการควบคุม · D3 ความเฉียบแหลมทางธุรกิจและการปฏิบัติการ · D4 ภาวะผู้นำ · D5 จรรยาบรรณและคุณค่าทางวิชาชีพ · D6 เทคโนโลยีเกิดใหม่ · D7 การวิเคราะห์ข้อมูล · D8 ความมั่นคงปลอดภัยไซเบอร์ · D9 การเปลี่ยนผ่านสู่ดิจิทัล · D10 ความยั่งยืน</td><td>1.0 ถึง 5.0</td></tr>
+</tbody></table>
+<p class="src">ที่มา: คณะผู้เขียน (ชุดข้อมูลสมมติเพื่อการอธิบาย)</p>
+<h3 id="lab-1">ระดับที่ 1 Excel: Power Query และสูตร <span class="tag">[LO 1.4 · ประยุกต์ใช้]</span></h3>
+<ol>
+<li><b>นำเข้าและทำความสะอาดข้อมูล:</b> เปิดไฟล์ข้อความคั่นด้วยจุลภาค (comma-separated values: CSV) ด้วยคำสั่ง <code>Data &gt; From Text/CSV</code> ใน Power Query ตรวจชนิดข้อมูลของคอลัมน์ชั่วโมงและคะแนนให้เป็นตัวเลขทศนิยม แล้วโหลดเป็นตารางชื่อ <code>Team</code></li>
+<li><b>คำนวณสัดส่วนเวลางานวิเคราะห์และงานหุ้นส่วน (business partnering time ratio: BPTR):</b> เพิ่มคอลัมน์ด้วยสูตร</li>
+</ol>
+<pre>= ([@[Analytics_Hours]] + [@[Partnering_Hours]]) / [@[Total_Hours]]</pre>
+<ol start="3">
+<li><b>คำนวณดัชนีช่องว่างสมรรถนะถ่วงน้ำหนัก (weighted competency gap index: WCGI) รายคน:</b> วางเป้าหมาย 10 ด้าน (4.5, 4.5, 4.2, 4.2, 4.8, 4.0, 4.4, 3.8, 4.0, 4.3) ในแถว <code>Target</code> และน้ำหนัก (0.15, 0.10, 0.10, 0.10, 0.10, 0.10, 0.12, 0.05, 0.06, 0.12) ในแถว <code>Weight</code> แล้วใช้สูตรแบบอาร์เรย์ <code>=SUMPRODUCT(Weight, IF(Target-[@[D1_Strategy_Planning]:[D10_Sustainability]]&gt;0, Target-[@[D1_Strategy_Planning]:[D10_Sustainability]], 0))</code></li>
+<li><b>สรุปด้วย PivotTable:</b> ค่าเฉลี่ย BPTR และ WCGI แยกตามแผนกย่อย ผลที่ควรได้: BPTR ของทีม FP&amp;A = 0.100 · AP_AR = 0.022 · Plant_Cost = 0.087 · FinAcct_Tax = 0.043 และ WCGI เฉลี่ย AP_AR = 1.720 · Plant_Cost = 1.428 · FinAcct_Tax = 1.344 · FP&amp;A = 1.307</li>
+</ol>
+<h3 id="lab-2">ระดับที่ 2 Power BI: แดชบอร์ดเชิงโต้ตอบ <span class="tag">[LO 1.4 · วิเคราะห์]</span></h3>
+<ol>
+<li>นำเข้าชุดข้อมูลสู่ Power BI Desktop ตารางเป้าหมายและน้ำหนักแยกเป็นตาราง <code>DomainTarget</code> (คอลัมน์ Domain Target Weight) แล้วแปลงคะแนนจากหลายคอลัมน์เป็นหลายแถว (unpivot) ใน Power Query ให้ได้ตาราง <code>Scores</code> (Employee_ID Domain Score) และเชื่อมความสัมพันธ์ระหว่าง <code>DomainTarget[Domain]</code> กับ <code>Scores[Domain]</code></li>
+<li>สร้างมาตรวัด (measures) สามตัว ตัวอย่างสูตรในภาษาสูตร DAX (Data Analysis Expressions)
+<pre>Avg_Skill_Gap = AVERAGEX(DomainTarget, DomainTarget[Target] - CALCULATE(AVERAGE(Scores[Score])))
+Transactional_Cost_THB = SUM(Team[Data_Prep_Hours]) * 450
+Automation_Savings_Potential = [Transactional_Cost_THB] * 0.60</pre>
+มาตรวัดที่สองและสามใช้อัตรา 450 บาทต่อชั่วโมงและอัตราลดงานร้อยละ 60 ตามตัวอย่าง 1.3.3 ผู้เรียนควรเปลี่ยนเป็นพารามิเตอร์ (what-if parameter) เพื่อทดลองค่าอื่น</li>
+<li>สร้างหน้าแดชบอร์ด (ก) แผนภูมิแท่งซ้อนร้อยละ 100 แสดงเวลาทำงานสี่ประเภทแยกตามแผนก (ข) แผนภูมิเรดาร์หรือแท่งแนวนอนเทียบคะแนนกับเป้าหมาย 10 ด้าน (ค) ตารางเมทริกซ์รายชื่อพนักงานที่ช่องว่างในด้านที่ 6, 7 และ 10 ตั้งแต่ 1.8 คะแนน เพื่อจัดอบรมเร่งด่วน</li>
+</ol>
+<h3 id="lab-3">ระดับที่ 3 Python: ช่องว่างถ่วงน้ำหนักและการจัดกลุ่มโปรไฟล์ <span class="tag">[LO 1.4 · ประเมินค่า]</span></h3>
+<p>สคริปต์ต่อไปนี้อ่านไฟล์ CSV คำนวณ BPTR ช่องว่างถ่วงน้ำหนักรายด้านและรายคน แล้วจัดกลุ่มโปรไฟล์สมรรถนะด้วยการจัดกลุ่มแบบเคมีนส์ (k-means clustering) (k = 3) รันได้บน Google Colab หรือเครื่องที่มี pandas และ scikit-learn โดยวางไฟล์ CSV ไว้ในโฟลเดอร์เดียวกัน</p>
+<pre>import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# 1) อ่านชุดข้อมูลสมมติของทีมบัญชีและการเงิน 24 คน
+df = pd.read_csv("SiamFoods_Ch01_FinanceTeam_Competency_TimeLog.csv")
+domains = [c for c in df.columns if c[0] == "D" and c[1].isdigit()]
+
+# 2) สัดส่วนเวลางานวิเคราะห์และงานหุ้นส่วนทางธุรกิจ (BPTR) รายคนและรายแผนก
+df["BPTR"] = (df["Analytics_Hours"] + df["Partnering_Hours"]) / df["Total_Hours"]
+print(df.groupby("Department")["BPTR"].mean().round(3))
+
+# 3) เป้าหมายที่บริษัทกำหนด (สมมติ) และน้ำหนักความสำคัญของแต่ละด้าน (รวม 1.00)
+target = np.array([4.5, 4.5, 4.2, 4.2, 4.8, 4.0, 4.4, 3.8, 4.0, 4.3])
+weight = np.array([0.15, 0.10, 0.10, 0.10, 0.10, 0.10, 0.12, 0.05, 0.06, 0.12])
+team = pd.DataFrame({"Current": df[domains].mean().round(2), "Target": target,
+                     "Weight": weight}, index=domains)
+team["Gap"] = team["Target"] - team["Current"]
+team["Weighted_Gap"] = team["Gap"] * team["Weight"]
+team["Rank"] = team["Weighted_Gap"].rank(ascending=False, method="first").astype(int)
+print(team.sort_values("Rank").round(3).to_string())
+print(f"\nWCGI ของทั้งทีม = {team['Weighted_Gap'].sum():.3f}")
+
+# 4) WCGI รายคน (นับเฉพาะด้านที่ต่ำกว่าเป้า)
+gaps = np.clip(target - df[domains].values, 0, None)
+df["WCGI"] = gaps @ weight
+
+# 5) จัดกลุ่มโปรไฟล์สมรรถนะด้วย k-means (k = 3)
+X = StandardScaler().fit_transform(df[domains])
+df["Cluster"] = KMeans(n_clusters=3, n_init=20, random_state=7).fit_predict(X)
+profile = df.groupby("Cluster")[domains + ["BPTR", "WCGI"]].mean().round(2)
+print(profile.T.to_string())
+print(pd.crosstab(df["Cluster"], df["Department"]))</pre>
+<p><b>ผลที่ควรได้</b> (ทดสอบด้วย Python 3.13 pandas 3.0 scikit-learn 1.9) ช่องว่างถ่วงน้ำหนักสามอันดับแรกคือ ด้านความยั่งยืน (0.276) ด้านกลยุทธ์ การวางแผน และผลการดำเนินงาน (0.240) และด้านการวิเคราะห์ข้อมูล (0.228) WCGI ของทั้งทีมเท่ากับ 1.422 การจัดกลุ่มได้สามโปรไฟล์ กลุ่มหนึ่งเป็นกลุ่มที่สมาชิกส่วนใหญ่เป็น FP&amp;A (FP&amp;A 4 คน บัญชีต้นทุน 1 คน) มีคะแนนการรายงานและกลยุทธ์สูง กลุ่มหนึ่งเป็นพนักงานบัญชีเจ้าหนี้และลูกหนี้ที่ WCGI สูงสุด (ประมาณ 1.71) และอีกกลุ่มเป็นกลุ่มผสมที่คะแนนจริยธรรมสูง เลขกลุ่ม (0, 1, 2) อาจสลับกันเมื่อใช้ไลบรารีรุ่นอื่น ผู้เรียนควรตีความจากลักษณะของกลุ่ม ไม่ใช่จากเลขกลุ่ม</p>
+<div class="box warn"><div class="bt">ข้อควรระวังในการตีความ</div>
+<p>คะแนนสมรรถนะมาจากการประเมินตนเองร่วมกับหัวหน้างาน จึงมีอคติได้ น้ำหนักแต่ละด้านเป็นการตัดสินของผู้บริหาร การเปลี่ยนน้ำหนักเปลี่ยนลำดับได้ทันที และ k-means กับข้อมูล 24 คนให้ผลไม่เสถียร ผลจึงควรใช้ประกอบการสนทนาเรื่องแผนพัฒนา ไม่ใช่ใช้ประเมินผลงานรายบุคคล</p></div>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b></p>
+<ol>
+<li><b>ประเมินตนเอง:</b> ตอบแบบประเมิน 10 ด้าน ด้านละ 3 ถึง 5 ข้อ ตามเกณฑ์ 5 ระดับของคณะผู้เขียน หรือเลือกใช้ข้อมูลตัวอย่าง</li>
+<li><b>แผนภาพเรดาร์และช่องว่าง:</b> เทียบคะแนนกับเป้าหมาย ปรับน้ำหนักแต่ละด้าน และดูลำดับช่องว่างถ่วงน้ำหนักกับ WCGI</li>
+<li><b>จำลองการปรับโครงสร้างเวลา:</b> ปรับอัตราการลดงานด้วย RPA และผลประหยัดต่อ 1,000 ชั่วโมง เพื่อดูผลประโยชน์สุทธิและจุดคุ้มทุนตามตัวอย่าง 1.3.3</li>
+<li><b>สถานการณ์จำลองจริยธรรม:</b> ห้าสถานการณ์ ได้แก่ การสร้างส่วนเผื่องบประมาณ การใช้ปัญญาประดิษฐ์สาธารณะกับข้อมูลต้นทุน การตัดข้อมูลคาร์บอนในรายงานส่งธนาคาร การชะลอตัดจำหน่ายสินค้าเสื่อมสภาพ และความสนิทสนมกับผู้ขายวัตถุดิบ แต่ละสถานการณ์ให้ระบุมาตรฐาน IMA และอุปสรรคที่เกี่ยวข้อง แล้วเลือกขั้นตอนแก้ไข</li>
+<li><b>แผนพัฒนาและส่งออก:</b> สร้างแผนพัฒนารายบุคคล (individual development plan: IDP) 12 เดือน และส่งออกผลเป็นไฟล์ JSON (JavaScript Object Notation) เพื่อใช้ต่อในแอปบทที่ 19</li>
+</ol>
+<p><b>ข้อมูลตัวอย่าง</b> (1) ชุดข้อมูลสมมติ 24 คนของ บมจ. สยามฟู้ดส์ตัวอย่าง (2) ชุดข้อมูลสมมติของบริษัทไทย 45 แห่ง แยกตามขนาดกิจการ สำหรับฝึกเปรียบเทียบ ชุดข้อมูลนี้เป็นข้อมูลสมมติเพื่อการอธิบายที่คณะผู้เขียนสร้างขึ้น ไม่ใช่ผลสำรวจ</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<p class="abstract"><b>Chapter 1: The Evolving Role and Ethics of the Management Accountant.</b> Wittaya Arunsiripetch and Phongtorn Doungphanya. This foundational chapter positions management accounting as an internal information and decision system that integrates data, sustainability measurement and professional ethics. It reviews the four-stage evolution described by the International Federation of Accountants (IFAC, 1998) and tested by Abdel-Kader and Luther (2006), and the authors propose three further stages as a synthesis: digitalization and analytics (2010–2019), post-COVID resilience (2020–2022), and integrated artificial intelligence and sustainability (2023 onward). Drawing on Wolf et al. (2020) and Börner et al. (2025), the chapter explains why analytics capabilities create value mainly through the business partner role and identity change. It compares the 2025 IMA competency framework (ten domains), the 2026 CGMA syllabus update and the revised International Education Standards (IES 2, 3, 4 and 6, effective 1 July 2026), analyses the three-pillar finance operating model, and applies the IMA Statement of Ethical Professional Practice and the Code of Ethics adopted by the Federation of Accounting Professions (TFAC) to generative AI, data privacy and greenwashing risks. The Integrated Three-Lens Management Accounting Framework (ITL-MA) links these themes. Learning activities use illustrative data from Siam Foods Example Public Company Limited, a fictitious Thai food exporter, including a Python competency-gap analysis, a self-assessment application, three case studies and a field project.</p>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

@@ -1,0 +1,153 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 18</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 18 การบัญชีบริหารสำหรับวิสาหกิจขนาดกลางและขนาดย่อม วิสาหกิจชุมชน สหกรณ์ และภาครัฐ</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ป้ายปี ได้แก่ <code>SoyCE_Example_Monthly_25X4.csv</code> (ข้อมูลรายเดือนของวิสาหกิจชุมชนแปรรูปถั่วเหลืองตัวอย่าง เดือนตุลาคม 25X3 ถึงกันยายน 25X4 แถวสุดท้ายตรงกับตัวอย่างที่ 18.2) <code>SoyCE_Example_Channels.csv</code> (ราคาตั้ง ค่าธรรมเนียม และต้นทุนช่องทางในตารางที่ 18.6) และ <code>NorthSoyCoop_Example_FS_25X1_25X3.csv</code> (งบการเงินย่อและข้อมูลสมาชิกของสหกรณ์ในตัวอย่างที่ 18.3) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: ตารางต้นทุนสองแบบและกำไรส่วนเกินรายช่องทางด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างแผ่นงาน <code>Inputs</code> ใส่ข้อมูลต่อซองของตัวอย่างที่ 18.2 ในเซลล์ <code>B2</code> ถึง <code>B7</code> ได้แก่ ถั่วเหลืองต่อซอง 0.10 ราคาถั่วเหลือง 21.00 เครื่องปรุง 3.40 ซอง 4.50 พลังงาน 1.50 และค่าแรงตามชิ้น 3.00 และใส่ต้นทุนคงที่เงินสด 4,000 ค่าเสื่อมราคา 2,000 ชั่วโมงที่ไม่ได้จ่าย 80 อัตราค่าเสียโอกาส 50 และปริมาณ 4,000 ในเซลล์ <code>B9</code> ถึง <code>B13</code> ตั้งชื่อเซลล์ <code>VC</code> ให้สูตร <code>=B2*B3+B4+B5+B6+B7</code> ซึ่งควรได้ 14.50</li>
+<li>ต้นทุนแบบที่ 1 <code>=VC+(B9+B10)/B13</code> ควรได้ 16.00 และแบบที่ 2 <code>=VC+(B9+B10+B11*B12)/B13</code> ควรได้ 17.00 วางสูตรเหล่านี้ไว้แยกจากตัวเลขนำเข้า เพื่อให้ชุมชนแก้เฉพาะเซลล์สีเหลือง</li>
+<li>สร้างแผ่นงาน <code>Channels</code> นำเข้าไฟล์ <code>SoyCE_Example_Channels.csv</code> แล้วเพิ่มคอลัมน์ราคาสุทธิ <code>=C2*(1-D2/100)-E2</code> กำไรส่วนเกิน <code>=F2-VC</code> และส่วนต่างจากต้นทุนเต็ม ใช้การจัดรูปแบบตามเงื่อนไขให้แถวที่ราคาสุทธิต่ำกว่าต้นทุนเต็มเป็นสีแดง ตรวจว่าพ่อค้าคนกลางได้ (0.50)</li>
+<li>หาจุดคุ้มทุนเป็นหน่วยด้วย <code>=ROUNDUP(6000/(22456/4000),0)</code> ควรได้ 1,069 ซอง แล้วใช้เครื่องมือ Goal Seek หาราคาตั้งออนไลน์ที่ทำให้ราคาสุทธิเท่ากับต้นทุนเต็ม ควรได้ 31.82 บาท</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดหนึ่งหน้าสำหรับผู้นำชุมชนด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์ทั้งสามด้วย Power Query เปลี่ยนตาราง <code>SoyCE_Example_Monthly_25X4</code> จากรูปแบบกว้างเป็นรูปแบบยาวด้วยคำสั่ง Unpivot ให้คอลัมน์ <code>Q_OTOP</code> ถึง <code>Q_SiamFoods</code> เป็นคอลัมน์ <code>Channel</code> และ <code>Qty</code> แล้วสร้างความสัมพันธ์กับตาราง <code>SoyCE_Example_Channels</code> ด้วยคอลัมน์ <code>Channel</code></li>
+<li>สร้างหน่วยวัดด้วย DAX เช่น <code>NetPrice = SELECTEDVALUE(Channels[List_Price])*(1-SELECTEDVALUE(Channels[Fee_Pct])/100)-SELECTEDVALUE(Channels[Other_Cost])</code> และ <code>CM_Total = SUMX(Long, Long[Qty]*([NetPrice]-Long[VC]))</code> ตรวจว่าเดือนกันยายน 25X4 ได้ 22,456 บาท</li>
+<li>สร้างหน้ารายงานหนึ่งหน้าที่มีบัตรตัวเลขหกใบตามตารางที่ 18.16 ใช้การจัดรูปแบบตามเงื่อนไขของสีพื้นหลังตามเกณฑ์สัญญาณไฟ และเพิ่มตัวแบ่งส่วนข้อมูล (slicer) ของเดือน เพื่อให้ผู้นำชุมชนเลือกดูย้อนหลังได้</li>
+<li>เพิ่มแผนภูมิเส้นเล็กของกำไรทางบัญชีรายเดือน 12 เดือน และแผนภูมิแท่งราคาสุทธิรายช่องทางเทียบเส้นต้นทุนเต็ม แล้วทดสอบกับผู้นำชุมชนจริงว่าเข้าใจทุกตัวเลขภายในหนึ่งนาทีหรือไม่ ปรับถ้อยคำจนผ่าน</li>
+</ol>
+<h3 id="lab3">ระดับที่ 3: คำนวณต้นทุน กำไรส่วนเกินรายช่องทาง แดชบอร์ด และตัวชี้วัดสหกรณ์ด้วย Python</h3>
+<p>โค้ดต่อไปนี้รันได้จริงกับไฟล์ในชุดข้อมูลประกอบตำรา (Python 3 และ pandas) ผลลัพธ์ที่แสดงใต้โค้ดคือผลรันจริง ตัวเลขตรงกับตารางที่ 18.5 18.6 18.9 และ 18.16</p>
+<pre># ปฏิบัติการระดับที่ 3 บทที่ 18: ต้นทุนต่อหน่วย กำไรส่วนเกินรายช่องทาง จุดคุ้มทุน แดชบอร์ดหนึ่งหน้า และตัวชี้วัดสหกรณ์
+# ข้อมูลสมมติเพื่อการอธิบาย ไฟล์อยู่ในชุดข้อมูลประกอบตำรา (ตัวอย่างที่ 18.2 และ 18.3)
+import math
+import pandas as pd
+
+m = pd.read_csv("SoyCE_Example_Monthly_25X4.csv")
+ch = pd.read_csv("SoyCE_Example_Channels.csv").set_index("Channel")
+qcol = {"OTOP": "Q_OTOP", "Online": "Q_Online", "Middleman": "Q_Middleman", "SiamFoods": "Q_SiamFoods"}
+
+# ---------- ส่วนที่ 1 ต้นทุนต่อซองสองแบบรายเดือน (ตารางที่ 18.5)
+m["Units"] = m[list(qcol.values())].sum(axis=1)
+m["VC"] = m.Soy_Price * m.Soy_kg_per_pouch + m.Seasoning + m.Pouch + m.Energy + m.Piece_Rate
+m["Cost_A"] = m.VC + (m.Fixed_Cash + m.Depreciation) / m.Units           # ต้นทุนทางบัญชี
+m["Unpaid"] = m.Unpaid_Hours * m.Opp_Rate
+m["Cost_B"] = m.Cost_A + m.Unpaid / m.Units                              # รวมค่าเสียโอกาสแรงงานที่ไม่ได้จ่าย
+
+# ---------- ส่วนที่ 2 ราคาสุทธิและกำไรส่วนเกินรายช่องทาง (ตารางที่ 18.6)
+ch["Net"] = ch.List_Price * (1 - ch.Fee_Pct / 100) - ch.Other_Cost
+last = m.iloc[-1]
+ch["CM"] = ch.Net - last.VC
+ch["vs_Cost_B"] = ch.Net - last.Cost_B
+print("ราคาสุทธิและกำไรส่วนเกินต่อซอง เดือน", last.Month, last.Year_Label)
+print(ch[["Net", "CM", "vs_Cost_B"]].round(2).to_string())
+
+# ---------- ส่วนที่ 3 กำไรรายเดือนและจุดคุ้มทุน (ปัดขึ้นเป็นจำนวนเต็ม)
+m["CM_Total"] = sum(m[c] * (ch.loc[k, "Net"] - m.VC) for k, c in qcol.items())
+m["Profit_A"] = m.CM_Total - m.Fixed_Cash - m.Depreciation
+m["Profit_B"] = m.Profit_A - m.Unpaid
+last = m.iloc[-1]                                                        # เดือนล่าสุดพร้อมคอลัมน์ใหม่
+wcm = last.CM_Total / last.Units
+be_a = math.ceil((last.Fixed_Cash + last.Depreciation) / wcm)
+be_b = math.ceil((last.Fixed_Cash + last.Depreciation + last.Unpaid) / wcm)
+print("\nสามเดือนล่าสุด")
+print(m[["Year_Label", "Month", "Units", "Cost_A", "Cost_B", "Profit_A", "Profit_B"]].tail(3)
+      .to_string(index=False, float_format=lambda v: f"{v:,.2f}"))
+print(f"\nกำไรส่วนเกินถัวเฉลี่ย {wcm:.3f} บาทต่อซอง · จุดคุ้มทุนทางบัญชี {be_a:,} ซอง · รวมค่าเสียโอกาส {be_b:,} ซอง")
+
+# ---------- ส่วนที่ 4 แดชบอร์ดหนึ่งหน้าสำหรับผู้นำชุมชน (ตารางที่ 18.16)
+def light(v, green, yellow, higher_is_better=True):
+    if higher_is_better:
+        return "เขียว" if v &gt;= green else ("เหลือง" if v &gt;= yellow else "แดง")
+    return "เขียว" if v &lt;= green else ("เหลือง" if v &lt;= yellow else "แดง")
+
+net_avg = sum(last[c] * ch.loc[k, "Net"] for k, c in qcol.items()) / last.Units
+below = sum(last[c] for k, c in qcol.items() if ch.loc[k, "Net"] &lt; last.Cost_B) / last.Units * 100
+mos = (last.Units - be_a) / last.Units * 100
+chan_cash = sum(last[c] * ch.loc[k, "Other_Cost"] for k, c in qcol.items())   # ค่าส่ง กล่อง ซองบาร์โค้ด
+cash_out_week = (last.Fixed_Cash + last.VC * last.Units + chan_cash) * 12 / 52
+weeks = last.Cash_End / cash_out_week
+income = (last.Piece_Rate * last.Units + 0.60 * last.Profit_A) / 15
+k = [("ราคาสุทธิถัวเฉลี่ยต่อต้นทุนเต็ม (เท่า)", net_avg / last.Cost_B, light(net_avg / last.Cost_B, 1.15, 1.00)),
+     ("ยอดขายที่ราคาสุทธิต่ำกว่าต้นทุนเต็ม (%)", below, light(below, 20, 40, False)),
+     ("ส่วนเผื่อความปลอดภัย (%)", mos, light(mos, 30, 15)),
+     ("เงินสดพอจ่ายได้ (สัปดาห์)", weeks, light(weeks, 6, 4)),
+     ("รายได้เฉลี่ยต่อสมาชิกต่อเดือน (บาท)", income, light(income, 2000, 1200)),
+     ("สต็อกถั่วเหลือง (วัน)", last.Soy_Stock_Days,
+      "เขียว" if 15 &lt;= last.Soy_Stock_Days &lt;= 30 else ("เหลือง" if 10 &lt;= last.Soy_Stock_Days &lt;= 45 else "แดง"))]
+dash = pd.DataFrame(k, columns=["KPI", "Value", "Light"])
+print("\nแดชบอร์ดหนึ่งหน้า")
+print(dash.to_string(index=False, float_format=lambda v: f"{v:,.2f}"))
+dash.to_csv("SoyCE_Dashboard_Sep25X4.csv", index=False, encoding="utf-8-sig")
+
+# ---------- ส่วนที่ 5 ตัวชี้วัดสหกรณ์สามปี: การเงินแนว CAMELS คู่กับมิติสมาชิก (ตารางที่ 18.9)
+c = pd.read_csv("NorthSoyCoop_Example_FS_25X1_25X3.csv").set_index("Year_Label")
+r = pd.DataFrame({
+    "ทุนต่อสินทรัพย์ %": c.Equity / c.Total_Assets * 100,
+    "เงินกู้ค้างชำระ %": c.Overdue_Loans / c.Loans_to_Members * 100,
+    "ปริมาณรวบรวมเทียบปีก่อน %": c.Tons_Collected.pct_change() * 100,
+    "ค่าใช้จ่ายดำเนินงานต่อกำไรก่อนหัก %": c.Opex / (c.Net_Profit + c.Opex) * 100,
+    "ROE %": c.Net_Profit / c.Equity * 100,
+    "อัตราส่วนทุนหมุนเวียน": c.Current_Assets / c.Current_Liabilities,
+    "สมาชิกที่ใช้บริการ %": c.Active_Members / c.Members * 100,
+    "ผลผลิตสมาชิกผ่านสหกรณ์ %": c.Tons_Collected / c.Member_Output_Tons * 100})
+print("\nตัวชี้วัดสหกรณ์")
+print(r.T.round(2).to_string())</pre>
+<p><b>ผลลัพธ์</b></p>
+<pre>ราคาสุทธิและกำไรส่วนเกินต่อซอง เดือน ก.ย. 25X4
+             Net     CM  vs_Cost_B
+Channel                           
+OTOP       25.50  11.00       8.50
+Online     23.32   8.82       6.32
+Middleman  16.50   2.00      -0.50
+SiamFoods  21.20   6.70       4.20
+
+สามเดือนล่าสุด
+Year_Label Month  Units  Cost_A  Cost_B  Profit_A  Profit_B
+      25X4  ก.ค.   3700   16.12   17.20 14,165.00 10,165.00
+      25X4  ส.ค.   3830   16.07   17.11 15,079.60 11,079.60
+      25X4  ก.ย.   4000   16.00   17.00 16,456.00 12,456.00
+
+กำไรส่วนเกินถัวเฉลี่ย 5.614 บาทต่อซอง · จุดคุ้มทุนทางบัญชี 1,069 ซอง · รวมค่าเสียโอกาส 1,782 ซอง
+
+แดชบอร์ดหนึ่งหน้า
+                                    KPI    Value  Light
+ ราคาสุทธิถัวเฉลี่ยต่อต้นทุนเต็ม (เท่า)     1.18  เขียว
+ยอดขายที่ราคาสุทธิต่ำกว่าต้นทุนเต็ม (%)    55.00    แดง
+               ส่วนเผื่อความปลอดภัย (%)    73.28  เขียว
+              เงินสดพอจ่ายได้ (สัปดาห์)     2.91    แดง
+    รายได้เฉลี่ยต่อสมาชิกต่อเดือน (บาท) 1,458.24 เหลือง
+                  สต็อกถั่วเหลือง (วัน)    18.00  เขียว
+
+ตัวชี้วัดสหกรณ์
+Year_Label                            25X1   25X2   25X3
+ทุนต่อสินทรัพย์ %                    47.28  47.05  46.94
+เงินกู้ค้างชำระ %                     8.96  12.00  15.00
+ปริมาณรวบรวมเทียบปีก่อน %              NaN  -4.35  -4.55
+ค่าใช้จ่ายดำเนินงานต่อกำไรก่อนหัก %  71.14  75.08  79.19
+ROE %                                 6.67   5.48   4.35
+อัตราส่วนทุนหมุนเวียน                 1.47   1.44   1.41
+สมาชิกที่ใช้บริการ %                 64.41  59.84  56.00
+ผลผลิตสมาชิกผ่านสหกรณ์ %             64.79  62.41  60.00</pre>
+<p>ผลรันยืนยันตัวเลขของบททุกตัว และแสดงสิ่งที่ตารางหนึ่งเดือนไม่แสดง คือต้นทุนเต็มต่อซองลดจาก 17.20 บาทในเดือนกรกฎาคมเป็น 17.00 บาทในเดือนกันยายน เพราะปริมาณผลิตเพิ่มขึ้นและต้นทุนคงที่กระจายได้มากขึ้น แม้ราคาถั่วเหลืองคงที่ ผู้เรียนควรขยายโค้ดโดยเพิ่มคอลัมน์ <code>Q_SiamFoods</code> เป็น 3,000 และลด <code>Q_Middleman</code> เป็น 200 ในเดือนถัดไป แล้วสังเกตว่าสัญญาณไฟใดเปลี่ยน</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) ต้นทุนต่อหน่วย: วัตถุดิบ บรรจุภัณฑ์ ค่าแรงที่จ่ายจริง แรงงานที่ไม่ได้จ่าย และต้นทุนคงที่ แสดงต้นทุนสามระดับ (2) ราคาและช่องทาง: ราคาสุทธิ กำไรส่วนเกิน และคำเตือนเมื่อราคาต่ำกว่าต้นทุนผันแปรหรือต้นทุนเต็ม (3) จุดคุ้มทุนและรายได้สมาชิก: ปริมาณรายช่องทาง จุดคุ้มทุนปัดขึ้น และเปรียบเทียบการรับคำสั่งซื้อของ บมจ. สยามฟู้ดส์ตัวอย่าง (4) สหกรณ์: ตัวชี้วัดแนว CAMELS ผลประโยชน์ต่อสมาชิก และการจัดสรรกำไร (5) ภาครัฐ: ต้นทุนต่อหน่วยบริการของโรงพยาบาลตามวิธีปันส่วนตรงและเป็นขั้น พร้อมการปรับส่วนผสมผู้ป่วย (6) ภาษีอิเล็กทรอนิกส์: เครื่องคำนวณ e-WHT และการหักรายจ่าย 2 เท่า พร้อมป้ายระยะเวลามาตรการ (7) แดชบอร์ดหนึ่งหน้า: ตัวชี้วัดหกตัวพร้อมสัญญาณไฟ เลือกสถานการณ์ปัจจุบันหรือรับคำสั่งซื้อ พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 18.5 (ต้นทุนแบบที่ 1 เท่ากับ 16.00 บาท แบบที่ 2 เท่ากับ 17.00 บาท) ตารางที่ 18.6 และ 18.7 (กำไรทางบัญชี 16,456 และ 30,396 บาท) ตารางที่ 18.9 และ 18.10 (ผลประโยชน์ต่อสมาชิก 3,980 พันบาท) ตารางที่ 18.11 (ต้นทุนต่อครั้งผู้ป่วยนอก 600.00 บาท) ตารางที่ 18.14 และตารางที่ 18.16</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 18: Management Accounting for SMEs, Community Enterprises, Cooperatives and the Public Sector</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that management accounting tools give misleading answers when they are applied without first asking whom an organization exists to serve. Using a supplier development project of the fictional Siam Foods Example Public Company Limited with a northern soybean cooperative and a community processing enterprise, the chapter first analyses the characteristics of small and medium-sized enterprises under Thai law and proposes a minimum toolkit together with three levels of profit: cash, accounting and economic profit. It then shows how to cost community products in two ways, separating paid member labour from the opportunity cost of unpaid labour, and how to compare channels on net price rather than list price; in the worked example, the full cost of a snack pouch is 17.00 baht against the 11.50 baht the group used for pricing, and a large-buyer order raises average member income from 1,458 to 2,216 baht a month but tightens cash. For cooperatives, the chapter pairs the CAMELS framework used in Thailand with member and social indicators, showing that member benefit of 3.98 million baht is about twice net profit, consistent with the gap between cooperative theory and performance measurement identified by Soboh et al. (2009). For the public sector, it applies Section 21 of the Royal Decree on Good Governance to hospital and university unit costs and shows that case-mix adjustment reduces a hospital's apparent cost gap from 7.14 to 0.45 percent. The chapter also analyses cloud accounting, electronic tax invoices and electronic withholding tax as cash-timing rather than tax-saving measures, and closes with a service-learning design in which students build a one-page dashboard for community leaders. Research questions are proposed on member income, cooperative member benefit, fair public-sector benchmarking and service-learning outcomes.</p>
+<p><i>Keywords:</i> SMEs; community enterprise; cooperative; CAMELS; public sector costing; service learning</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

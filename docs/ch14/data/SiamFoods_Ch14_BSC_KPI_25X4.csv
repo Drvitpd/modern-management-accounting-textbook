@@ -1,0 +1,13 @@
+﻿Year_Label,Perspective,Code,KPI,Lead_Lag,Baseline_25X3,Target_25X4,Target_H1_25X4,Estimate_H1_25X4,Weight,Direction
+25X4,การเงิน,F1,Gross margin %,lag,20.6,21.5,21.0,21.0,10,higher
+25X4,การเงิน,F2,EVA two plants MB,lag,105.76,115.0,55.0,52.0,10,higher
+25X4,การเงิน,F3,Siam Wellness green curry bags,lag,0,270000,115000,118000,5,higher
+25X4,ลูกค้า,C1,EU retailer purchases MB,lag,920,960,480,470,10,higher
+25X4,ลูกค้า,C2,OTIF EU %,lead,94.0,97.0,96.0,95.5,10,higher
+25X4,ลูกค้า,C3,Verified PCF SKUs %,lead,40,100,70,70,5,higher
+25X4,กระบวนการภายใน,P1,Cooked shrimp yield %,lead,62.0,63.5,62.8,62.4,10,higher
+25X4,กระบวนการภายใน,P2,kWh per tonne SS,lead,2400,2250,2330,2360,10,lower
+25X4,กระบวนการภายใน,P3,Retort scrap %,lead,3.0,1.5,2.2,2.6,5,lower
+25X4,การเรียนรู้และการเติบโต,L1,FP&A analysis time %,lead,10,30,20,18,5,higher
+25X4,การเรียนรู้และการเติบโต,L2,Energy meters linked to ERP %,lead,55,90,75,80,10,higher
+25X4,การเรียนรู้และการเติบโต,L3,LTIFR per million hours,lead,2.4,1.8,2.1,2.0,10,lower

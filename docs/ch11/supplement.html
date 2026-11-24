@@ -1,0 +1,117 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 11</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 11 งบประมาณยุคใหม่: การวางแผนตามตัวผลักดัน การพยากรณ์ต่อเนื่อง และแนวคิดเหนืองบประมาณ</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ป้ายปี ได้แก่ <code>SiamFoods_Ch11_MasterBudget_25X4.csv</code> (ปริมาณขายรายไตรมาสของตัวอย่างที่ 11.1) <code>SiamFoods_Ch11_RTE_Monthly_36m.csv</code> (ยอดขายรายเดือน 36 แถวพร้อมตัวผลักดันของตัวอย่างที่ 11.5) และ <code>KaronHotel_Example_Quarterly_2563_2566.csv</code> (ข้อมูล 16 ไตรมาสของกรณีศึกษาที่ 11.1) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: แบบจำลองงบประมาณตามตัวผลักดันและงบประมาณเงินสดด้วย Microsoft Excel</h3>
+<ol>
+<li>สร้างแผ่นงาน <code>Assumptions_Drivers</code> รวบรวมตัวผลักดันทั้งหมดของตัวอย่างที่ 11.1 ได้แก่ ราคาขาย 100 สัดส่วนเก็บเงินในไตรมาส 70% สินค้าปลายงวด 20% วัตถุดิบ 0.50 กิโลกรัมต่อถุง ราคา 80 วัตถุดิบปลายงวด 10% สัดส่วนจ่ายในไตรมาส 50% และเงินสดขั้นต่ำ 1,000,000 ในเซลล์ <code>B1</code> ถึง <code>B8</code> ตามลำดับ แล้วตั้งชื่อเซลล์ <code>B8</code> ว่า <code>MinCash</code> แนวปฏิบัติที่ดีคือไม่พิมพ์ตัวเลขคงที่ลงในสูตรของแผ่นงานงบประมาณ แต่ให้อ้างอิงเซลล์สมมติฐานทั้งหมด</li>
+<li>สร้างแผ่นงาน <code>Budget</code> ตามลำดับตารางที่ 11.2 ถึง 11.4 เช่น ปริมาณผลิตไตรมาสที่ 1 <code>=C4+D4*Assumptions_Drivers!$B$3-B12</code> เมื่อ C4 คือปริมาณขายไตรมาสนี้ D4 คือปริมาณขายไตรมาสถัดไป และ B12 คือสินค้าต้นงวด</li>
+<li>ในงบประมาณเงินสด ให้ <code>C20</code> เป็นเงินสดเกิน (ขาด) ก่อนจัดหาเงิน สูตรเงินกู้ที่ปัดเป็นทวีคูณ 100,000 บาทคือ <code>=CEILING.MATH(MAX(0,MinCash-C20),100000)</code> ตรวจว่าไตรมาสที่ 2 ได้ 3,500,000 บาท และเงินสดปลายปีเท่ากับ 1,998,500 บาท</li>
+<li>สร้างแผ่นงาน <code>Driver_Model</code> ตามตารางที่ 11.8 แล้วใช้ตารางข้อมูล (What-If Analysis แบบ Data Table) สองทาง ให้อัตราแลกเปลี่ยน 31 ถึง 35 บาทเป็นแถว และราคากุ้ง 140 ถึง 190 บาทเป็นคอลัมน์ เพื่อหาจุดที่กำไรของสายเป็นศูนย์</li>
+<li>สร้างแผ่นงาน <code>Rolling_5Q</code> ที่หัวคอลัมน์ห้าไตรมาสอ้างจากเซลล์ "ไตรมาสล่าสุดที่ปิด" เมื่อเปลี่ยนจาก Q1 25X3 เป็น Q2 25X3 ตัวเลขควรตรงตารางที่ 11.9</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดเปรียบเทียบงบประมาณ การพยากรณ์ต่อเนื่อง และผลจริงด้วย Power BI</h3>
+<ol>
+<li>รันโค้ด Python ในระดับที่ 3 ซึ่งบันทึกไฟล์ <code>SiamFoods_Ch11_Forecasts_Test.csv</code> (คอลัมน์ <code>Month_Index</code> <code>Actual</code> <code>MA3</code> <code>SES</code> <code>REG</code>) นำเข้าเป็นตาราง <code>Forecasts</code> แล้วใช้ Power Query คลายคอลัมน์ (Unpivot) <code>MA3</code> <code>SES</code> <code>REG</code> เป็นคอลัมน์ <code>Method</code> และ <code>Forecast</code></li>
+<li>สร้างมาตรวัด (measure) ตามโค้ดด้านล่าง แล้ววางตัวแบ่งส่วนข้อมูล (slicer) ของ <code>Method</code> คู่กับกราฟเส้นของค่าจริงและค่าพยากรณ์</li>
+<li>เพิ่มบัตรแสดง MAPE และความเอนเอียงของแต่ละวิธี ผลที่ควรได้ตรงกับตารางที่ 11.14 เช่น วิธีถดถอยมี MAPE 2.92% และความเอนเอียง −6.14 ตัน</li>
+</ol>
+<pre>MAPE = AVERAGEX(Forecasts,
+         ABS(Forecasts[Actual] - Forecasts[Forecast]) / Forecasts[Actual])
+Bias = AVERAGEX(Forecasts, Forecasts[Forecast] - Forecasts[Actual])
+Tracking_Signal = DIVIDE(SUMX(Forecasts, Forecasts[Actual] - Forecasts[Forecast]),
+         AVERAGEX(Forecasts, ABS(Forecasts[Actual] - Forecasts[Forecast])))</pre>
+<p>มาตรวัด <code>Tracking_Signal</code> หรือสัญญาณติดตาม (tracking signal) คือผลรวมความคลาดเคลื่อนหารด้วยค่าเฉลี่ยความคลาดเคลื่อนสัมบูรณ์ ค่าบวกมากแปลว่าพยากรณ์ต่ำกว่าจริงต่อเนื่อง ถ้าใช้เกณฑ์เตือนที่บวกหรือลบ 4 วิธีถดถอยซึ่งมี MAPE ต่ำสุดกลับมีสัญญาณติดตามราว 8.0 เกินเกณฑ์ ขณะที่ค่าเฉลี่ยเคลื่อนที่และการปรับให้เรียบอยู่ที่ราว 1.3 และ 2.9 อัตนัยข้อ 7 ให้ผู้เรียนวิเคราะห์ผลนี้</p>
+<h3 id="lab3">ระดับที่ 3: งบประมาณหลักสี่ไตรมาสและการเทียบวิธีพยากรณ์ด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ข้อมูลสองไฟล์ จัดทำงบประมาณหลักสี่ไตรมาสครบตั้งแต่รายได้ การรับเงิน การผลิต การซื้อและจ่ายค่าวัตถุดิบ จนถึงงบประมาณเงินสดพร้อมการกู้ยืมและชำระคืน แล้วเปรียบเทียบความแม่นยำของสามวิธีพยากรณ์ด้วย MAPE และความเอนเอียง</p>
+<pre>import math
+import numpy as np
+import pandas as pd
+
+# ---------- ส่วนที่ 1 งบประมาณหลัก 4 ไตรมาส (ตัวอย่างที่ 11.1 ตารางที่ 11.2 ถึง 11.4)
+mb = pd.read_csv("SiamFoods_Ch11_MasterBudget_25X4.csv")
+q = mb["Sales_Bags"].to_numpy()          # Q4/25X3, Q1–Q4/25X4, Q1–Q2/25X5
+price, coll_in, fg_pct, kg, kg_price, dm_pct, pay_in = 100, 0.70, 0.20, 0.50, 80, 0.10, 0.50
+sales = q[1:5]
+rev = sales * price
+coll = (1 - coll_in) * np.r_[q[0] * price, rev[:-1]] + coll_in * rev
+fg_end = fg_pct * q[2:6]
+fg_beg = np.r_[11_000, fg_end[:-1]]
+prod = sales + fg_end - fg_beg
+prod_next = q[5] + fg_pct * q[6] - fg_end[-1]            # ผลิต Q1/25X5 ใช้หาวัตถุดิบปลาย Q4
+use = prod * kg
+dm_end = dm_pct * np.r_[use[1:], prod_next * kg]
+dm_beg = np.r_[2_800, dm_end[:-1]]
+buy = (use + dm_end - dm_beg) * kg_price
+pay = (1 - pay_in) * np.r_[2_200_000, buy[:-1]] + pay_in * buy
+other = prod * 6 + 750_000 + sales * 6 + 550_000 + np.array([0, 9_100_000, 0, 0])
+
+cash, loan, loan_q, rows = 4_000_000, 0, None, []
+for i in range(4):
+    pre = cash + coll[i] - pay[i] - other[i]
+    borrow = repay = interest = 0
+    if pre &lt; 1_000_000:                                   # =CEILING.MATH(MAX(0,MinCash-C20),100000)
+        borrow = math.ceil((1_000_000 - pre) / 100_000) * 100_000
+        loan, loan_q = loan + borrow, i
+    elif loan and pre - loan * (1 + 0.06 * (i - loan_q + 1) / 4) &gt;= 1_000_000:
+        repay, interest = loan, loan * 0.06 * (i - loan_q + 1) / 4
+        loan = 0
+    cash = pre + borrow - repay - interest
+    rows.append([f"Q{i+1}"] + [float(v) for v in (coll[i], prod[i], pre, borrow, repay + interest, cash)])
+cols = ["Qtr", "Collect", "Produce", "Pre_Fin", "Borrow", "Repay_Int", "End_Cash"]
+print(pd.DataFrame(rows, columns=cols).to_string(index=False, float_format=lambda v: f"{v:,.0f}"))
+
+# ---------- ส่วนที่ 2 เทียบวิธีพยากรณ์ด้วย MAPE (ตัวอย่างที่ 11.5 ตารางที่ 11.14)
+df = pd.read_csv("SiamFoods_Ch11_RTE_Monthly_36m.csv")
+y, n = df["Sales_Tons"].to_numpy(), 24                    # ฝึก 24 เดือน ทดสอบ 12 เดือน
+act = y[n:]
+ma3 = np.array([y[t - 3:t].mean() for t in range(n, 36)])
+level, ses = y[0], []
+for t in range(36):
+    ses.append(level)                                     # พยากรณ์ก่อนเห็นค่าจริงของเดือน t
+    level = 0.3 * y[t] + 0.7 * level
+X = np.column_stack([np.ones(36), df[["Outlets", "Promo_Weeks", "Festival"]]])
+beta = np.linalg.lstsq(X[:n], y[:n], rcond=None)[0]
+reg = X[n:] @ beta
+naive12 = y[n - 12:36 - 12]                               # ค่าเดือนเดียวกันของปีก่อน
+mape = lambda f: np.mean(np.abs((act - f) / act)) * 100
+print("\nสัมประสิทธิ์ถดถอย (ค่าคงที่ สาขา สัปดาห์โปรโมชัน เทศกาล):", np.round(beta, 4))
+for name, f in [("ค่าเฉลี่ยเคลื่อนที่ 3 เดือน", ma3), ("ปรับให้เรียบ α = 0.3", np.array(ses[n:])),
+                ("ค่าเดือนเดียวกันของปีก่อน", naive12), ("ถดถอยตัวผลักดัน", reg)]:
+    print(f"{name:&lt;30} MAPE = {mape(f):5.2f}%   ความเอนเอียงเฉลี่ย = {np.mean(f - act):6.2f} ตัน")
+pd.DataFrame({"Month_Index": df["Month_Index"][n:], "Year_Label": df["Year_Label"][n:], "Actual": act,
+              "MA3": ma3.round(2), "SES": np.round(ses[n:], 2), "REG": reg.round(2)}
+             ).to_csv("SiamFoods_Ch11_Forecasts_Test.csv", index=False, encoding="utf-8-sig")</pre>
+<p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>Qtr   Collect  Produce    Pre_Fin    Borrow  Repay_Int  End_Cash
+ Q1 5,500,000   56,000  5,300,000         0          0 5,300,000
+ Q2 5,850,000   63,000 -2,408,000 3,500,000          0 1,092,000
+ Q3 7,050,000   76,000  3,126,000         0          0 3,126,000
+ Q4 7,850,000   78,000  5,656,000         0  3,657,500 1,998,500
+
+สัมประสิทธิ์ถดถอย (ค่าคงที่ สาขา สัปดาห์โปรโมชัน เทศกาล): [55.4129  0.0895 13.0128 31.9801]
+ค่าเฉลี่ยเคลื่อนที่ 3 เดือน    MAPE =  9.47%   ความเอนเอียงเฉลี่ย =  -3.10 ตัน
+ปรับให้เรียบ α = 0.3           MAPE =  8.66%   ความเอนเอียงเฉลี่ย =  -6.19 ตัน
+ค่าเดือนเดียวกันของปีก่อน      MAPE =  8.93%   ความเอนเอียงเฉลี่ย = -26.07 ตัน
+ถดถอยตัวผลักดัน                MAPE =  2.92%   ความเอนเอียงเฉลี่ย =  -6.14 ตัน</pre>
+<p>ผลรันตรงกับตารางที่ 11.2 ถึง 11.4 และ 11.14 ทุกตัวเลข ผู้เรียนควรทดลอง (1) เปลี่ยน <code>coll_in</code> เป็น 0.60 และรายจ่ายลงทุนไตรมาสที่ 2 เป็น 10,500,000 แล้วเทียบกับแอปข้อ 1 (2) เปลี่ยนค่าเฉลี่ยเคลื่อนที่เป็น 6 เดือน แล้วสังเกตว่า MAPE ลดลงแต่ความเอนเอียงติดลบมากขึ้น และ (3) ย้ายจุดแบ่งชุดข้อมูลฝึกเป็น 30 เดือน แล้วอภิปรายความน่าเชื่อถือของชุดข้อมูลทดสอบ 6 เดือน</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) งบประมาณหลัก: ตารางรับเงิน การผลิต การซื้อและจ่ายค่าวัตถุดิบ และงบประมาณเงินสดพร้อมการกู้ยืม (2) แบบจำลองตามตัวผลักดัน: ปริมาณ ราคา อัตราแลกเปลี่ยน อัตราผลได้ ราคากุ้ง และกิโลวัตต์ชั่วโมงต่อตัน พร้อมความไว (3) พยากรณ์ต่อเนื่อง 5 ไตรมาส: ปุ่มปิดไตรมาสที่เพิ่มงวดใหม่ทีละ 1 ไตรมาส (4) เทียบวิธีพยากรณ์: ค่าเฉลี่ยเคลื่อนที่ การปรับให้เรียบแบบเอกซ์โพเนนเชียล และการถดถอยตัวผลักดันบนข้อมูล 36 เดือน (5) สามสถานการณ์และจุดสัญญาณเตือน: เลือกไตรมาสที่เริ่มแผนฉุกเฉิน (6) กรณีโรงแรมภูเก็ต: ข้อมูล พ.ศ. 2563 ถึง 2566 และการพยากรณ์จากอัตราการเข้าพัก (occupancy rate) กับราคาห้องเฉลี่ย (average daily rate: ADR) (7) สรุปผลการเรียน: พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นตรงกับตารางที่ 11.4 (เงินกู้ไตรมาสที่ 2 เท่ากับ 3,500,000 บาท เงินสดปลายปี 1,998,500 บาท) ตารางที่ 11.8 (กำไรของสาย 15,472,500 บาทต่อไตรมาส) ตารางที่ 11.9 11.14 11.15 และ 11.18</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 11: Contemporary Budgeting: Driver-Based Planning, Rolling Forecasts and Beyond Budgeting</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter argues that the master budget remains the common language that turns strategy into operating and cash plans, but that a single set of numbers should not serve simultaneously as a forecast, a bonus target, and a spending ceiling. Using a continuous case of the fictional Siam Foods Example Public Company Limited, it first builds a four-quarter master budget for a new retort-pouch product, including collection and payment schedules, a cash budget with short-term borrowing, and a reconciliation of budgeted profit to cash. It then analyses budgetary slack, asymmetric target ratcheting (Leone &amp; Rock, 2002), kinked bonus schedules (Jensen, 2003), and the conditional benefits of participative budgeting. Driver-based planning and five-quarter rolling forecasts are illustrated for an export shrimp line, where exchange rates and raw-material prices explain almost the entire fall in forecast profit. It evaluates Beyond Budgeting, zero-based and activity-based budgeting against field and survey evidence, introduces extended planning and analysis (xP&amp;A) with carbon budgets, and compares forecasting methods by MAPE and bias. Finally, drawing on COVID-19 evidence (Bedford et al., 2022; Pavlatos &amp; Kostakis, 2023), it designs three-scenario cash budgets with numerical trigger points and pre-approved contingency plans, showing that liquidity is often tightest during recovery. A Phuket hotel case and an Australian distributor case extend the analysis.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>

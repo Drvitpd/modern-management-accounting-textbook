@@ -1,0 +1,112 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ภาคผนวกออนไลน์ บทที่ 15</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Sarabun,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#1d2433;background:#fff;line-height:1.7}
+h1{font-size:1.5rem;color:#1F3864}h2{font-size:1.2rem;color:#1F3864;border-bottom:2px solid #1F3864;padding-bottom:4px;margin-top:2em}
+h3{font-size:1.05rem;color:#2E5597}pre{background:#f4f6f9;border:1px solid #d9dee8;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.45;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #c9d1de;padding:4px 6px}th{background:#1F3864;color:#fff}
+.abstract{font-family:'Times New Roman',serif}.nav a{margin-right:1em}.flag{color:#a0522d}.note{font-size:.9rem;color:#555}
+button.copy{float:right;font-size:.8rem}</style></head><body>
+<p class="note">การบัญชีบริหารยุคใหม่ · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p>
+<h1>ภาคผนวกออนไลน์ บทที่ 15 การบัญชีบริหารเพื่อความยั่งยืนและคาร์บอน</h1>
+<p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
+<p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
+<h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
+<p>ปฏิบัติการสามระดับใช้ชุดข้อมูลต่อเนื่องของ บมจ. สยามฟู้ดส์ตัวอย่าง ห้าไฟล์ ซึ่งเป็นข้อมูลสมมติที่คณะผู้เขียนสร้างด้วยสคริปต์ ทุกไฟล์มีคอลัมน์ <code>Year_Label</code> ระบุปีสัญลักษณ์ ได้แก่ <code>SiamFoods_Ch15_GHG_Activity_25X3.csv</code> (ข้อมูลกิจกรรมรายแหล่งปล่อยและรายโรงงาน คอลัมน์ <code>Plant</code> <code>Scope</code> <code>Source</code> <code>Activity</code> <code>Unit</code> <code>EF_kgCO2e_per_unit</code> และ <code>GWP</code> ตรงกับตารางที่ 15.8) <code>SiamFoods_Ch15_Plant_Output_25X3.csv</code> (ผลผลิตและยอดขายรายโรงงาน) <code>SiamFoods_Ch15_PCF_Shrimp_25X3.csv</code> (ข้อมูลกิจกรรมต่อกิโลกรัมกุ้งต้มสุก ตรงกับตารางที่ 15.11) <code>SiamFoods_Ch15_ShrimpLine_MFCA_Jun25X4.csv</code> (ข้อมูลสามศูนย์ปริมาณ ตรงกับตารางที่ 15.4) และ <code>SiamFoods_Ch15_Abatement_Options_25X4.csv</code> (ทางเลือก A ถึง F ตรงกับตารางที่ 15.17) ไฟล์ทั้งหมดอยู่ในชุดข้อมูลประกอบตำรา</p>
+<h3 id="lab1">ระดับที่ 1: บัญชีก๊าซเรือนกระจกองค์กรด้วย Microsoft Excel</h3>
+<ol>
+<li>นำเข้าไฟล์ข้อมูลกิจกรรมเป็นตาราง (Insert แล้วเลือก Table) ชื่อ <code>GHG</code> เพิ่มคอลัมน์ <code>tCO2e</code> ด้วยสูตร <code>=[@Activity]*[@EF_kgCO2e_per_unit]*[@GWP]/1000</code> แถว R-410A ของโรงงานสมุทรสาครควรได้ 270.66</li>
+<li>สร้างตารางสรุปสองมิติ แถวเป็นโรงงาน คอลัมน์เป็นขอบเขต ด้วยสูตร <code>=SUMIFS(GHG[tCO2e],GHG[Plant],$A5,GHG[Scope],B$4)</code> ผลที่ควรได้คือ ขอบเขตที่ 1 สมุทรสาคร 3,240.00 นครปฐม 2,350.00 และขอบเขตที่ 2 สมุทรสาคร 10,260.00 นครปฐม 6,650.00 tCO₂e</li>
+<li>ดึงผลผลิตจากไฟล์ผลผลิตด้วย <code>XLOOKUP</code> แล้วคำนวณความเข้มข้น (tCO₂e ต่อตัน) ได้ 1.50 และ 0.75 และต้นทุนเงา <code>=(ขอบเขตที่ 1+ขอบเขตที่ 2)*$B$1/1000000</code> เมื่อ <code>B1</code> คือราคาคาร์บอนภายใน 1,200 ได้ 16.20 และ 10.80 ล้านบาท</li>
+<li>เปลี่ยนค่า GWP ของ R-410A เป็น 2,087.5 (AR4) แล้วสังเกตว่าขอบเขตที่ 1 รวมลดลง 23.52 tCO₂e จากนั้นคืนค่าเดิม และเพิ่มแถวตรวจสอบว่าผลรวมขอบเขตที่ 2 เท่ากับ kWh รวม × 0.4750 ÷ 1,000 เพื่อกันการพิมพ์ค่าการปล่อยผิด</li>
+</ol>
+<h3 id="lab2">ระดับที่ 2: แดชบอร์ดคาร์บอนต่อหน่วยด้วย Power BI</h3>
+<ol>
+<li>นำเข้าไฟล์คาร์บอนฟุตพรินต์ผลิตภัณฑ์เป็นตาราง <code>PCF</code> และสร้างพารามิเตอร์ What-if สองตัว ได้แก่ <code>ICP</code> (0 ถึง 3,000 บาท ทีละ 100 ค่าตั้งต้น 1,200) และ <code>FarmEF</code> (3.00 ถึง 6.00 ทีละ 0.25 ค่าตั้งต้น 5.00)</li>
+<li>สร้างมาตรวัดตามโค้ดด้านล่าง มาตรวัดแทนค่าการปล่อยของแถวฟาร์ม (รหัส A) ด้วยค่าจากพารามิเตอร์ เพื่อทดสอบความไวของผลลัพธ์ต่อข้อมูลฟาร์ม</li>
+<li>วางแผนภูมิแท่งแนวนอนของ <code>kgCO2e_per_bag</code> รายรหัสกิจกรรม การ์ดตัวเลขของ <code>Shadow_S12_bag</code> และ <code>Shadow_Full_bag</code> แล้วเลื่อนพารามิเตอร์ทั้งสองเพื่อดูว่าตัวเลขใดไวต่อข้อมูลฟาร์มและตัวเลขใดไม่ไว</li>
+</ol>
+<pre>kgCO2e_per_bag = SUMX(PCF,
+    PCF[Qty_per_kg] * IF(PCF[Code] = "A", 'FarmEF'[FarmEF Value], PCF[EF])) / 2
+S12_per_bag = CALCULATE([kgCO2e_per_bag], PCF[Scope] IN {"1", "2"})
+Shadow_S12_bag  = [S12_per_bag] * 'ICP'[ICP Value] / 1000
+Shadow_Full_bag = [kgCO2e_per_bag] * 'ICP'[ICP Value] / 1000</pre>
+<p>ที่ค่าตั้งต้น ผลที่ควรได้คือ <code>kgCO2e_per_bag</code> 5.5754 <code>S12_per_bag</code> 0.7562 <code>Shadow_S12_bag</code> 0.91 บาท และ <code>Shadow_Full_bag</code> 6.69 บาท เมื่อเลื่อน <code>FarmEF</code> เป็น 4.00 คาร์บอนฟุตพรินต์ต่อถุงลดเหลือ 4.6663 kgCO₂e แต่ <code>Shadow_S12_bag</code> ไม่เปลี่ยน ซึ่งยืนยันเหตุผลของการแยกสองฐานในหัวข้อ 15.4.4</p>
+<h3 id="lab3">ระดับที่ 3: บัญชีก๊าซเรือนกระจก คาร์บอนฟุตพรินต์ MFCA และ MACC ด้วย Python</h3>
+<p>โค้ดต่อไปนี้อ่านไฟล์ทั้งห้า คำนวณบัญชีก๊าซเรือนกระจกขอบเขตที่ 1 และ 2 รายโรงงาน ความเข้มข้น และต้นทุนเงา คำนวณคาร์บอนฟุตพรินต์และต้นทุนเงาต่อถุง ทำ MFCA สามศูนย์ปริมาณแบบส่งต่อต้นทุนและคาร์บอน และคำนวณ MAC ของทางเลือก A ถึง F พร้อมผลการคัดเลือกที่ราคา 1,200 และ 2,400 บาท</p>
+<pre># ปฏิบัติการระดับที่ 3 บทที่ 15: บัญชีก๊าซเรือนกระจก คาร์บอนฟุตพรินต์ ต้นทุนเงา MFCA และ MACC
+import pandas as pd
+EF_E, CP, TAX, K = 0.4750, 1200, 0.20, 0.10      # EF ไฟฟ้า อบก. (kgCO2e/kWh) ราคาเงา (บาท/tCO2e) ภาษี WACC
+
+# 1) บัญชีก๊าซเรือนกระจกองค์กร ปี 25X3 (ตารางที่ 15.8)
+a = pd.read_csv("SiamFoods_Ch15_GHG_Activity_25X3.csv")
+a.loc[a["Scope"] == "S2", "EF_kgCO2e_per_unit"] = EF_E   # ไฟฟ้าจากโครงข่ายใช้ค่า EF_E
+a["tCO2e"] = a["Activity"] * a["EF_kgCO2e_per_unit"] * a["GWP"] / 1000
+inv = a.pivot_table(index="Plant", columns="Scope", values="tCO2e", aggfunc="sum")
+out = pd.read_csv("SiamFoods_Ch15_Plant_Output_25X3.csv").set_index("Plant")
+inv["S1+S2"] = inv["S1"] + inv["S2"]
+inv["tCO2e_per_t"] = inv["S1+S2"] / out["Output_t"]
+inv["Shadow_MB"] = inv["S1+S2"] * CP / 1e6          # ราคาเงาก่อนภาษี แสดงนอกต้นทุนสินค้า
+inv.loc["Total"] = inv.sum(numeric_only=True)
+inv.loc["Total", "tCO2e_per_t"] = inv.loc["Total", "S1+S2"] / out["Output_t"].sum()
+print(inv.round(2).to_string())
+
+# 2) คาร์บอนฟุตพรินต์กุ้งต้มสุกถุง 500 กรัม และต้นทุนเงาต่อถุง (ตารางที่ 15.11 และ 15.14)
+p = pd.read_csv("SiamFoods_Ch15_PCF_Shrimp_25X3.csv")
+p["kgCO2e"] = p["Qty_per_kg"] * p["EF"]
+per_kg = p["kgCO2e"].sum(); s12 = p.loc[p["Scope"].isin(["1", "2"]), "kgCO2e"].sum()
+print(f"\nCFP ต่อ kg {per_kg:.4f} · ต่อถุง 500 g {per_kg/2:.4f} kgCO2e · ฟาร์มกุ้ง {p.kgCO2e[0]/per_kg:.1%}")
+print(f"ต้นทุนเงาต่อถุง: ขอบเขต 1+2 {s12/2*CP/1000:.4f} บาท · ทั้งวงจรถึงประตูโรงงาน {per_kg/2*CP/1000:.4f} บาท")
+
+# 3) MFCA สามศูนย์ปริมาณ มิถุนายน 25X4 (ตารางที่ 15.4)
+m = pd.read_csv("SiamFoods_Ch15_ShrimpLine_MFCA_Jun25X4.csv")
+mat, carb, neg_total = 160_000 * 160.0, 160_000 * 5.00, 0.0     # ต้นทุนและคาร์บอนแฝงของกุ้งสดที่ส่งเข้า QC1
+for _, r in m.iterrows():
+    y = r["Yield"]; en = r["kWh"] * 4.50 + r["LPG_kg"] * 27.0
+    base = mat + r["New_Material_THB"] + en + r["System_THB"]
+    neg = base * (1 - y) + r["Waste_Mgmt_THB"]; neg_total += neg
+    c_in = carb + r["kWh"] * EF_E + r["LPG_kg"] * 3.10
+    print(f"{r['QC']}: มวลสูญเสีย {r['Mass_In_kg']*(1-y):&gt;9,.0f} kg · ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบ {neg:&gt;13,.0f} บาท · คาร์บอนแฝง {c_in*(1-y)/1000:&gt;7.2f} t")
+    mat, carb = base * y, c_in * y
+print(f"ผลิตภัณฑ์ที่มีมูลค่าบวกก่อนบรรจุ {mat:,.0f} บาท · ผลิตภัณฑ์ที่มีมูลค่าลบรวม {neg_total:,.0f} บาท")
+
+# 4) MACC: MAC = −NPV ÷ ปริมาณลดคิดลด (ตารางที่ 15.17)
+o = pd.read_csv("SiamFoods_Ch15_Abatement_Options_25X4.csv")
+o["PVIFA"] = (1 - (1 + K) ** -o["Life_years"]) / K
+ocf = o["Savings_PreTax_THB"] * (1 - TAX) + o["Investment_THB"] / o["Life_years"] * TAX
+o["NPV"] = (-o["Investment_THB"] + ocf * o["PVIFA"]).where(o["Fixed_NPV_THB"].isna(), o["Fixed_NPV_THB"])
+o["MAC"] = -o["NPV"] / (o["tCO2e_per_year"] * o["PVIFA"])
+o = o.sort_values("MAC"); o["Cum_t"] = o["tCO2e_per_year"].cumsum()
+for icp in (CP, 2 * CP):
+    o[f"ผ่านที่ {icp}"] = o["MAC"] &lt;= icp
+print(o[["Code", "tCO2e_per_year", "NPV", "MAC", "Cum_t", f"ผ่านที่ {CP}", f"ผ่านที่ {2 * CP}"]].round(2).to_string(index=False))</pre>
+<div style="break-inside: avoid"><p>ผลรันจริง (บันทึกในชุดข้อมูลประกอบตำรา)</p>
+<pre>Scope      S1       S2     S3-3    S1+S2  tCO2e_per_t  Shadow_MB
+Plant                                                           
+NP     2350.0   6650.0  1136.80   9000.0         0.75       10.8
+SK     3240.0  10260.0  1753.92  13500.0         1.50       16.2
+Total  5590.0  16910.0  2890.72  22500.0         1.07       27.0
+
+CFP ต่อ kg 11.1509 · ต่อถุง 500 g 5.5754 kgCO2e · ฟาร์มกุ้ง 81.5%
+ต้นทุนเงาต่อถุง: ขอบเขต 1+2 0.9074 บาท · ทั้งวงจรถึงประตูโรงงาน 6.6905 บาท
+QC1: มวลสูญเสีย     3,200 kg · ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบ       557,696 บาท · คาร์บอนแฝง   16.14 t
+QC2: มวลสูญเสีย    59,584 kg · ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบ    10,959,140 บาท · คาร์บอนแฝง  304.80 t
+QC3: มวลสูญเสีย     9,216 kg · ต้นทุนผลิตภัณฑ์ที่มีมูลค่าลบ     1,985,731 บาท · คาร์บอนแฝง   55.39 t
+ผลิตภัณฑ์ที่มีมูลค่าบวกก่อนบรรจุ 18,101,594 บาท · ผลิตภัณฑ์ที่มีมูลค่าลบรวม 13,502,566 บาท
+Code  tCO2e_per_year         NPV      MAC   Cum_t  ผ่านที่ 1200  ผ่านที่ 2400
+   A          142.50  2821496.92 -5223.18  142.50          True          True
+   B          380.00 11118038.33 -4761.60  522.50          True          True
+   C          343.50  8515975.79 -4647.07  866.00          True          True
+   D         1000.00  -642131.00   169.39 1866.00          True          True
+   E         1250.00 -2450336.14   319.02 3116.00          True          True
+   F          207.83 -2479665.50  2236.44 3323.83         False          True</pre></div>
+<p>ผลรันตรงกับตารางที่ 15.4 15.8 15.11 15.14 และ 15.17 ทุกตัวเลข (คาร์บอนฟุตพรินต์ต่อกิโลกรัมต่างจากตารางที่ 15.11 ในทศนิยมตำแหน่งที่สี่เพราะไฟล์เก็บปริมาณกุ้งสดเป็นทศนิยมหกตำแหน่ง) ผู้เรียนควรทดลองแก้ <code>EF_E</code> เป็นค่าสมมติ 0.50 แล้วสังเกตว่าขอบเขตที่ 2 เพิ่มขึ้นโดยไม่มีกิจกรรมใดเปลี่ยน และแก้ <code>CP</code> เป็น 200 เพื่อดูว่าทางเลือกใดไม่ผ่านเกณฑ์</p>
+<h2 id="app">ข. แท็บและข้อมูลตัวอย่างของแอปประจำบท</h2>
+<p><b>แท็บตามลำดับงาน</b> (1) กิจกรรมและค่าการปล่อย: ข้อมูลกิจกรรมสองโรงงาน ค่าการปล่อยไฟฟ้า 0.4750 แก้ไขได้ เลือก GWP ตาม AR6 หรือ AR4 จัดขอบเขตอัตโนมัติ และเครื่องคำนวณด่วนจาก kWh (2) คาร์บอนฟุตพรินต์ผลิตภัณฑ์: กุ้งต้มสุกแช่แข็งถุง 500 กรัม เลือกวิธีปันส่วนสามวิธี และแสดงผลต่อถุงและต่อกิโลกรัม (3) ต้นทุนคาร์บอนต่อหน่วย: ราคาเงา 1,200 บาท แถบเลื่อน 200 ถึง 3,000 บาท สวิตช์กรณี ข หักภาษีได้ และเส้นอ้างอิง 200 บาท (4) MFCA: สามศูนย์ปริมาณ ต้นทุนและคาร์บอนแฝงในผลิตภัณฑ์ที่มีมูลค่าลบ และการวิเคราะห์อัตราผลได้ (5) MACC: ทางเลือก A ถึง F เรียงตามต้นทุนต่อตันเทียบเส้นราคาคาร์บอน (6) ข้อกำหนดลูกค้า: สถานะ CBAM เทียบกับข้อกำหนดของห้างค้าปลีกในสหภาพยุโรป แผนลดร้อยละ 15 และรายการตรวจความพร้อมรับการทวนสอบ (7) กรณีวิสาหกิจชุมชน: คาร์บอนฟุตพรินต์และต้นทุนต่อซองของวิสาหกิจชุมชนแปรรูปผลไม้ตัวอย่าง (8) สรุปผลการเรียน: กิจกรรมสามระดับ พิมพ์เป็น PDF และดาวน์โหลด CSV</p>
+<p><b>ข้อมูลตัวอย่าง</b> ค่าตั้งต้นทุกตัวตรงกับตัวอย่างในบท ได้แก่ บัญชีก๊าซเรือนกระจกปี 25X3 ขอบเขตที่ 1 รวม 5,590 tCO₂e ขอบเขตที่ 2 รวม 16,910 tCO₂e (ตารางที่ 15.8) คาร์บอนฟุตพรินต์ 5.5754 kgCO₂e ต่อถุง ต้นทุนเงา 0.91 และ 6.69 บาทต่อถุง (ตารางที่ 15.11 และ 15.14) ตาราง MFCA เดือนมิถุนายน 25X4 (ตารางที่ 15.4) ทางเลือก A ถึง F (ตารางที่ 15.17) แผนลดร้อยละ 15 (ตารางที่ 15.20) และข้อมูลกรณีศึกษาที่ 15.1</p>
+<h2 id="abstract">ค. English Abstract</h2>
+<div class="abstract">
+<p><b>Chapter 15: Sustainability, Environmental and Carbon Management Accounting</b></p>
+<p><i>Authors:</i> Wittaya Arunsiripetch and Phongtorn Doungphanya</p>
+<p><i>Abstract:</i> This chapter shows how management accountants turn environmental and carbon data into decision-useful cost information. Using the fictional Siam Foods Example Public Company Limited, whose European retail customer requires a verified product carbon footprint and a 15 percent reduction plan, it first applies the monetary and physical environmental management accounting framework of Burritt et al. (2002) and the environmental cost categories of Jasch (2003). It extends material flow cost accounting to a three-quantity-centre shrimp line, tracing both costs and embedded carbon in material losses, and separates allocated loss costs from incremental cash savings. A corporate greenhouse gas inventory under the GHG Protocol distinguishes Scopes 1 to 3, location-based and market-based Scope 2, and the effect of global warming potential sets. A cradle-to-gate carbon footprint for a 500-gram bag of cooked frozen shrimp, following the approach of Thailand's greenhouse gas management organisation, shows that farm emissions dominate and that by-product allocation alone can change the result by one third. Shadow carbon costs at an internal price of THB 1,200 per tonne are reported on controllable and risk bases and kept outside inventory cost. Marginal abatement cost curves rank six projects, interpreted with the cautions of Kesicki and Ekins (2012) and evidence on internal carbon pricing from Bento and Gianfrate (2020) and on integrated sustainability control from Beusch et al. (2022). The chapter closes with circular-economy options for shrimp by-products under Thailand's BCG model and a reduction pathway that requires supplier engagement beyond the factory gate.</p>
+</div>
+<script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='คัดลอกโค้ด';b.onclick=()=>navigator.clipboard.writeText(p.innerText);p.before(b)})</script>
+</body></html>
