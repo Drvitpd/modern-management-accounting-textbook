@@ -1,6 +1,6 @@
 # แอปประจำเล่ม · การบัญชีบริหารยุคใหม่
 
-Contemporary Management Accounting
+Contemporary Management Accounting: Cost, Data, Sustainability and Artificial Intelligence for Decision-Making
 
 ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา
 Dr. Wittaya Arunsiripetch and Phongtorn Doungphanya
