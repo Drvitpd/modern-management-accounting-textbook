@@ -1,6 +1,6 @@
 # แอปประจำเล่ม · การบัญชีบริหารยุคใหม่
 
-Modern Management Accounting
+Contemporary Management Accounting
 
 ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา
 Dr. Wittaya Arunsiripetch and Phongtorn Doungphanya
