@@ -117,6 +117,9 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -134,13 +137,16 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-tab="t1">1 ห้องปฏิบัติการ ETL และการนับซ้ำจากการเชื่อมตาราง</button>
     <button role="tab" aria-selected="false" data-tab="t2">2 แผนภูมิน้ำตกและการเล่าเรื่องด้วยข้อมูล</button>
-    <button role="tab" aria-selected="false" data-tab="t3">3 เครื่องจำลองตารางความสับสนและจุดตัด</button>
+    <button role="tab" aria-selected="false" data-tab="t3">3 เครื่องจำลองเมทริกซ์ความสับสนและจุดตัด</button>
     <button role="tab" aria-selected="false" data-tab="t4">4 ห้องตรวจรายงานปัญญาประดิษฐ์และคัดกรองข้อมูลส่วนบุคคล</button>
   </nav>
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 6 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 3</b><small>34 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 6 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 3</b><small>34 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <!-- ===== แท็บ 1 ===== -->
@@ -231,7 +237,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
 <!-- ===== แท็บ 3 ===== -->
 <section class="panel" id="t3" hidden>
   <div class="card">
-    <h2>เครื่องจำลองตารางความสับสนและจุดตัด</h2>
+    <h2>เครื่องจำลองเมทริกซ์ความสับสนและจุดตัด</h2>
     <p class="note">ค่าตั้งต้นตรงกับตารางที่ 3.9 (N = 1,000 ผิดปกติจริง 50 · C<sub>FP</sub> 400 บาท · C<sub>FN</sub> 12,000 บาท · จุดตัด 0.50 ต้นทุน 220,800 บาท และที่ 0.25 ต้นทุน 65,600 บาท) ข้อมูลเบิกจ่ายชุดที่ 1 คือ <code>expense_claims.csv</code> 6,000 รายการ 24 เดือน (ข้อมูลสมมติ สร้างด้วยสคริปต์ประกอบตำรา) แบ่งตามเวลาเป็นชุดฝึกสอนเดือนที่ 0–17 (4,534 รายการ) ชุดเลือกจุดตัดเดือนที่ 18–20 (725 รายการ) และชุดทดสอบเดือนที่ 21–23 (741 รายการ) ตามภาพที่ 3.6</p>
     <div class="switch" id="ds3">
       <button aria-pressed="true" data-d="t39">ตัวอย่างตารางที่ 3.9 (N = 1,000)</button>
@@ -257,7 +263,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
   </div>
   <div class="card" id="mlCard">
     <h3 style="font-size:16px;margin:0 0 4px;color:var(--blue)">ฝึกแบบจำลองจริงในแอป: ถดถอยลอจิสติก</h3>
-    <p class="note">โครงสร้างไฟล์ <code>expense_claims.csv</code>: Claim_ID · Month_Index (0 = เดือนแรกของข้อมูล) · Amount_THB · Weekend_Post · Dup_Ref_30d · Round_Amount · New_Vendor · Approve_Gap_Hours · Is_Anomaly (1 = ผิดปกติ) · Year_Label (ป้ายปีสัญลักษณ์) แอปฝึกแบบจำลองด้วยตัวแปร 6 ตัวเดียวกับโค้ดในปฏิบัติการระดับที่ 3 บนชุดฝึกสอนเท่านั้น ปรับสเกลด้วยค่าเฉลี่ยและส่วนเบี่ยงเบนของชุดฝึกสอน (ป้องกันการรั่วไหลของข้อมูลอนาคต) แล้วใช้แบบจำลองกับชุดเลือกจุดตัดและชุดทดสอบ ผลของป่าสุ่มคำนวณจากโค้ดในบทแล้วฝังไว้ในแอป</p>
+    <p class="note">โครงสร้างไฟล์ <code>expense_claims.csv</code>: Claim_ID · Month_Index (0 = เดือนแรกของข้อมูล) · Amount_THB · Weekend_Post · Dup_Ref_30d · Round_Amount · New_Vendor · Approve_Gap_Hours · Is_Anomaly (1 = ผิดปกติ) · Year_Label (ป้ายปีสัญลักษณ์) แอปฝึกแบบจำลองด้วยตัวแปร 6 ตัวเดียวกับโค้ดในปฏิบัติการระดับที่ 3 บนชุดฝึกสอนเท่านั้น ปรับสเกลด้วยค่าเฉลี่ยและส่วนเบี่ยงเบนของชุดฝึกสอน (ป้องกัน data leakage) แล้วใช้แบบจำลองกับชุดเลือกจุดตัดและชุดทดสอบ ผลของป่าสุ่มคำนวณจากโค้ดในบทแล้วฝังไว้ในแอป</p>
     <p><button class="btn" id="train">ฝึกแบบจำลองอีกครั้ง</button></p>
     <div class="scroll" id="tbl3"></div>
     <pre id="code3"></pre>
@@ -292,10 +298,10 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:
     <div class="note" id="stepNote"></div>
   </div>
   <div class="card">
-    <h2>คัดกรองข้อมูลส่วนบุคคลและทำรหัสแฝง</h2>
+    <h2>คัดกรองข้อมูลส่วนบุคคลและทำนามแฝง</h2>
     <p class="note"><span class="level">ระดับ 2 วิเคราะห์</span><span class="lo">LO 3.7</span><span class="lv">ประยุกต์ใช้</span> ไฟล์ลูกค้าตามตารางที่ 3.18 (กรณีศึกษาที่ 3.3) จะส่งให้บริษัทที่ปรึกษาภายนอกจัดกลุ่มลูกค้าตามความสามารถทำกำไร จำแนกแต่ละคอลัมน์และเลือกการจัดการ แล้วกดตรวจ แถวตัวอย่างเป็นข้อมูลสมมติทั้งหมด</p>
     <div class="scroll"><table class="tbl" id="piiTbl"><thead><tr><th>คอลัมน์</th><th>ประเภทข้อมูล</th><th>การจัดการก่อนส่ง</th></tr></thead><tbody></tbody></table></div>
-    <p><button class="btn" id="piiCheck">ตรวจการคัดกรอง</button> <button class="btn ghost" id="piiRun">ทำรหัสแฝงตามที่เลือก</button></p>
+    <p><button class="btn" id="piiCheck">ตรวจการคัดกรอง</button> <button class="btn ghost" id="piiRun">ทำนามแฝงตามที่เลือก</button></p>
     <div class="fb" id="fbPii"></div>
     <div class="scroll" id="piiOut"></div>
   </div>
@@ -567,19 +573,19 @@ function checkRev(){
 const PII=[['1 รหัสลูกค้า','R-20417','tx','pseudo'],['2 ชื่อ นามสกุล เจ้าของร้าน','สมมติ ใจดี','gen','drop'],['3 เลขประจำตัวประชาชน 13 หลัก','0-0000-00000-00-0','gen','drop'],['4 เบอร์โทรศัพท์มือถือ','08x-xxx-xxxx','gen','drop'],
   ['5 ที่อยู่ร้านค้าและพิกัด GPS','ถนนสมมติ เขต ก','gen','zone'],['6 ศาสนาของเจ้าของร้าน','(ข้อมูลอ่อนไหว)','sens','drop'],['7 ยอดซื้อสะสม 12 เดือน','1,250,000','tx','keep'],['8 ต้นทุนสินค้าขายและต้นทุนขนส่งรายลูกค้า','1,020,000','tx','keep'],['9 จำนวนวันชำระหนี้ล่าช้าเฉลี่ย','12','tx','keep']];
 const PCLS=[['','เลือก'],['gen','ข้อมูลส่วนบุคคลทั่วไป'],['sens','ข้อมูลอ่อนไหว (ต้องได้รับความยินยอมโดยชัดแจ้ง)'],['tx','ข้อมูลธุรกรรม (ยังเป็นข้อมูลส่วนบุคคลเมื่อเชื่อมกับร้านบุคคลธรรมดาได้)'],['np','ไม่ใช่ข้อมูลส่วนบุคคลในทุกกรณี']];
-const PACT=[['','เลือก'],['keep','คงไว้'],['drop','ตัดออกก่อนส่ง'],['pseudo','แทนด้วยรหัสแฝง เก็บตารางจับคู่ไว้ภายใน'],['zone','แปลงเป็นรหัสเขตพื้นที่ขนส่ง']];
+const PACT=[['','เลือก'],['keep','คงไว้'],['drop','ตัดออกก่อนส่ง'],['pseudo','แทนด้วยนามแฝง เก็บตารางจับคู่ไว้ภายใน'],['zone','แปลงเป็นรหัสเขตพื้นที่ขนส่ง']];
 function renderPII(){$('piiTbl').querySelector('tbody').innerHTML=PII.map((r,i)=>`<tr><td style="text-align:left">${r[0]}<div class="note mini">ตัวอย่าง: ${r[1]}</div></td><td><select id="pc${i}">${PCLS.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></td><td><select id="pa${i}">${PACT.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></td></tr>`).join('')}
 function checkPII(){
   const L=[];let ok=true;PII.forEach((r,i)=>{const c=$('pc'+i).value,a=$('pa'+i).value;
-    if(c!==r[2]){ok=false;if(i===0&&c==='np')L.push('รหัสลูกค้าที่ใช้รหัสแฝงยังเป็นข้อมูลส่วนบุคคลเมื่อย้อนกลับได้ และเชื่อมกับร้านบุคคลธรรมดาได้');else if(i===5)L.push('ศาสนาเป็นข้อมูลอ่อนไหว ต้องได้รับความยินยอมโดยชัดแจ้ง และไม่เกี่ยวกับการวิเคราะห์กำไร');else if(r[2]==='tx'&&c==='np')L.push(`คอลัมน์ ${r[0]} เชื่อมกับร้านบุคคลธรรมดาได้จึงยังเป็นข้อมูลส่วนบุคคล`);else L.push(`ประเภทของคอลัมน์ ${r[0]} ยังไม่ถูก`)}
-    if(a!==r[3]){ok=false;if(r[3]==='drop'&&a==='pseudo')L.push(`คอลัมน์ ${r[0]} ไม่จำเป็นต่อการจัดกลุ่มตามกำไร ควรตัดออกตามหลักเก็บเท่าที่จำเป็น ไม่ใช่เพียงแทนรหัส`);else if(i===4)L.push('ที่อยู่และพิกัดควรแปลงเป็นรหัสเขตพื้นที่ขนส่ง เพื่อยังคำนวณต้นทุนโลจิสติกส์ได้');else if(i===0&&a==='keep')L.push('รหัสลูกค้าควรแทนด้วยรหัสแฝง และเก็บตารางจับคู่ไว้ที่ฝ่ายวางแผนและวิเคราะห์ทางการเงินภายใต้การควบคุมสิทธิ์');else if(r[3]==='keep')L.push(`คอลัมน์ ${r[0]} เป็นตัวผลักดันกำไร ตัดออกแล้วจะวิเคราะห์ไม่ได้`);else L.push(`การจัดการคอลัมน์ ${r[0]} ยังไม่ถูก`)}});
+    if(c!==r[2]){ok=false;if(i===0&&c==='np')L.push('รหัสลูกค้าที่ใช้นามแฝงยังเป็นข้อมูลส่วนบุคคลเมื่อย้อนกลับได้ และเชื่อมกับร้านบุคคลธรรมดาได้');else if(i===5)L.push('ศาสนาเป็นข้อมูลอ่อนไหว ต้องได้รับความยินยอมโดยชัดแจ้ง และไม่เกี่ยวกับการวิเคราะห์กำไร');else if(r[2]==='tx'&&c==='np')L.push(`คอลัมน์ ${r[0]} เชื่อมกับร้านบุคคลธรรมดาได้จึงยังเป็นข้อมูลส่วนบุคคล`);else L.push(`ประเภทของคอลัมน์ ${r[0]} ยังไม่ถูก`)}
+    if(a!==r[3]){ok=false;if(r[3]==='drop'&&a==='pseudo')L.push(`คอลัมน์ ${r[0]} ไม่จำเป็นต่อการจัดกลุ่มตามกำไร ควรตัดออกตามหลักเก็บเท่าที่จำเป็น ไม่ใช่เพียงแทนรหัส`);else if(i===4)L.push('ที่อยู่และพิกัดควรแปลงเป็นรหัสเขตพื้นที่ขนส่ง เพื่อยังคำนวณต้นทุนโลจิสติกส์ได้');else if(i===0&&a==='keep')L.push('รหัสลูกค้าควรแทนด้วยนามแฝง และเก็บตารางจับคู่ไว้ที่ฝ่ายวางแผนและวิเคราะห์ทางการเงินภายใต้การควบคุมสิทธิ์');else if(r[3]==='keep')L.push(`คอลัมน์ ${r[0]} เป็นตัวผลักดันกำไร ตัดออกแล้วจะวิเคราะห์ไม่ได้`);else L.push(`การจัดการคอลัมน์ ${r[0]} ยังไม่ถูก`)}});
   DONE.pii=ok?'ผ่าน':'ยังไม่ผ่าน';
-  fb('fbPii',ok,ok?'ถูกต้อง: ตัดคอลัมน์ 2 3 4 และ 6 · แปลงคอลัมน์ 5 เป็นรหัสเขตพื้นที่ · แทนรหัสลูกค้าด้วยรหัสแฝง · ส่งเฉพาะคอลัมน์ 7 8 และ 9 แล้วจัดทำสัญญาการประมวลผลข้อมูลส่วนบุคคลกับบริษัทที่ปรึกษา (มาตรา 40) และกำหนดสิทธิ์ดูแดชบอร์ดตามบทบาท':L.join(' · '));
+  fb('fbPii',ok,ok?'ถูกต้อง: ตัดคอลัมน์ 2 3 4 และ 6 · แปลงคอลัมน์ 5 เป็นรหัสเขตพื้นที่ · แทนรหัสลูกค้าด้วยนามแฝง · ส่งเฉพาะคอลัมน์ 7 8 และ 9 แล้วจัดทำสัญญาการประมวลผลข้อมูลส่วนบุคคลกับบริษัทที่ปรึกษา (มาตรา 40) และกำหนดสิทธิ์ดูแดชบอร์ดตามบทบาท':L.join(' · '));
 }
 function runPII(){const rows=[['R-20417','ถนนสมมติ เขต ก',1250000,1020000,12],['R-20533','ถนนสมมติ เขต ข',860000,640000,4],['R-21008','ถนนสมมติ เขต ก',2310000,1790000,27]];
   const cols=PII.map((r,i)=>({n:r[0],a:$('pa'+i).value}));const keepC=cols.map((c,i)=>[c,i]).filter(([c])=>c.a&&c.a!=='drop');
   const cell=(i,row,k)=>{const a=cols[i].a;if(i===0)return a==='pseudo'?'CUST_'+(1001+k):row[0];if(i===4)return a==='zone'?'ZONE-'+(row[1].endsWith('ก')?'A':'B'):row[1];if(i>=6)return fmt(row[i-4]);return PII[i][1]};
-  $('piiOut').innerHTML=keepC.length?`<table class="tbl" style="margin-top:8px"><thead><tr>${keepC.map(([c])=>`<th>${c.n.replace(/^\d /,'')}</th>`).join('')}</tr></thead><tbody>${rows.map((row,k)=>`<tr>${keepC.map(([c,i])=>`<td>${cell(i,row,k)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">ไฟล์ที่จะส่งออกตามที่เลือก (แถวสมมติ) · ตารางจับคู่รหัสแฝงเก็บแยกในบริษัท</p>`:'<p class="note">ยังไม่ได้เลือกการจัดการ</p>'}
+  $('piiOut').innerHTML=keepC.length?`<table class="tbl" style="margin-top:8px"><thead><tr>${keepC.map(([c])=>`<th>${c.n.replace(/^\d /,'')}</th>`).join('')}</tr></thead><tbody>${rows.map((row,k)=>`<tr>${keepC.map(([c,i])=>`<td>${cell(i,row,k)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">ไฟล์ที่จะส่งออกตามที่เลือก (แถวสมมติ) · ตารางจับคู่นามแฝงเก็บแยกในบริษัท</p>`:'<p class="note">ยังไม่ได้เลือกการจัดการ</p>'}
 
 // ---------- กิจกรรมตรวจคำตอบ ----------
 const KEY=(()=>{const a=calc1(true,true,'direct'),c=calc1(true,false,'direct');

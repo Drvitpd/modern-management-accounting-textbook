@@ -84,6 +84,9 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
 :root .btn.ghost{color:var(--blue)}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -110,14 +113,17 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 5</b><small>34 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 5</b><small>34 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <!-- ============ แท็บ 1 ============ -->
 <section class="panel" id="t1">
   <div class="card">
-    <h2>กิจกรรมและตัวผลักดัน: อัตราโสหุ้ยเดียวทั้งโรงงานเทียบ ABC</h2>
-    <p class="note">ค่าตั้งต้นตรงกับตารางที่ 5.3 ในบท (สาย Product S และ D โรงงานสมุทรสาคร เดือนพฤศจิกายน 25X2) โสหุ้ย 3,600,000 บาทไม่รวมต้นทุนระดับค้ำจุนโรงงาน แก้ไขได้ทุกช่อง ทุกตารางคำนวณใหม่ทันที</p>
+    <h2>กิจกรรมและตัวผลักดัน: อัตราค่าใช้จ่ายการผลิตอัตราเดียวทั้งโรงงานเทียบ ABC</h2>
+    <p class="note">ค่าตั้งต้นตรงกับตารางที่ 5.3 ในบท (สาย Product S และ D โรงงานสมุทรสาคร เดือนพฤศจิกายน 25X2) ค่าใช้จ่ายการผลิต 3,600,000 บาทไม่รวมต้นทุนระดับโรงงาน แก้ไขได้ทุกช่อง ทุกตารางคำนวณใหม่ทันที</p>
     <div class="grid">
       <div><label>Product S จำนวนถุง</label><input type="number" id="sU" value="40000"></div>
       <div><label>Product S ชั่วโมงเครื่องจักรต่อถุง</label><input type="number" id="sMH" value="0.25" step="0.01"></div>
@@ -136,7 +142,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
         <tr><td>4. ดูแลสูตรการผลิตและข้อกำหนดผลิตภัณฑ์ (ชม.)</td><td><input type="number" id="c4" value="600000"></td><td><input type="number" id="s4" value="25"></td><td><input type="number" id="d4" value="75"></td></tr>
       </tbody>
     </table></div>
-    <p class="note">ตัวผลักดันของกลุ่มที่ 1 คำนวณจากจำนวนหน่วยคูณชั่วโมงเครื่องจักรต่อหน่วย อัตราโสหุ้ยเดียวทั้งโรงงานใช้ชั่วโมงเครื่องจักรรวมเป็นฐาน</p>
+    <p class="note">ตัวผลักดันของกลุ่มที่ 1 คำนวณจากจำนวนหน่วยคูณชั่วโมงเครื่องจักรต่อหน่วย อัตราค่าใช้จ่ายการผลิตอัตราเดียวทั้งโรงงานใช้ชั่วโมงเครื่องจักรรวมเป็นฐาน</p>
   </div>
   <div class="card">
     <h2>ผลการปันส่วน</h2>
@@ -396,13 +402,13 @@ function t1(){
   pools.forEach(p=>{const r=p[0]/((p[1]+p[2])||1);S_+=r*p[1];D_+=r*p[2];rows+=`<tr><td>${p[3]}</td><td>${f2(r)}</td><td>${f0(r*p[1])}</td><td>${f0(r*p[2])}</td></tr>`});
   const sT=sMH*rate/v('sU'), dT=dMH*rate/v('dU'), sA=S_/v('sU'), dA=D_/v('dU');
   $('abcOut').innerHTML=`<thead><tr><th>รายการ (บาท)</th><th>อัตรา</th><th>Product S</th><th>Product D</th></tr></thead><tbody>${rows}
-  <tr class="total"><td>รวมโสหุ้ยตาม ABC</td><td></td><td>${f0(S_)}</td><td>${f0(D_)}</td></tr>
-  <tr><td>โสหุ้ยต่อหน่วยตาม ABC</td><td></td><td>${f2(sA)}</td><td>${f2(dA)}</td></tr>
-  <tr><td>โสหุ้ยต่อหน่วยตามอัตราโสหุ้ยเดียวทั้งโรงงาน (${f2(rate)} บาทต่อชั่วโมง)</td><td></td><td>${f2(sT)}</td><td>${f2(dT)}</td></tr></tbody>`;
+  <tr class="total"><td>รวมค่าใช้จ่ายการผลิตตาม ABC</td><td></td><td>${f0(S_)}</td><td>${f0(D_)}</td></tr>
+  <tr><td>ค่าใช้จ่ายการผลิตต่อหน่วยตาม ABC</td><td></td><td>${f2(sA)}</td><td>${f2(dA)}</td></tr>
+  <tr><td>ค่าใช้จ่ายการผลิตต่อหน่วยตามอัตราค่าใช้จ่ายการผลิตอัตราเดียวทั้งโรงงาน (${f2(rate)} บาทต่อชั่วโมง)</td><td></td><td>${f2(sT)}</td><td>${f2(dT)}</td></tr></tbody>`;
   const ds=(sT-sA)*v('sU'), dd=(dA-dT)*v('dU');
   $('k1a').textContent=f0(ds); $('k1b').textContent=f0(dd); $('k1c').textContent=f0(ds-dd);
   const prof=v('dPrice')-v('dPrime')-dA; $('k1d').textContent=f2(prof);
-  $('n1').textContent=`ผลรวมการบิดเบือนเป็นศูนย์เสมอ (เกมผลรวมศูนย์) ABC ไม่ได้ลดโสหุ้ยรวม ระบบเดิมแสดงกำไรของ D กล่องละ ${f2(v('dPrice')-v('dPrime')-dT)} บาท แต่ตาม ABC เท่ากับ ${f2(prof)} บาท การเลิกผลิตจะเพิ่มกำไรได้เฉพาะเมื่อลดทรัพยากรของกิจกรรมได้จริง`;
+  $('n1').textContent=`ผลรวมการบิดเบือนเป็นศูนย์เสมอ (เกมผลรวมศูนย์) ABC ไม่ได้ลดค่าใช้จ่ายการผลิตรวม ระบบเดิมแสดงกำไรของ D กล่องละ ${f2(v('dPrice')-v('dPrime')-dT)} บาท แต่ตาม ABC เท่ากับ ${f2(prof)} บาท การเลิกผลิตจะเพิ่มกำไรได้เฉพาะเมื่อลดทรัพยากรของกิจกรรมได้จริง`;
   S.t1={sA,dA,sT,dT,ds,prof};
 }
 
@@ -556,7 +562,7 @@ $('q3c').onclick=()=>{const x=(document.querySelector('input[name=q3]:checked')|
 
 // ---------- สรุป
 function t6(){
-  const r=[['ABC: โสหุ้ย S ต่อถุง',f2(S.t1.sA)],['ABC: โสหุ้ย D ต่อกล่อง',f2(S.t1.dA)],['D กำไรต่อกล่องตาม ABC',f2(S.t1.prof)],
+  const r=[['ABC: ค่าใช้จ่ายการผลิต S ต่อถุง',f2(S.t1.sA)],['ABC: ค่าใช้จ่ายการผลิต D ต่อกล่อง',f2(S.t1.dA)],['D กำไรต่อกล่องตาม ABC',f2(S.t1.prof)],
    ['CCR (บาทต่อนาที)',f2(S.t3.ccr)],['เวลาที่ใช้ (นาที)',f0(S.t3.used)],['ต้นทุนกำลังการผลิตว่าง (บาท)',f0(S.t3.idleCost)],['มูลค่ากำลังการผลิตที่ปลดออก (บาท)',f0(S.t3.relV)],['เงินสดที่ดีขึ้น (บาท)',f0(S.t3.cash)],
    ['คลินิก: ต้นทุนต่อรายทั่วไป',f0(S.t2.cg)],['คลินิก: รับผู้ป่วยทั่วไปเพิ่มได้',f0(S.t2.extra)+' ราย ('+S.t2.lim+')'],
    ['กำไรรวมลูกค้า (ล้านบาท)',m2(S.t4.tot)],['ลูกค้าร้อยละ 20 แรก',f2(S.t4.top20)+'%'],['จุดสูงสุดของกำไรสะสม',f2(S.t4.peak)+'%'],['กำไรห้าง C (ล้านบาท)',m2(S.t4.cOP)],['เงินสดที่ดีขึ้นจากห้าง C (ล้านบาท)',m2(S.t4.cash)]];

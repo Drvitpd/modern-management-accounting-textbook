@@ -98,6 +98,9 @@ svg text{font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma","Loma",
 textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -124,7 +127,10 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 17</b><small>44 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 17</b><small>44 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <!-- ===== แท็บ 1 ===== -->
@@ -167,7 +173,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
 <section class="panel" id="t2" hidden>
   <div class="card">
     <h2>ตัวชี้วัดซอฟต์แวร์บริการ: การกระทบยอด MRR LTV CAC และ Rule of 40</h2>
-    <p class="note">ค่าตั้งต้นชุด SmartKitchen Cloud ตรงกับตัวอย่างที่ 17.2 (อัตรากำไรขั้นต้นมาตรฐานร้อยละ 80 · MRR ปลายเดือน 3,435,000 บาท NRR ร้อยละ 102.50 CAC 19,200 บาท LTV 96,000 บาท คืนทุน 8.0 เดือน Rule of 40 = 44) ชุดไทยโพสคลาวด์ตัวอย่างตรงกับกรณีศึกษาที่ 17.2 (ARPU 1,500 บาท อัตรากำไรขั้นต้นร้อยละ 60 อัตราการยกเลิกร้อยละ 8 CAC 14,400 บาท) โดยสมมติฐานลูกค้า 1,000 รายเพื่อแสดงการกระทบยอด MRR</p>
+    <p class="note">ค่าตั้งต้นชุด SmartKitchen Cloud ตรงกับตัวอย่างที่ 17.2 (อัตรากำไรขั้นต้นมาตรฐานร้อยละ 80 · MRR ปลายเดือน 3,435,000 บาท NRR ร้อยละ 102.50 CAC 19,200 บาท LTV 96,000 บาท คืนทุน 8.0 เดือน Rule of 40 = 44) ชุดไทยโพสคลาวด์ตัวอย่างตรงกับกรณีศึกษาที่ 17.2 (ARPU 1,500 บาท อัตรากำไรขั้นต้นร้อยละ 60 อัตราการสูญเสียลูกค้าร้อยละ 8 CAC 14,400 บาท) โดยสมมติฐานลูกค้า 1,000 รายเพื่อแสดงการกระทบยอด MRR</p>
     <div class="switch" id="ds2">
       <button aria-pressed="true" data-d="sk">SmartKitchen Cloud</button>
       <button aria-pressed="false" data-d="tp">ไทยโพสคลาวด์ตัวอย่าง</button>
@@ -198,7 +204,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
     <h3 style="font-size:16px;margin:8px 0 4px;color:var(--blue)">ตารางรุ่นสมาชิก (ร้อยละของสมาชิกใหม่ของรุ่น)</h3>
     <div class="scroll" id="heat"></div>
     <div class="grid" style="margin-top:10px">
-      <div><label>อัตราการยกเลิกปลายเดือนที่ 1 (%)</label><input type="number" id="h1" step="0.1"></div>
+      <div><label>อัตราการสูญเสียลูกค้าปลายเดือนที่ 1 (%)</label><input type="number" id="h1" step="0.1"></div>
       <div><label>ปลายเดือนที่ 2 (%)</label><input type="number" id="h2" step="0.1"></div>
       <div><label>ปลายเดือนที่ 3 (%)</label><input type="number" id="h3" step="0.1"></div>
       <div><label>อัตราระยะยาวตั้งแต่เดือนที่ 4 (%)</label><input type="number" id="hT" step="0.1"></div>
@@ -213,7 +219,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
       <div><label>แอปวางแผนเมนูแบบฟรี 12 เดือน (บาท)</label><input type="number" id="cFree"></div>
       <div><label>สมาชิกใหม่ 12 เดือน (ราย)</label><input type="number" id="cNew"></div>
       <div><label>ต้นทุนคงที่เต็มรูปแบบต่อเดือน (บาท)</label><input type="number" id="cFix"></div>
-      <div><label>อัตราการยกเลิกที่ใช้หาจุดคุ้มทุน (%)</label><input type="number" id="cBep" step="0.1"></div>
+      <div><label>อัตราการสูญเสียลูกค้าที่ใช้หาจุดคุ้มทุน (%)</label><input type="number" id="cBep" step="0.1"></div>
       <div><label>ต้นทุนผู้ใช้ฟรีต่อรายต่อเดือน k (บาท ตัวอย่างที่ 9.9)</label><input type="number" id="fK" step="0.1"></div>
       <div><label>อัตราการแปลงเป็นผู้ใช้จ่ายเงิน v (%)</label><input type="number" id="fC" step="0.1"></div>
     </div>
@@ -235,8 +241,8 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
 <!-- ===== แท็บ 4 ===== -->
 <section class="panel" id="t4" hidden>
   <div class="card">
-    <h2>การบริหารการเงินของคลาวด์ (FinOps): ผลต่างต้นทุนคลาวด์และรายงานแสดงต้นทุน</h2>
-    <p class="note">ส่วนบนตรงกับตัวอย่างที่ 17.4 (ผลต่างอัตรา 91,000 บาท ผลต่างปริมาณ 135,000 บาท) ส่วนล่างตรงกับตัวอย่างที่ 17.3 และตารางที่ 17.13 (มันท์ลีคลับ 92,800 บาท หรือ 46.70 บาทต่อสมาชิก สัดส่วนติดป้ายร้อยละ 87.51) ชุดธนาคารดิจิทัลตรงกับอัตนัยข้อ 5</p>
+    <h2>FinOps (cloud financial operations): ผลต่างต้นทุนคลาวด์และรายงานแสดงต้นทุน</h2>
+    <p class="note">ส่วนบนตรงกับตัวอย่างที่ 17.4 (ผลต่างอัตรา 91,000 บาท ผลต่างปริมาณ 135,000 บาท) ส่วนล่างตรงกับตัวอย่างที่ 17.3 และตารางที่ 17.13 (มันท์ลีคลับ 92,800 บาท หรือ 46.70 บาทต่อสมาชิก สัดส่วนติดแท็กร้อยละ 87.51) ชุดธนาคารดิจิทัลตรงกับอัตนัยข้อ 5</p>
     <div class="switch" id="ds4">
       <button aria-pressed="true" data-d="sk">SmartKitchen Cloud</button>
       <button aria-pressed="false" data-d="bank">ธนาคารดิจิทัล (อัตนัยข้อ 5)</button>
@@ -257,7 +263,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
       <div><label>คลังข้อมูล: มันท์ลีคลับ <b id="wMcV"></b>%</label><input type="range" id="wMc" min="0" max="100" step="1"></div>
       <div><label>คลังข้อมูล: วางแผนของ FP&amp;A <b id="wFpV"></b>%</label><input type="range" id="wFp" min="0" max="100" step="1"></div>
       <div><label>คลังข้อมูล: IoT ห้องเย็น <b id="wIoV"></b>%</label><input type="range" id="wIo" min="0" max="100" step="1"></div>
-      <div><label class="chk"><input type="checkbox" id="untAlloc"> ปันส่วนต้นทุนไม่มีป้ายตามสัดส่วน (ไม่แนะนำ)</label></div>
+      <div><label class="chk"><input type="checkbox" id="untAlloc"> ปันส่วนต้นทุนไม่มีแท็กตามสัดส่วน (ไม่แนะนำ)</label></div>
     </div>
     <div class="scroll" id="tbl4" style="margin-top:10px"></div><div id="svg4"></div><p class="note" id="note4"></p></div>
 </section>
@@ -272,7 +278,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
       <div><label class="chk"><input type="checkbox" id="gFood" checked> ความปลอดภัยอาหารและห่วงโซ่ความเย็นผ่าน</label></div>
       <div><label class="chk"><input type="checkbox" id="gPdpa" checked> ความยินยอมและ PDPA ผ่าน</label></div>
       <div><label>CAC รวมของพื้นที่ใหม่ (บาท)</label><input type="number" id="gCac"></div>
-      <div><label>อัตราการยกเลิกรุ่นอายุเกินสามเดือน (%)</label><input type="number" id="gChurn" step="0.01"></div>
+      <div><label>อัตราการสูญเสียลูกค้ารุ่นอายุเกินสามเดือน (%)</label><input type="number" id="gChurn" step="0.01"></div>
     </div>
     <h3 style="font-size:16px;margin:12px 0 4px;color:var(--blue)">เกณฑ์ควรผ่าน (คะแนน 1 ถึง 5)</h3>
     <div class="scroll"><table class="tbl" id="gTbl"><thead><tr><th>เกณฑ์</th><th>น้ำหนัก</th><th>คะแนน</th><th>คะแนนถ่วง</th></tr></thead><tbody></tbody></table></div>
@@ -295,7 +301,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;
       <div><label>อายุ (ปี)</label><input type="number" id="eYrs"></div>
       <div><label>อัตราคิดลดต่อปี (%)</label><input type="number" id="eR" step="0.5"></div>
       <div><label>CVI ต้นทุนข้อมูลสมาชิก (บาท)</label><input type="number" id="eCvi"></div>
-      <div><label>อัตราการยกเลิกหลังใช้ข้อมูลปรับเมนู (%)</label><input type="number" id="eC2" step="0.1"></div>
+      <div><label>อัตราการสูญเสียลูกค้าหลังใช้ข้อมูลปรับเมนู (%)</label><input type="number" id="eC2" step="0.1"></div>
     </div>
     <div class="kpis" id="kpi6a" style="margin-top:10px"></div><div class="scroll" id="tbl6a" style="margin-top:10px"></div>
   </div>
@@ -368,8 +374,8 @@ const D4b={wMc:40,wFp:35,wIo:25,untAlloc:false};
 const GCRIT=[['ความเหมาะสมเชิงกลยุทธ์',0.20,4],['เศรษฐศาสตร์ต่อหน่วย',0.30,4],['ความน่าสนใจของตลาด',0.15,4],['ความสามารถในการปฏิบัติการ',0.15,3],['ความเสี่ยงด้านข้อมูลและไซเบอร์',0.10,3],['ความยั่งยืน',0.10,3]];
 const D5={gCac:3400,gChurn:4.04,gFood:true,gPdpa:true};
 const D6={eInit:4500000,eCalls:2000000,eVar:0.35,eRet:800000,eBen:4200000,eYrs:3,eR:10,eCvi:700000,eC2:4.5,tAvail:8,tLife:36};
-const TLINES=[['สำรวจและทำความสะอาดข้อมูล ทดลองอัลกอริทึม (ม.ค.–มี.ค.)',1400000,'exp','ขั้นการวิจัย ยังไม่แสดงความเป็นไปได้ทางเทคนิค จึงเป็นค่าใช้จ่ายและไม่รับรู้ย้อนหลัง'],
- ['เตรียมและติดป้ายข้อมูลฝึก (เม.ย.–ก.ค.)',900000,'asset','ต้นทุนโดยตรงในขั้นการพัฒนาหลังครบหกเกณฑ์'],
+const TLINES=[['สำรวจและทำความสะอาดข้อมูล ทดลองอัลกอริทึม (ม.ค.–มี.ค.)',1400000,'exp','ขั้นตอนการวิจัย ยังไม่แสดงความเป็นไปได้ทางเทคนิค จึงเป็นค่าใช้จ่ายและไม่รับรู้ย้อนหลัง'],
+ ['เตรียมและติดป้ายกำกับข้อมูลฝึก (เม.ย.–ก.ค.)',900000,'asset','ต้นทุนโดยตรงในขั้นตอนการพัฒนาหลังครบหกเกณฑ์'],
  ['ประมวลผล GPU ฝึกแบบจำลอง (เม.ย.–ก.ค.)',210000,'asset','ทำให้สินทรัพย์พร้อมใช้'],
  ['เขียนโปรแกรมเชื่อมกับระบบ (เม.ย.–ก.ค.)',1100000,'asset','โค้ดที่บริษัทควบคุม'],
  ['ทดสอบและยืนยันผล (มิ.ย.–ก.ค.)',310000,'asset','ทำให้สินทรัพย์พร้อมใช้'],
@@ -377,7 +383,7 @@ const TLINES=[['สำรวจและทำความสะอาดข้�
  ['ค่าใช้จ่ายบริหารทั่วไปที่ปันส่วน',180000,'exp','ไม่ใช่ต้นทุนโดยตรง'],
  ['สิทธิใช้ข้อมูลอากาศและวันหยุด 1 ปี (จาก 1 เม.ย.)',150000,'pre','สิทธิรับบริการตามช่วงเวลา ทยอยเป็นค่าใช้จ่าย 12,500 บาทต่อเดือน']];
 const CL={exp:'ค่าใช้จ่ายทันที',asset:'สินทรัพย์ไม่มีตัวตน',pre:'จ่ายล่วงหน้า ทยอยเป็นค่าใช้จ่าย'};
-const BILL=[['ระบบสั่งซื้อและแอปมันท์ลีคลับ',68000,'mc'],['ฝึกซ้ำแบบจำลองวางแผนการผลิตรายเดือน',42000,'fpa'],['ประมวลผลการพยากรณ์ประจำวัน',18000,'fpa'],['แพลตฟอร์ม IoT ห้องเย็น',35000,'iot'],['คลังข้อมูลและระบบธุรกิจอัจฉริยะ',45000,'dw'],['เครือข่าย ความปลอดภัย แผนบริการสนับสนุน',16300,'sup'],['ทรัพยากรที่ไม่มีป้ายเจ้าของ',32000,'unt']];
+const BILL=[['ระบบสั่งซื้อและแอปมันท์ลีคลับ',68000,'mc'],['ฝึกซ้ำแบบจำลองวางแผนการผลิตรายเดือน',42000,'fpa'],['ประมวลผลการพยากรณ์ประจำวัน',18000,'fpa'],['แพลตฟอร์ม IoT ห้องเย็น',35000,'iot'],['คลังข้อมูลและระบบธุรกิจอัจฉริยะ',45000,'dw'],['เครือข่าย ความปลอดภัย แผนบริการสนับสนุน',16300,'sup'],['ทรัพยากรที่ไม่มีแท็กเจ้าของ',32000,'unt']];
 let DS1='sfd',DS2='sk',DS4='sk';
 
 // ---------- แท็บ 1 ----------
@@ -449,9 +455,9 @@ function calc2(){
 }
 function render2(){
   const r=calc2();window.__state.saas=r;
-  kpi('kpi2',[['MRR ปลายเดือน (บาท)',fmt(r.end)],['ARR (ล้านบาท)',(r.arr/1e6).toFixed(2)],['GRR',pc(r.grr)],['NRR',pc(r.nrr)],['อัตราการยกเลิกตามจำนวนลูกค้า',pc(r.c)],['CAC (บาท)',fmt(r.cac)],
+  kpi('kpi2',[['MRR ปลายเดือน (บาท)',fmt(r.end)],['ARR (ล้านบาท)',(r.arr/1e6).toFixed(2)],['GRR',pc(r.grr)],['NRR',pc(r.nrr)],['อัตราการสูญเสียลูกค้าตามจำนวนลูกค้า',pc(r.c)],['CAC (บาท)',fmt(r.cac)],
     ['LTV ไม่คิดลด (บาท)',fmt(r.ltv)],['LTV คิดลด (บาท)',fmt(r.ltvd)],['LTV ต่อ CAC (เท่า)',f2(r.ratio)],['LTV คิดลดต่อ CAC (เท่า)',f2(r.ratiod)],['ระยะคืนทุน (เดือน)',r.pb.toFixed(1)],
-    ['Rule of 40',isFinite(r.r40)?r.r40.toFixed(1):'ไม่มีข้อมูล'],['อัตราการยกเลิกสูงสุดที่ LTV ต่อ CAC = 3 เท่า',pc(r.cmax)],['สูงสุดเมื่อคิดลด',r.cmaxd>0?pc(r.cmaxd):'ไม่มี']]);
+    ['Rule of 40',isFinite(r.r40)?r.r40.toFixed(1):'ไม่มีข้อมูล'],['อัตราการสูญเสียลูกค้าสูงสุดที่ LTV ต่อ CAC = 3 เท่า',pc(r.cmax)],['สูงสุดเมื่อคิดลด',r.cmaxd>0?pc(r.cmaxd):'ไม่มี']]);
   $('svg2').innerHTML=waterfall([['ต้นเดือน',r.m0,'base','ต้น'],['ใหม่',r.mN],['ขยาย',r.exp],['หด',-r.con],['ยกเลิก',-r.mC],['ปลายเดือน',r.end,'base','ปลาย']],cw('svg2'));
   $('note2').textContent='NRR ไม่รวม MRR ใหม่ · LTV และระยะคืนทุนใช้สูตรบทที่ 8 หัวข้อ 8.5.1 บนกำไรขั้นต้น (ARPU × อัตรากำไรขั้นต้น) ไม่ใช่ ARPU · Rule of 40 ใช้กับประมาณการหรือผลจริงที่ครบปี';
 }
@@ -506,7 +512,7 @@ function render3(){
   window.__state.bridge={b0,bn,bc,be,bq,end,grr:(b0-bc-bq)/b0,nrr:(b0+be-bq-bc)/b0,rate:num('bCh')/num('bBeg')};
   const B=window.__state.bridge;
   $('tbl3b').innerHTML=`<table class="tbl"><tbody><tr><td>MRR ต้นเดือน</td><td>${fmt(b0)}</td></tr><tr><td>บวก MRR ใหม่</td><td>${fmt(bn)}</td></tr><tr><td>บวก MRR ขยาย</td><td>${fmt(be)}</td></tr><tr><td>หัก MRR หด</td><td>(${fmt(bq)})</td></tr><tr><td>หัก MRR ยกเลิก</td><td>(${fmt(bc)})</td></tr>
-    <tr class="total"><td>MRR ปลายเดือน</td><td>${fmt(end)}</td></tr><tr><td>GRR · NRR · อัตราการยกเลิกของเดือน</td><td>${pc(B.grr)} · ${pc(B.nrr)} · ${pc(B.rate)}</td></tr></tbody></table>`;
+    <tr class="total"><td>MRR ปลายเดือน</td><td>${fmt(end)}</td></tr><tr><td>GRR · NRR · อัตราการสูญเสียลูกค้าของเดือน</td><td>${pc(B.grr)} · ${pc(B.nrr)} · ${pc(B.rate)}</td></tr></tbody></table>`;
 }
 function lines(xs,series,xl,yl,w){
   w=w||640;const h=260,pad={l:44,r:8,t:16,b:40},X=x=>pad.l+x/xs[xs.length-1]*(w-pad.l-pad.r),Y=y=>pad.t+(1-y)*(h-pad.t-pad.b);
@@ -549,11 +555,11 @@ function render4(){
   const b=calc4b();window.__state.sb=b;
   $('tbl4').innerHTML=`<table class="tbl"><thead><tr><th>หน่วยงาน</th><th>ต้นทุนตรง</th><th>รวมหลังปันส่วน</th></tr></thead><tbody>
     <tr><td>มันท์ลีคลับ</td><td>${fmt(b.direct.mc)}</td><td>${fmt(b.alloc.mc)}</td></tr><tr><td>วางแผนของ FP&amp;A</td><td>${fmt(b.direct.fpa)}</td><td>${fmt(b.alloc.fpa)}</td></tr>
-    <tr><td>IoT ห้องเย็น</td><td>${fmt(b.direct.iot)}</td><td>${fmt(b.alloc.iot)}</td></tr><tr><td>ไม่มีป้าย (แสดงแยก)</td><td></td><td>${fmt(b.unt)}</td></tr>
+    <tr><td>IoT ห้องเย็น</td><td>${fmt(b.direct.iot)}</td><td>${fmt(b.alloc.iot)}</td></tr><tr><td>ไม่มีแท็ก (แสดงแยก)</td><td></td><td>${fmt(b.unt)}</td></tr>
     ${b.unalloc>0.5?`<tr><td>คลังข้อมูลที่ยังไม่ปันส่วน</td><td></td><td>${fmt(b.unalloc)}</td></tr>`:''}
     <tr class="total"><td>รวม</td><td></td><td>${fmt(b.alloc.mc+b.alloc.fpa+b.alloc.iot+b.unt+b.unalloc)}</td></tr></tbody></table>`;
-  $('svg4').innerHTML=bars([['มันท์ลีคลับ',b.alloc.mc],['วางแผนของ FP&A',b.alloc.fpa],['IoT ห้องเย็น',b.alloc.iot],['ไม่มีป้าย',b.unt]],'บาทต่อเดือน',1,cw('svg4'));
-  $('note4').textContent=`ต้นทุนคลาวด์ของมันท์ลีคลับต่อสมาชิก ${f2(b.perSub)} บาทต่อเดือน (สมาชิกเฉลี่ย 1,987 ราย) · ต้นทุนพยากรณ์ประจำวัน ${f2(b.per1000)} บาทต่อ 1,000 ครั้ง · สัดส่วนติดป้าย ${pc(b.tagCov)}`;
+  $('svg4').innerHTML=bars([['มันท์ลีคลับ',b.alloc.mc],['วางแผนของ FP&A',b.alloc.fpa],['IoT ห้องเย็น',b.alloc.iot],['ไม่มีแท็ก',b.unt]],'บาทต่อเดือน',1,cw('svg4'));
+  $('note4').textContent=`ต้นทุนคลาวด์ของมันท์ลีคลับต่อสมาชิก ${f2(b.perSub)} บาทต่อเดือน (สมาชิกเฉลี่ย 1,987 ราย) · ต้นทุนพยากรณ์ประจำวัน ${f2(b.per1000)} บาทต่อ 1,000 ครั้ง · สัดส่วนติดแท็ก ${pc(b.tagCov)}`;
 }
 function capSliders(ch){const ks=['wMc','wFp','wIo'];const s=ks.reduce((a,k)=>a+num(k),0);if(s>100){$(ch).value=num(ch)-(s-100)}}
 
@@ -570,7 +576,7 @@ function render5(){
   const L={go:'เดินหน้า',recycle:'ปรับแล้วกลับมา',kill:'หยุดหรือกลับไปทำใหม่'};
   GCRIT.forEach((c,i)=>$('gp'+i).textContent=(r.sc[i]*r.wt[i]).toFixed(2));
   kpi('kpi5',[['คะแนนรวม',r.score.toFixed(2)],['ผลรวมน้ำหนัก',r.wsum.toFixed(2)],['LTV ต่อ CAC ของพื้นที่ใหม่ (เท่า)',f2(r.ratio)],['เกณฑ์ต้องผ่าน',r.allMust?'<span class="pass">ผ่านทุกข้อ</span>':'<span class="failt">ไม่ผ่าน</span>'],['ผลตามเกณฑ์ภายใน',L[r.dec]]]);
-  $('note5').textContent=(Math.abs(r.wsum-1)>1e-6?'ผลรวมน้ำหนักไม่เท่ากับ 1.00 ควรปรับก่อนใช้ผล · ':'')+(r.allMust&&r.score<3.5+0.25&&r.score>=3.5?'คะแนนอยู่ใกล้เกณฑ์ ควรทดสอบความไวและพิจารณาเดินหน้าแบบมีเงื่อนไขโดยแบ่งงบเป็นช่วง · ':'')+'คะแนนถ่วงน้ำหนักมาจากดุลยพินิจ ผู้ตัดสินควรเห็นหลักฐานของแต่ละคะแนน';
+  $('note5').textContent=(Math.abs(r.wsum-1)>1e-6?'ผลรวมน้ำหนักไม่เท่ากับ 1.00 ควรปรับก่อนใช้ผล · ':'')+(r.allMust&&r.score<3.5+0.25&&r.score>=3.5?'คะแนนอยู่ใกล้เกณฑ์ ควรทดสอบความอ่อนไหวและพิจารณาเดินหน้าแบบมีเงื่อนไขโดยแบ่งงบเป็นช่วง · ':'')+'คะแนนถ่วงน้ำหนักมาจากดุลยพินิจ ผู้ตัดสินควรเห็นหลักฐานของแต่ละคะแนน';
 }
 
 // ---------- แท็บ 6 ----------
@@ -588,7 +594,7 @@ function render6(){
   const r=calc6();window.__state.evi=r;window.__state.tas=r;
   kpi('kpi6a',[['ตัวคูณเงินงวด',r.A.toFixed(4)],['ต้นทุนรายปี (บาท)',fmt(r.annual)],['ต้นทุนต่อการพยากรณ์ (บาท)',f2(r.perCall)],['กระแสเงินสดสุทธิต่อปี (บาท)',fmt(r.net)],['EVI สุทธิ (บาท)',fmt(r.evi)],['คำขอต่อปีที่ EVI เท่ากับศูนย์',fmt(r.beCalls)]]);
   $('tbl6a').innerHTML=`<table class="tbl"><thead><tr><th>แบบจำลอง</th><th>มูลค่า (บาท)</th></tr></thead><tbody><tr><td>CVI ต้นทุนข้อมูลสมาชิก</td><td>${fmt(r.cvi)}</td></tr><tr><td>EVI ข้อมูลและแบบจำลองพยากรณ์</td><td>${fmt(r.evi)}</td></tr>
-    <tr><td>EVI แบบประมาณการ: อัตราการยกเลิกลดจากร้อยละ 5 (${fmt(r.uplift)} บาทต่อราย × 2,099 ราย)</td><td>${fmt(r.eviEst)}</td></tr><tr><td>MVI ขายหรืออนุญาตให้ใช้ข้อมูลสมาชิก</td><td>ไม่ประเมิน</td></tr><tr class="total"><td>งบแสดงฐานะการเงินตาม TAS 38</td><td>0</td></tr></tbody></table>`;
+    <tr><td>EVI แบบประมาณการ: อัตราการสูญเสียลูกค้าลดจากร้อยละ 5 (${fmt(r.uplift)} บาทต่อราย × 2,099 ราย)</td><td>${fmt(r.eviEst)}</td></tr><tr><td>MVI ขายหรืออนุญาตให้ใช้ข้อมูลสมาชิก</td><td>ไม่ประเมิน</td></tr><tr class="total"><td>งบแสดงฐานะการเงินตาม TAS 38</td><td>0</td></tr></tbody></table>`;
   kpi('kpi6b',[['รับรู้เป็นสินทรัพย์ (บาท)',fmt(r.as)],['ค่าตัดจำหน่ายปี 25X4 (บาท)',fmt(r.amort)],['ค่าใช้จ่ายปี 25X4 ตามการจำแนก (บาท)',fmt(r.pl)],['ตามคำขอของฝ่ายไอที (บาท)',fmt(r.it)],['ส่วนต่าง (บาท)',fmt(r.diff)],['สินทรัพย์คงเหลือสิ้นปี 25X4 (บาท)',fmt(r.endAsset)]]);
 }
 
@@ -596,7 +602,7 @@ function render6(){
 function check(q){
   const S=window.__state,v=parseFloat($('ans'+q).value),has=isFinite(v);let ok=false,msg='';
   if(q==='A'){const m=S.mc,want=m.ratio;ok=has&&near(v,want,0.015);
-    msg=ok?`ถูกต้อง LTV ${fmt(m.ltvH)} ÷ CAC รวม ${fmt(m.cac)} = ${f2(want)} เท่า`:!has?'กรอกตัวเลข':near(v,m.ratioMedia,0.015)?'ใช้ CAC เฉพาะค่าสื่อ ควรรวมส่วนลดกล่องแรก ทีมการตลาด และต้นทุนแอปฟรี':near(v,m.ratioU,0.015)?'ใช้ LTV ไม่จำกัดอายุ ค่าที่ใช้ที่จุดตัดสินใจคือค่าจำกัดอายุ':near(v,m.ltvC5/m.cac,0.015)?'ใช้อัตราการยกเลิกคงที่ร้อยละ 5 แทนเส้นโค้งการอยู่รอด':near(v,2500/0.05/m.cac,0.05)||near(v,2500/(0.05+m.d)/m.cac,0.05)?'ใช้ค่าสมาชิกแทนกำไรส่วนเกิน':'ดูตาราง LTV และ CAC รวมในแท็บที่ 3'}
+    msg=ok?`ถูกต้อง LTV ${fmt(m.ltvH)} ÷ CAC รวม ${fmt(m.cac)} = ${f2(want)} เท่า`:!has?'กรอกตัวเลข':near(v,m.ratioMedia,0.015)?'ใช้ CAC เฉพาะค่าสื่อ ควรรวมส่วนลดกล่องแรก ทีมการตลาด และต้นทุนแอปฟรี':near(v,m.ratioU,0.015)?'ใช้ LTV ไม่จำกัดอายุ ค่าที่ใช้ที่จุดตัดสินใจคือค่าจำกัดอายุ':near(v,m.ltvC5/m.cac,0.015)?'ใช้อัตราการสูญเสียลูกค้าคงที่ร้อยละ 5 แทนเส้นโค้งการอยู่รอด':near(v,2500/0.05/m.cac,0.05)||near(v,2500/(0.05+m.d)/m.cac,0.05)?'ใช้ค่าสมาชิกแทนกำไรส่วนเกิน':'ดูตาราง LTV และ CAC รวมในแท็บที่ 3'}
   if(q==='B'){const s=S.saas,want=s.nrr*100;ok=has&&near(v,want,0.02);
     msg=ok?`ถูกต้อง NRR = ร้อยละ ${want.toFixed(2)}`:!has?'กรอกตัวเลข':near(v,s.grr*100,0.02)?'นี่คือ GRR ยังไม่รวม MRR ขยาย':near(v,(s.m0+s.mN+s.exp-s.con-s.mC)/s.m0*100,0.02)?'นับ MRR ใหม่รวมใน NRR ซึ่งวัดเฉพาะฐานลูกค้าต้นเดือน':near(v,(s.m0+s.exp)/s.m0*100,0.02)?'ลืมหัก MRR หดและยกเลิก':'NRR = (MRR ต้นเดือน + ขยาย − หด − ยกเลิก) ÷ MRR ต้นเดือน'}
   if(q==='C'){const p=S.pf;if(p.ds!=='sfd'){fb('fbC',false,'สลับแท็บที่ 1 เป็นชุด SiamFoods Direct ก่อน');return}

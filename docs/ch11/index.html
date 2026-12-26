@@ -90,6 +90,9 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 :root .btn.ghost{color:var(--blue)}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -116,14 +119,17 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 11</b><small>41 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 11</b><small>41 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <section class="panel" id="t1">
   <div class="card">
     <div class="qr">รหัสคิวอาร์จะใส่เมื่อเผยแพร่แอป</div>
     <h2>งบประมาณหลักและงบประมาณเงินสด <span class="lo">LO 11.1</span><span class="lv">ประยุกต์ใช้</span></h2>
-    <p class="note">ค่าตั้งต้นตรงกับตัวอย่างที่ 11.1 (ตารางที่ 11.2 ถึง 11.5) แกงเขียวหวานโปรตีนพืชสยามเวลเนส ถุงมาตรฐาน สายรีทอร์ตเพาช์ ปี 25X4 ต้นทุนผันแปร 46 + 6 = 52 บาทต่อถุง ต้นทุนคงที่ฐาน 7,200,000 บาทต่อปีตามบทที่ 9 (ค่าเสื่อมราคาในโสหุ้ยไตรมาสละ 500,000 บาท) บวกค่าเสื่อมราคาเครื่องฆ่าเชื้อเครื่องที่สอง 455,000 บาท ผู้เรียนเปลี่ยนค่าได้ทุกช่อง แอปออกแบบให้ประมวลผลในเบราว์เซอร์ตามมาตรฐานของชุดเครื่องมือประกอบตำรา</p>
+    <p class="note">ค่าตั้งต้นตรงกับตัวอย่างที่ 11.1 (ตารางที่ 11.2 ถึง 11.5) แกงเขียวหวานโปรตีนพืชสยามเวลเนส ถุงมาตรฐาน สายรีทอร์ตเพาช์ ปี 25X4 ต้นทุนผันแปร 46 + 6 = 52 บาทต่อถุง ต้นทุนคงที่ฐาน 7,200,000 บาทต่อปีตามบทที่ 9 (ค่าเสื่อมราคาในค่าใช้จ่ายการผลิตไตรมาสละ 500,000 บาท) บวกค่าเสื่อมราคาเครื่องฆ่าเชื้อเครื่องที่สอง 455,000 บาท ผู้เรียนเปลี่ยนค่าได้ทุกช่อง แอปออกแบบให้ประมวลผลในเบราว์เซอร์ตามมาตรฐานของชุดเครื่องมือประกอบตำรา</p>
     <div class="grid">
       <div><label>ราคาขายส่งต่อถุง (บาท)</label><input type="number" id="m_price" value="100"></div>
       <div><label>เก็บเงินในไตรมาสที่ขาย (%)</label><input type="number" id="m_coll" value="70"></div>
@@ -135,9 +141,9 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
       <div><label>วัตถุดิบต้นปี (กก.)</label><input type="number" id="m_dmbeg" value="2800"></div>
       <div><label>จ่ายค่าวัตถุดิบในไตรมาสที่ซื้อ (%)</label><input type="number" id="m_pay" value="50"></div>
       <div><label>ยอดซื้อไตรมาส 4 ปี 25X3 (บาท)</label><input type="number" id="m_purprev" value="2200000"></div>
-      <div><label>ค่าแรง โสหุ้ยผันแปร และถุง (บาทต่อถุงผลิต)</label><input type="number" id="m_conv" value="6"></div>
+      <div><label>ค่าแรง ค่าใช้จ่ายการผลิตผันแปร และถุง (บาทต่อถุงผลิต)</label><input type="number" id="m_conv" value="6"></div>
       <div><label>ค่าใช้จ่ายขายผันแปร (บาทต่อถุงขาย)</label><input type="number" id="m_vs" value="6"></div>
-      <div><label>โสหุ้ยการผลิตคงที่เงินสดต่อไตรมาส (บาท)</label><input type="number" id="m_foh" value="750000"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่เงินสดต่อไตรมาส (บาท)</label><input type="number" id="m_foh" value="750000"></div>
       <div><label>ขายและบริหารคงที่เงินสดต่อไตรมาส (บาท)</label><input type="number" id="m_fsga" value="550000"></div>
       <div><label>เงินสดต้นปี (บาท)</label><input type="number" id="m_cash" value="4000000"></div>
       <div><label>เงินสดขั้นต่ำ (บาท)</label><input type="number" id="m_min" value="1000000"></div>
@@ -185,7 +191,7 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
       <div class="kpi"><div class="k">กำไรจากการดำเนินงาน (บาท)</div><div class="v" id="dOp"></div></div>
       <div class="kpi"><div class="k">งบประมาณคาร์บอนจากไฟฟ้า (ตัน) และต้นทุนเงา</div><div class="v" id="dCO2"></div></div>
     </div>
-    <h2 style="margin-top:14px">ความไวเมื่อตัวผลักดันเพิ่มหรือลดร้อยละ 5</h2>
+    <h2 style="margin-top:14px">ความอ่อนไหวเมื่อตัวผลักดันเพิ่มหรือลดร้อยละ 5</h2>
     <div class="scroll"><table class="tbl" id="sensTable"></table></div>
     <div class="quiz">
       <p><span class="lo">LO 11.3</span><span class="lv">ประยุกต์ใช้</span> <b>กิจกรรม ข</b> ถ้าอัตราแลกเปลี่ยนเป็น 32.5 บาท และราคากุ้งเป็น 172 บาท (ตัวผลักดันอื่นตามกรณีฐาน) กำไรจากการดำเนินงานต่อไตรมาสเท่าใด</p>
@@ -252,7 +258,7 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
     <textarea id="refl" rows="5"></textarea>
     <p class="note">ตรวจตนเองตามเกณฑ์ตารางที่ 11.22 ของบท</p>
     <ul class="rub" id="rub">
-      <li><label><input type="checkbox"> จุดสัญญาณเตือนเป็นตัวชี้วัดนำที่เป็นตัวเลข</label></li>
+      <li><label><input type="checkbox"> จุดสัญญาณเตือนเป็นตัวชี้วัดที่เป็นเหตุซึ่งเป็นตัวเลข</label></li>
       <li><label><input type="checkbox"> ใช้เงินสดคาดการณ์ ไม่ใช่เงินสดปัจจุบัน</label></li>
       <li><label><input type="checkbox"> ระบุแผนที่อนุมัติล่วงหน้าและผู้รับผิดชอบ</label></li>
       <li><label><input type="checkbox"> ระบุต้นทุนของการเตือนผิดและการเริ่มแผนช้า</label></li>
@@ -309,7 +315,7 @@ $('theme').onclick=()=>{const r=document.documentElement;const cur=r.getAttribut
 
 /* ---------- 1 งบประมาณหลัก ---------- */
 const MDEF={m_price:100,m_coll:70,m_fg:20,m_fgbeg:11000,m_kg:0.5,m_kgp:80,m_dm:10,m_dmbeg:2800,m_pay:50,m_purprev:2200000,m_conv:6,m_vs:6,m_foh:750000,m_fsga:550000,m_cash:4000000,m_min:1000000,m_mult:100000,m_rate:6,s0:55000,s1:55000,s2:60000,s3:75000,s4:80000,s5:70000,s6:80000,c1:0,c2:9100000,c3:0,c4:0};
-const DEP_Q=500000,DEP2_Y=455000; /* ค่าเสื่อมราคาในโสหุ้ยคงที่ต่อไตรมาส และค่าเสื่อมราคาเครื่องที่สองทั้งปี (ไม่ใช่เงินสด) */
+const DEP_Q=500000,DEP2_Y=455000; /* ค่าเสื่อมราคาในค่าใช้จ่ายการผลิตคงที่ต่อไตรมาส และค่าเสื่อมราคาเครื่องที่สองทั้งปี (ไม่ใช่เงินสด) */
 function master(src){
   const g=k=>src?+src[k]:num(k);const S=[0,1,2,3,4,5,6].map(i=>g('s'+i));const cap=[g('c1'),g('c2'),g('c3'),g('c4')];
   const price=g('m_price'),ci=g('m_coll')/100,fg=g('m_fg')/100,kg=g('m_kg'),kgp=g('m_kgp'),dmp=g('m_dm')/100,pi=g('m_pay')/100;
@@ -343,7 +349,7 @@ function renderMaster(){
    +R('ข. งบประมาณการผลิต (ถุง)',[],'sec').replace('</td></tr>','</td><td></td><td></td><td></td><td></td></tr>')+R('ปริมาณขาย',m.S.slice(1,5))+R('บวก สินค้าปลายงวด',m.fgEnd)+R('หัก สินค้าต้นงวด',m.fgBeg.map(x=>-x))+R('ปริมาณที่ต้องผลิต',m.prod,'total')
    +R('ค. การซื้อวัตถุดิบ (กก.)',[],'sec').replace('</td></tr>','</td><td></td><td></td><td></td><td></td></tr>')+R('วัตถุดิบที่ใช้',m.use)+R('บวก ปลายงวด',m.dmEnd)+R('หัก ต้นงวด',m.dmBeg.map(x=>-x))+R('ปริมาณที่ต้องซื้อ',m.buyKg,'total')+R('มูลค่าซื้อ (บาท)',m.buy)+R('เงินสดจ่ายค่าวัตถุดิบ (บาท)',m.pay,'total')+'</tbody>';
   const c=m.cash;const row=(l,f,cl='')=>`<tr class="${cl}"><td>${l}</td>${c.map(x=>`<td>${par(f(x))}</td>`).join('')}</tr>`;
-  $('cashTable').innerHTML=H+'<tbody>'+row('เงินสดต้นงวด',x=>x.beg)+row('บวก เงินสดรับ',x=>x.coll)+row('หัก ค่าวัตถุดิบ',x=>-x.pay)+row('หัก ค่าแรงและโสหุ้ยผันแปร',x=>-x.conv)+row('หัก โสหุ้ยคงที่ ขายและบริหาร (เงินสด)',x=>-(num('m_foh')+num('m_fsga')))+row('หัก ค่าใช้จ่ายขายผันแปร',x=>-x.vs)+row('หัก รายจ่ายลงทุน',x=>-x.cap)
+  $('cashTable').innerHTML=H+'<tbody>'+row('เงินสดต้นงวด',x=>x.beg)+row('บวก เงินสดรับ',x=>x.coll)+row('หัก ค่าวัตถุดิบ',x=>-x.pay)+row('หัก ค่าแรงและค่าใช้จ่ายการผลิตผันแปร',x=>-x.conv)+row('หัก ค่าใช้จ่ายการผลิตคงที่ ขายและบริหาร (เงินสด)',x=>-(num('m_foh')+num('m_fsga')))+row('หัก ค่าใช้จ่ายขายผันแปร',x=>-x.vs)+row('หัก รายจ่ายลงทุน',x=>-x.cap)
    +row('เงินสดเกิน (ขาด) ก่อนจัดหาเงิน',x=>x.pre,'total')+row('กู้ยืม',x=>x.b)+row('ชำระคืนเงินต้น',x=>-x.r)+row('ดอกเบี้ย',x=>-x.it)+row('เงินสดปลายงวด',x=>x.end,'total')+'</tbody>';
   $('kProfit').textContent=fmt(m.profit);$('kCashChg').textContent=fmt(m.cashChg);$('kBorrow').textContent=fmt(m.maxLoan);
 }

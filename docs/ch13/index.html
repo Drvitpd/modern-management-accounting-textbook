@@ -95,6 +95,9 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 @media (max-width:700px){.mob{display:block}}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -105,13 +108,13 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
     <div class="htext">
       <span class="chap">บทที่ 13</span>
       <h1>แอปออกแบบระบบควบคุมและราคาโอน</h1>
-      <div class="sub">ชุดการควบคุม คันโยกของ Simons การควบคุมแบบเอื้ออำนวย สัญญาจูงใจ ราคาโอน และการควบคุมด้วยอัลกอริทึม · กิจการสมมติ ตัวเลขสมมติ</div>
+      <div class="sub">ชุดการควบคุม คานของ Simons การควบคุมแบบเอื้ออำนวย สัญญาจูงใจ ราคาโอน และการควบคุมด้วยอัลกอริทึม · กิจการสมมติ ตัวเลขสมมติ</div>
     </div>
     <button class="theme" id="theme" type="button">สลับโหมดสว่างหรือมืด</button>
   </div>
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-tab="t1">1 วินิจฉัยชุดการควบคุม</button>
-    <button role="tab" aria-selected="false" data-tab="t2">2 คันโยกของ Simons</button>
+    <button role="tab" aria-selected="false" data-tab="t2">2 คานของ Simons</button>
     <button role="tab" aria-selected="false" data-tab="t3">3 เอื้ออำนวยหรือบังคับ</button>
     <button role="tab" aria-selected="false" data-tab="t4">4 สัญญาจูงใจเชิงเส้น</button>
     <button role="tab" aria-selected="false" data-tab="t5">5 สัญญาแบบ Weitzman</button>
@@ -122,14 +125,17 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 12 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 13</b><small>45 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 12 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 13</b><small>45 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <section class="panel" id="t1">
   <div class="card">
     <div class="qr">รหัสคิวอาร์จะใส่เมื่อเผยแพร่แอป</div>
     <h2>วินิจฉัยชุดการควบคุม <span class="lo">LO 13.3</span><span class="lv">วิเคราะห์</span></h2>
-    <p class="note">ค่าตั้งต้นคือแบบบันทึกของ บมจ. สยามฟู้ดส์ตัวอย่าง ปี 25X4 (ตารางที่ 13.21) แก้ไขคันโยก กลุ่มตาม Malmi และ Brown สิ่งที่ถูกควบคุม และคะแนนความสอดคล้อง 1 ถึง 5 ได้ หรือเพิ่มองค์ประกอบขององค์กรที่ผู้เรียนศึกษา แอปแสดงองค์ประกอบที่คะแนนไม่เกิน 2 เป็นจุดที่อาจขัดกันภายในชุด</p>
+    <p class="note">ค่าตั้งต้นคือแบบบันทึกของ บมจ. สยามฟู้ดส์ตัวอย่าง ปี 25X4 (ตารางที่ 13.21) แก้ไขคาน กลุ่มตาม Malmi และ Brown สิ่งที่ถูกควบคุม และคะแนนความสอดคล้อง 1 ถึง 5 ได้ หรือเพิ่มองค์ประกอบขององค์กรที่ผู้เรียนศึกษา แอปแสดงองค์ประกอบที่คะแนนไม่เกิน 2 เป็นจุดที่อาจขัดกันภายในชุด</p>
     <div class="scroll"><table class="tbl" id="wsTable"></table></div>
     <div class="row" style="margin-top:10px">
       <div><label>องค์ประกอบใหม่</label><input type="text" id="wsNew" style="width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)" placeholder="เช่น ระบบอนุมัติรายจ่ายลงทุน"></div>
@@ -146,12 +152,12 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 
 <section class="panel" id="t2" hidden>
   <div class="card">
-    <h2>คันโยกการควบคุมของ Simons <span class="lo">LO 13.3</span><span class="lv">วิเคราะห์</span></h2>
-    <p class="note">เลือกว่าแต่ละเครื่องมือในตารางที่ 13.6 ใช้แบบวินิจฉัยหรือแบบโต้ตอบ แผนภาพเรดาร์แสดงคะแนนเฉลี่ยของแต่ละคันโยกจากแท็บที่ 1</p>
+    <h2>คานของการควบคุมของ Simons <span class="lo">LO 13.3</span><span class="lv">วิเคราะห์</span></h2>
+    <p class="note">เลือกว่าแต่ละเครื่องมือในตารางที่ 13.6 ใช้แบบวินิจฉัยหรือแบบโต้ตอบ แผนภาพเรดาร์แสดงคะแนนเฉลี่ยของแต่ละคานจากแท็บที่ 1</p>
     <div class="scroll"><table class="tbl" id="toolTable"></table></div>
-    <div class="row" style="margin-top:10px"><div style="min-width:260px"><svg id="radar" viewBox="0 0 380 300" width="100%" style="max-width:380px" role="img" aria-label="แผนภาพเรดาร์สี่คันโยก"></svg></div><div><p id="radarMsg" class="note"></p><button class="btn ghost" id="toolReset" type="button">คืนค่าตั้งต้น</button></div></div>
+    <div class="row" style="margin-top:10px"><div style="min-width:260px"><svg id="radar" viewBox="0 0 380 300" width="100%" style="max-width:380px" role="img" aria-label="แผนภาพเรดาร์สี่คาน"></svg></div><div><p id="radarMsg" class="note"></p><button class="btn ghost" id="toolReset" type="button">คืนค่าตั้งต้น</button></div></div>
     <div class="quiz">
-      <p><span class="lo">LO 13.3</span><span class="lv">วิเคราะห์</span> <b>กิจกรรม ง</b> คุณอรอุมาประชุมกับผู้จัดการโรงงานทุกเดือน โดยใช้การพยากรณ์ต่อเนื่องเป็นจุดเริ่มอภิปรายว่าข้อกำหนดคาร์บอนฟุตพรินต์ของห้างค้าปลีกในสหภาพยุโรปจะเปลี่ยนสายผลิตภัณฑ์อย่างไร การใช้ระบบนี้เป็นคันโยกใด</p>
+      <p><span class="lo">LO 13.3</span><span class="lv">วิเคราะห์</span> <b>กิจกรรม ง</b> คุณอรอุมาประชุมกับผู้จัดการโรงงานทุกเดือน โดยใช้การพยากรณ์ต่อเนื่องเป็นจุดเริ่มอภิปรายว่าข้อกำหนดคาร์บอนฟุตพริ้นท์ของห้างค้าปลีกในสหภาพยุโรปจะเปลี่ยนสายผลิตภัณฑ์อย่างไร การใช้ระบบนี้เป็นคานใด</p>
       <div class="row"><div><select id="ansD"><option value="">เลือก</option><option value="beliefs">ระบบความเชื่อ</option><option value="boundary">ระบบขอบเขต</option><option value="diagnostic">ระบบควบคุมเชิงวินิจฉัย</option><option value="interactive">ระบบควบคุมเชิงโต้ตอบ</option></select></div><div style="flex:0 0 auto"><button class="btn" data-q="D" type="button">ตรวจคำตอบ</button></div></div>
       <div class="fb" id="fbD"></div>
     </div>
@@ -291,7 +297,7 @@ const MB=[['Cultural','วัฒนธรรม'],['Planning','การวา�
 const OBJ=[['Results','ผลลัพธ์'],['Action','การกระทำ'],['Personnel','บุคลากร'],['Cultural','วัฒนธรรม']];
 let WS=JSON.parse(JSON.stringify(WS0));
 function renderWS(){
-  $('wsTable').innerHTML='<thead><tr><th>องค์ประกอบ</th><th>คันโยก</th><th>กลุ่ม</th><th>สิ่งที่ถูกควบคุม</th><th>คะแนน</th></tr></thead><tbody>'+
+  $('wsTable').innerHTML='<thead><tr><th>องค์ประกอบ</th><th>คาน</th><th>กลุ่ม</th><th>สิ่งที่ถูกควบคุม</th><th>คะแนน</th></tr></thead><tbody>'+
    WS.map((r,i)=>`<tr data-i="${i}"><td style="white-space:normal">${r.Element}</td><td>${sel(LEV,r.Simons_Lever,'wl')}</td><td>${sel(MB,r.MalmiBrown,'wm')}</td><td>${sel(OBJ,r.Object,'wo')}</td><td><input type="number" class="wsc" min="1" max="5" step="1" value="${r.Score_1to5}" style="width:64px"></td></tr>`).join('')+'</tbody>';
   $('wsTable').querySelectorAll('tr[data-i]').forEach(tr=>{const i=+tr.dataset.i;
     tr.querySelector('.wl').onchange=e=>{WS[i].Simons_Lever=e.target.value;calcWS()};
@@ -311,7 +317,7 @@ function calcWS(){
 $('wsAdd').onclick=()=>{const t=$('wsNew').value.trim();if(!t)return;WS.push({Year_Label:'25X4',Element:t,Simons_Lever:'Diagnostic',MalmiBrown:'Cybernetic',Object:'Results',Score_1to5:3});$('wsNew').value='';renderWS()};
 $('wsReset').onclick=()=>{WS=JSON.parse(JSON.stringify(WS0));renderWS()};
 
-/* ---------- 2 คันโยก ---------- */
+/* ---------- 2 คาน ---------- */
 const TOOLS=[['พันธกิจความปลอดภัยอาหารและการลดคาร์บอน','fixed','ความเชื่อ'],['นโยบายห้ามแก้ข้อมูลเซนเซอร์และเกณฑ์อนุมัติรายจ่ายลงทุน','fixed','ขอบเขต'],['ผลต่างจากงบประมาณยืดหยุ่นรายเดือน','d','วินิจฉัยหรือโต้ตอบ'],['การพยากรณ์ต่อเนื่อง 5 ไตรมาส','d','วินิจฉัยหรือโต้ตอบ'],['โบนัสผู้จัดการโรงงานจากกำไรของศูนย์กำไร','d','วินิจฉัยหรือโต้ตอบ']];
 let toolUse=TOOLS.map(t=>t[1]);
 function renderTools(){
@@ -398,7 +404,7 @@ document.querySelectorAll('#wzInputs input').forEach(e=>e.addEventListener('inpu
 $('wzReset').onclick=()=>{WDEF.forEach(([k,,v])=>$('w_'+k).value=v);renderWZ()};
 
 /* ---------- 6 ราคาโอน ---------- */
-const TDEF=[['vc','ต้นทุนผันแปร (บาทต่อกก.)',320,200,450,1],['pm','ราคาตลาด (บาทต่อกก.)',400,250,550,1],['sv','ค่าใช้จ่ายขายที่ประหยัดได้ (บาทต่อกก.)',12,0,40,1],['fc','โสหุ้ยคงที่ที่กำลังการผลิตปกติ (บาทต่อกก.)',40,0,100,1],['mk','ส่วนเพิ่มของต้นทุนเต็ม (ร้อยละ)',15,0,40,1],['po','ราคาผู้แปรรูปภายนอก (บาทต่อกก.)',385,250,550,1],['q','ปริมาณที่ขอโอน (กก.)',6000,1000,12000,100],['idle','กำลังการผลิตว่าง (กก.)',3600,0,12000,100],['cp','ราคาคาร์บอนภายใน (บาทต่อ tCO2e)',1200,0,5000,100],['ei','การปล่อยภายใน (kgCO2e ต่อกก.)',0.8,0,3,0.05],['eo','การปล่อยของผู้ส่งมอบภายนอก (kgCO2e ต่อกก.)',1.3,0,3,0.05]];
+const TDEF=[['vc','ต้นทุนผันแปร (บาทต่อกก.)',320,200,450,1],['pm','ราคาตลาด (บาทต่อกก.)',400,250,550,1],['sv','ค่าใช้จ่ายขายที่ประหยัดได้ (บาทต่อกก.)',12,0,40,1],['fc','ค่าใช้จ่ายการผลิตคงที่ที่กำลังการผลิตปกติ (บาทต่อกก.)',40,0,100,1],['mk','ส่วนเพิ่มของต้นทุนเต็ม (ร้อยละ)',15,0,40,1],['po','ราคาผู้แปรรูปภายนอก (บาทต่อกก.)',385,250,550,1],['q','ปริมาณที่ขอโอน (กก.)',6000,1000,12000,100],['idle','กำลังการผลิตว่าง (กก.)',3600,0,12000,100],['cp','ราคาคาร์บอนภายใน (บาทต่อ tCO2e)',1200,0,5000,100],['ei','การปล่อยภายใน (kgCO2e ต่อกก.)',0.8,0,3,0.05],['eo','การปล่อยของผู้ส่งมอบภายนอก (kgCO2e ต่อกก.)',1.3,0,3,0.05]];
 $('tpInputs').innerHTML=TDEF.map(([k,l,v,mn,mx,st])=>`<div><label>${l}: <b id="v_${k}">${v}</b></label><input type="range" id="t_${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"></div>`).join('');
 function tpCalc(g){
   const cm=g.pm-g.vc-g.sv,lost=Math.max(0,g.q-g.idle),tm=g.vc+lost*cm/g.q,gain=(g.po-tm)*g.q,full=(g.vc+g.fc)*(1+g.mk/100);
@@ -417,7 +423,7 @@ function renderTP(){
   $('kTp').textContent=fmt(r.tm,2);$('kDec').textContent=r.best;$('kGain').textContent=par(r.gain);$('kSplit').textContent=par(r.split);
   $('tpTable').innerHTML='<thead><tr><th>วิธี</th><th>ผู้โอนได้</th><th>ผู้รับโอนจ่าย</th><th>ผล</th><th>สมุทรสาคร</th><th>นครปฐม</th><th>สำนักงานใหญ่</th><th>กิจการ</th></tr></thead><tbody>'+
     r.M.map(m=>`<tr><td>${m.n}${m.right?'':' ✗'}</td><td>${m.ts===null?'-':fmt(m.ts,2)}</td><td>${m.tb===null?'-':fmt(m.tb,2)}</td><td>${m.dec}</td><td>${par(m.ss)}</td><td>${par(m.np)}</td><td>${par(m.hq)}</td><td>${par(m.firm)}</td></tr>`).join('')+'</tbody>';
-  $('tpCarbon').textContent=`ตารางสมมติว่าต้องรับทั้งล็อต ผลต่อแต่ละหน่วยวัดเทียบกับกรณีนครปฐมซื้อจากภายนอกทั้งล็อต · ✗ คือวิธีที่ทำให้ตัดสินใจผิดเมื่อต้องรับทั้งล็อต · ถ้าแบ่งล็อตได้ กุ้งส่วนที่เกินกำลังว่างมีต้นทุนต่อกิจการ ${fmt(g.pm-g.sv,2)} บาท จึงควรซื้อภายนอกเมื่อราคาภายนอกต่ำกว่านี้ · ต้นทุนเงาคาร์บอน (แสดงนอกต้นทุนสินค้า): ภายใน ${fmt(r.cin,2)} บาทต่อกก. ภายนอก ${fmt(r.cout,2)} บาทต่อกก. ทั้งล็อตต่างกัน ${fmt((r.cout-r.cin)*g.q)} บาท และ ${fmt((g.eo-g.ei)*g.q/1000,1)} tCO2e`;
+  $('tpCarbon').textContent=`ตารางสมมติว่าต้องรับทั้งล็อต ผลต่อแต่ละหน่วยวัดเทียบกับกรณีนครปฐมซื้อจากภายนอกทั้งล็อต · ✗ คือวิธีที่ทำให้ตัดสินใจผิดเมื่อต้องรับทั้งล็อต · ถ้าแบ่งล็อตได้ กุ้งส่วนที่เกินกำลังว่างมีต้นทุนต่อกิจการ ${fmt(g.pm-g.sv,2)} บาท จึงควรซื้อภายนอกเมื่อราคาภายนอกต่ำกว่านี้ · ต้นทุนคาร์บอนตามราคาเงา (แสดงนอกต้นทุนสินค้า): ภายใน ${fmt(r.cin,2)} บาทต่อกก. ภายนอก ${fmt(r.cout,2)} บาทต่อกก. ทั้งล็อตต่างกัน ${fmt((r.cout-r.cin)*g.q)} บาท และ ${fmt((g.eo-g.ei)*g.q/1000,1)} tCO2e`;
   document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.idle===g.idle));
 }
 document.querySelectorAll('#tpInputs input').forEach(e=>e.addEventListener('input',renderTP));
@@ -425,8 +431,8 @@ document.querySelectorAll('#scen button').forEach(b=>b.onclick=()=>{TDEF.forEach
 $('tpReset').onclick=()=>{TDEF.forEach(([k,,v])=>$('t_'+k).value=v);renderTP()};
 
 /* ---------- 7 เลี่ยงเกณฑ์และ 6 Rs ---------- */
-const GM=[['slack','ส่วนเผื่องบประมาณ'],['myopia','การมองระยะสั้น'],['ratchet','ผลแบบฟันเฟือง'],['stuff','การอัดสินค้าเข้าช่องทางจัดจำหน่าย'],['tunnel','การมองแคบเฉพาะสิ่งที่วัด']];
-const CARDS=[['งบค่าไฟฟ้าห้องเย็นที่โรงงานเสนอสูงกว่าค่ามาตรฐานวิศวกรรมร้อยละ 8 หลังผูกโบนัสกับกำไรโรงงาน','slack','ใช้ค่ามาตรฐานวิศวกรรมและแยกการพยากรณ์จากเป้าโบนัส'],['ผู้จัดการโรงงานเลื่อนการบำรุงรักษาเครื่องต้มกุ้งจากเดือนธันวาคมไปปีถัดไป เพื่อให้กำไรปีนี้ถึงเกณฑ์โบนัส','myopia','ใช้ตัวชี้วัดนำ เช่น ชั่วโมงบำรุงรักษาเชิงป้องกัน และโบนัสสะสมที่เรียกคืนได้'],['ทีมขายในประเทศชะลอการรับคำสั่งซื้อในเดือนธันวาคมหลังยอดสะสมถึงเป้า เพราะเป้าปีหน้าตั้งจากยอดจริงปีนี้','ratchet','ตั้งเป้าจากการเติบโตของตลาด ไม่ใช่ยอดจริงปีก่อน'],['ฝ่ายขายให้ส่วนลดพิเศษให้ผู้ค้าส่งรับแกงพะแนงกุ้งเพิ่มในสัปดาห์สุดท้ายของไตรมาส แล้วรับคืนต้นไตรมาสถัดไป','stuff','วัดยอดขายเมื่อสินค้าถึงผู้บริโภคและหักยอดรับคืน'],['ศูนย์บริการลูกค้าวางสายภายใน 2 นาทีตามเกณฑ์ แต่ลูกค้าต้องโทรซ้ำ','tunnel','วัดความเร็วคู่กับอัตราการแก้ปัญหาจบในครั้งแรก']];
+const GM=[['slack','ส่วนเผื่องบประมาณ'],['myopia','การมองระยะสั้น'],['ratchet','การปรับเป้าแบบไม่สมมาตร'],['stuff','การเร่งส่งสินค้าเข้าช่องทางจัดจำหน่ายเกินความต้องการจริง'],['tunnel','การมองแคบเฉพาะสิ่งที่วัด']];
+const CARDS=[['งบค่าไฟฟ้าห้องเย็นที่โรงงานเสนอสูงกว่าค่ามาตรฐานวิศวกรรมร้อยละ 8 หลังผูกโบนัสกับกำไรโรงงาน','slack','ใช้ค่ามาตรฐานวิศวกรรมและแยกการพยากรณ์จากเป้าโบนัส'],['ผู้จัดการโรงงานเลื่อนการบำรุงรักษาเครื่องต้มกุ้งจากเดือนธันวาคมไปปีถัดไป เพื่อให้กำไรปีนี้ถึงเกณฑ์โบนัส','myopia','ใช้ตัวชี้วัดที่เป็นเหตุ เช่น ชั่วโมงบำรุงรักษาเชิงป้องกัน และโบนัสสะสมที่เรียกคืนได้'],['ทีมขายในประเทศชะลอการรับคำสั่งซื้อในเดือนธันวาคมหลังยอดสะสมถึงเป้า เพราะเป้าปีหน้าตั้งจากยอดจริงปีนี้','ratchet','ตั้งเป้าจากการเติบโตของตลาด ไม่ใช่ยอดจริงปีก่อน'],['ฝ่ายขายให้ส่วนลดพิเศษให้ผู้ค้าส่งรับแกงพะแนงกุ้งเพิ่มในสัปดาห์สุดท้ายของไตรมาส แล้วรับคืนต้นไตรมาสถัดไป','stuff','วัดยอดขายเมื่อสินค้าถึงผู้บริโภคและหักยอดรับคืน'],['ศูนย์บริการลูกค้าวางสายภายใน 2 นาทีตามเกณฑ์ แต่ลูกค้าต้องโทรซ้ำ','tunnel','วัดความเร็วคู่กับอัตราการแก้ปัญหาจบในครั้งแรก']];
 $('cards').innerHTML=CARDS.map((c,i)=>`<div class="kpi" style="margin-bottom:8px"><div>${i+1}. ${c[0]}</div><div class="row"><div>${sel([['','เลือกรูปแบบ'],...GM],'','gm" data-i="'+i)}</div></div><div class="fb" id="gfb${i}"></div></div>`).join('');
 let gmRight=0;
 document.querySelectorAll('#cards select').forEach(s=>s.onchange=e=>{const i=+e.target.dataset.i,c=CARDS[i],f=$('gfb'+i);if(!e.target.value){f.className='fb';return}const ok=e.target.value===c[1];f.className='fb '+(ok?'ok':'bad');f.textContent=ok?'ถูกต้อง มาตรการ: '+c[2]:'ยังไม่ตรง ลองพิจารณาสัญญาณในข้อมูลตามตารางที่ 13.16';gmRight=[...document.querySelectorAll('#cards select')].filter((x,j)=>x.value===CARDS[j][1]).length;window.__state.gm=gmRight});
@@ -471,7 +477,7 @@ const CHECK={
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>CHECK[b.dataset.q]());
 
 /* ---------- 8 สรุป ---------- */
-const QNAME={A:'ก อัตราโบนัส b* (LO 13.2 ประยุกต์ใช้)',B:'ข ราคาโอนขั้นต่ำ (LO 13.5 วิเคราะห์)',C:'ค เป้าที่ดีที่สุดของสัญญา Weitzman (LO 13.6 วิเคราะห์)',D:'ง คันโยกการควบคุม (LO 13.3 วิเคราะห์)',E:'จ การประเมินชุดการควบคุม (LO 13.7 ประเมินค่า)'};
+const QNAME={A:'ก อัตราโบนัส b* (LO 13.2 ประยุกต์ใช้)',B:'ข ราคาโอนขั้นต่ำ (LO 13.5 วิเคราะห์)',C:'ค เป้าที่ดีที่สุดของสัญญา Weitzman (LO 13.6 วิเคราะห์)',D:'ง คานของการควบคุม (LO 13.3 วิเคราะห์)',E:'จ การประเมินชุดการควบคุม (LO 13.7 ประเมินค่า)'};
 const st=k=>done[k]?(done[k].ok?'ถูกต้องหรือผ่าน':'ยังไม่ถูกหรือยังไม่ผ่าน'):'ยังไม่ทำ';
 function renderSummary(){
   const tp=tpCalc(tpVals());
@@ -481,7 +487,7 @@ function renderSummary(){
 $('csv').onclick=()=>{
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['กิจกรรม,สถานะ'];Object.keys(QNAME).forEach(k=>L.push(q(QNAME[k])+','+q(st(k))));
   const tp=tpCalc(tpVals());L.push('');L.push('ราคาโอน,ค่า');L.push('ราคาโอนขั้นต่ำ,'+tp.tm.toFixed(2));L.push('ผลต่อกำไรรวมเมื่อโอนทั้งล็อต,'+Math.round(tp.gain));L.push('ผลต่อกำไรรวมเมื่อโอนเท่ากำลังว่าง,'+Math.round(tp.split));L.push(q('ทางเลือกที่ดีที่สุดเมื่อแบ่งล็อตได้')+','+q(tp.best));
-  L.push('');L.push('องค์ประกอบ,คันโยก,กลุ่ม,สิ่งที่ถูกควบคุม,คะแนน');WS.forEach(r=>L.push([r.Element,r.Simons_Lever,r.MalmiBrown,r.Object,r.Score_1to5].map(q).join(',')));
+  L.push('');L.push('องค์ประกอบ,คาน,กลุ่ม,สิ่งที่ถูกควบคุม,คะแนน');WS.forEach(r=>L.push([r.Element,r.Simons_Lever,r.MalmiBrown,r.Object,r.Score_1to5].map(q).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\n')],{type:'text/csv'}));a.download='ch13_control_design.csv';a.click();
 };
 $('print').onclick=()=>window.print();

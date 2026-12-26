@@ -87,6 +87,9 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
 :root .btn.ghost{color:var(--blue)}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -113,7 +116,10 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 6</b><small>33 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 6</b><small>33 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <section class="panel" id="t1">
@@ -130,7 +136,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
       <div><label>ต้นทุนการผลิตผันแปรต่อหน่วย (บาท)</label><input type="number" id="vmc" value="110"></div>
       <div><label>ในจำนวนนี้ วัตถุดิบทางตรง (บาท)</label><input type="number" id="dm" value="75"></div>
       <div><label>ค่าใช้จ่ายขายผันแปรต่อหน่วย (บาท)</label><input type="number" id="vsc" value="10"></div>
-      <div><label>โสหุ้ยการผลิตคงที่ต่องวด (บาท)</label><input type="number" id="fmoh" value="4500000"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่ต่องวด (บาท)</label><input type="number" id="fmoh" value="4500000"></div>
       <div><label>กำลังการผลิตปกติต่องวด (หน่วย)</label><input type="number" id="normal" value="100000"></div>
       <div><label>ค่าใช้จ่ายขายและบริหารคงที่ต่องวด (บาท)</label><input type="number" id="fsga" value="2000000"></div>
     </div>
@@ -176,7 +182,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
       <div id="fbB" class="fb"></div>
     </div>
     <div class="quiz">
-      <p><b>ข้อ ค</b> (อัตราต่างงวด อัตนัยข้อ 1) สินค้าต้นงวด 10,000 หน่วย โสหุ้ยคงที่หน่วยละ 40 บาท ผลิต 90,000 หน่วยด้วยอัตรา 50 บาท ขาย 85,000 หน่วย (เข้าก่อนออกก่อน) ผลต่างกำไรเท่าใด</p>
+      <p><b>ข้อ ค</b> (อัตราต่างงวด อัตนัยข้อ 1) สินค้าต้นงวด 10,000 หน่วย ค่าใช้จ่ายการผลิตคงที่หน่วยละ 40 บาท ผลิต 90,000 หน่วยด้วยอัตรา 50 บาท ขาย 85,000 หน่วย (เข้าก่อนออกก่อน) ผลต่างกำไรเท่าใด</p>
       <div class="row"><div><label>คำตอบ (บาท)</label><input type="number" id="ansC"></div><div><button class="btn" data-q="C">ตรวจคำตอบ</button> <button class="btn ghost" data-h="C">คำใบ้</button></div></div>
       <div id="fbC" class="fb"></div>
     </div>
@@ -230,7 +236,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
     </div>
     <div class="scroll" style="margin-top:10px"><table class="tbl" id="capTable"></table></div>
     <div class="kpis" style="margin-top:10px">
-      <div class="kpi"><div class="k">โสหุ้ยคงที่ในสินค้าปลายงวดที่ 2 (ตัวหารที่เลือก)</div><div class="v" id="c1"></div></div>
+      <div class="kpi"><div class="k">ค่าใช้จ่ายการผลิตคงที่ในสินค้าปลายงวดที่ 2 (ตัวหารที่เลือก)</div><div class="v" id="c1"></div></div>
       <div class="kpi"><div class="k">ผลต่างปริมาณการผลิตงวดที่ 3 (ตัวหารที่เลือก)</div><div class="v" id="c2"></div></div>
       <div class="kpi"><div class="k">ต้นทุนกำลังการผลิตว่าง งวดที่ 1 (ตามกำลังที่ปฏิบัติได้จริง)</div><div class="v" id="c3"></div></div>
     </div>
@@ -251,18 +257,18 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
     <div class="grid" id="gGrid">
       <div><label>เป้าหมาย: ปริมาณขาย</label><input type="number" id="gS" value="120000"></div>
       <div><label>เป้าหมาย: ปริมาณผลิต</label><input type="number" id="gP" value="120000"></div>
-      <div><label>เป้าหมาย: ค่าแรงและโสหุ้ยผันแปรต่อหน่วย</label><input type="number" id="gC" value="35"></div>
-      <div><label>เป้าหมาย: โสหุ้ยคงที่ของสาย</label><input type="number" id="gF" value="4500000"></div>
+      <div><label>เป้าหมาย: ค่าแรงและค่าใช้จ่ายการผลิตผันแปรต่อหน่วย</label><input type="number" id="gC" value="35"></div>
+      <div><label>เป้าหมาย: ค่าใช้จ่ายการผลิตคงที่ของสาย</label><input type="number" id="gF" value="4500000"></div>
       <div><label>เป้าหมาย: ค่าใช้จ่ายขายและบริหารคงที่</label><input type="number" id="gA" value="2000000"></div>
       <div><label>พนักงานในสาย (คน)</label><input type="number" id="gH" value="50"></div>
     </div>
     <div class="scroll" style="margin-top:10px"><table class="tbl" id="boxTable"></table></div>
     <div id="capBar" style="margin-top:10px"></div>
-    <p class="note">กำไรของสายธารคุณค่า = กำไรวิธีต้นทุนผันแปร − การเพิ่มขึ้นของสินค้าคงเหลือ × ต้นทุนการผลิตผันแปรต่อหน่วย ใกล้เคียงเงินสดแต่ไม่เท่ากันพอดี เพราะโสหุ้ยคงที่รวมค่าเสื่อมราคา</p>
+    <p class="note">กำไรของสายธารคุณค่า = กำไรวิธีต้นทุนผันแปร − การเพิ่มขึ้นของสินค้าคงเหลือ × ต้นทุนการผลิตผันแปรต่อหน่วย ใกล้เคียงเงินสดแต่ไม่เท่ากันพอดี เพราะค่าใช้จ่ายการผลิตคงที่รวมค่าเสื่อมราคา</p>
   </div>
   <div class="card">
     <h2>จัดลำดับการผลิตตามทฤษฎีข้อจำกัด <span class="lo">LO 6.5</span><span class="lv">วิเคราะห์</span></h2>
-    <p class="note">ค่าตั้งต้นตรงกับกรณีศึกษาที่ 6.2 (เครื่องปิดผนึก โรงงานนครปฐม) ปริมาณงานผ่านระบบ = ราคาขาย − วัตถุดิบทางตรง</p>
+    <p class="note">ค่าตั้งต้นตรงกับกรณีศึกษาที่ 6.2 (เครื่องปิดผนึก โรงงานนครปฐม) throughput = ราคาขาย − วัตถุดิบทางตรง</p>
     <div class="scroll"><table class="tbl" id="tocIn">
       <thead><tr><th>สินค้า</th><th>ราคา</th><th>วัตถุดิบ</th><th>ค่าแรงผันแปร</th><th>นาทีต่อกล่อง</th><th>อุปสงค์</th></tr></thead>
       <tbody>
@@ -279,7 +285,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
     <div class="scroll" style="margin-top:10px"><table class="tbl" id="tocOut"></table></div>
     <p id="tocSum"></p>
     <div class="quiz">
-      <p><b>ฝึกวิเคราะห์</b> ด้วยค่าตั้งต้น (6,000 นาที ไม่ยกระดับ) ปริมาณงานผ่านระบบรวมสูงสุดต่อสัปดาห์เท่ากับกี่บาท</p>
+      <p><b>ฝึกวิเคราะห์</b> ด้วยค่าตั้งต้น (6,000 นาที ไม่ยกระดับ) throughput รวมสูงสุดต่อสัปดาห์เท่ากับกี่บาท</p>
       <div class="row"><div><label>คำตอบ (บาท)</label><input type="number" id="ansE"></div><div><button class="btn" data-q="E">ตรวจคำตอบ</button></div></div>
       <div id="fbE" class="fb"></div>
     </div>
@@ -297,8 +303,8 @@ footer{max-width:1080px;margin:0 auto;padding:16px;color:var(--muted);font-size:
     <h2>แบบฝึกหัดที่ต้องใช้แอป (จากบทที่ 6)</h2>
     <ol>
       <li><span class="lo">LO 6.2</span><span class="lv">ประยุกต์ใช้</span> แท็บ 4 ผลิตงวดที่ 2 เป็น 140,000 กล่อง ขาย 100,000 กล่อง หาผลต่างกำไรทั้งสองแบบของต้นทุนเต็ม และเงินสดจ่ายต้นทุนการผลิตผันแปรทั้งหมดของ 40,000 กล่องที่ผลิตเกิน</li>
-      <li><span class="lo">LO 6.4</span><span class="lv">วิเคราะห์</span> แท็บ 5 เปลี่ยนตัวหารของรายงานภายในเป็นกำลังการผลิตที่ปฏิบัติได้จริง หาโสหุ้ยในสินค้าปลายงวดที่ 2 และผลต่างปริมาณการผลิตงวดที่ 3</li>
-      <li><span class="lo">LO 6.6</span><span class="lv">ประเมินค่า</span> แท็บ 6 เปรียบเทียบเป้าหมายขาย 120,000 กล่อง (ค่าแรงผันแปร 35 และ 30 บาท) กับทางเลือกขาย 105,000 กล่องและลดโสหุ้ยคงที่ 500,000 บาท แล้วประเมินทางเลือก</li>
+      <li><span class="lo">LO 6.4</span><span class="lv">วิเคราะห์</span> แท็บ 5 เปลี่ยนตัวหารของรายงานภายในเป็นกำลังการผลิตที่ปฏิบัติได้จริง หาค่าใช้จ่ายการผลิตในสินค้าปลายงวดที่ 2 และผลต่างปริมาณการผลิตงวดที่ 3</li>
+      <li><span class="lo">LO 6.6</span><span class="lv">ประเมินค่า</span> แท็บ 6 เปรียบเทียบเป้าหมายขาย 120,000 กล่อง (ค่าแรงผันแปร 35 และ 30 บาท) กับทางเลือกขาย 105,000 กล่องและลดค่าใช้จ่ายการผลิตคงที่ 500,000 บาท แล้วประเมินทางเลือก</li>
     </ol>
   </div>
 </section>
@@ -354,24 +360,24 @@ function render(){
   const d=inputs(); const vc=compute(d,'vc'), ac=compute(d,MODE), tc=compute(d,'tc');
   const bad=vc.some(r=>r.short); $('warn').className='fb'+(bad?' bad':''); $('warn').textContent=bad?'ยอดขายเกินสินค้าที่มีอยู่ในบางงวด ปรับปริมาณขายหรือผลิตใหม่':'';
   $('modeNote').textContent= MODE==='normal'
-    ? 'โสหุ้ยคงที่ต่อหน่วยคงที่ตามกำลังการผลิตปกติ ผลต่างปริมาณการผลิตปิดเข้าต้นทุนขายทั้งสองทิศทาง (รายงานภายในตามตารางที่ 6.3)'
-    : 'งวดที่ผลิตสูงกว่าปกติ ลดโสหุ้ยคงที่ต่อหน่วยตามปริมาณผลิตจริง งวดที่ผลิตต่ำกว่าปกติ ไม่เพิ่มโสหุ้ยต่อหน่วย และรับรู้โสหุ้ยที่ไม่ได้ปันส่วนเป็นค่าใช้จ่าย (TAS 2 ย่อหน้า 13 ตารางที่ 6.4)';
+    ? 'ค่าใช้จ่ายการผลิตคงที่ต่อหน่วยคงที่ตามกำลังการผลิตปกติ ผลต่างปริมาณการผลิตปิดเข้าต้นทุนขายทั้งสองทิศทาง (รายงานภายในตามตารางที่ 6.3)'
+    : 'งวดที่ผลิตสูงกว่าปกติ ลดค่าใช้จ่ายการผลิตคงที่ต่อหน่วยตามปริมาณผลิตจริง งวดที่ผลิตต่ำกว่าปกติ ไม่เพิ่มค่าใช้จ่ายการผลิตต่อหน่วย และรับรู้ค่าใช้จ่ายการผลิตที่ไม่ได้ปันส่วนเป็นค่าใช้จ่าย (TAS 2 ย่อหน้า 13 ตารางที่ 6.4)';
   $('isTable').innerHTML=head()+`<tbody>
    <tr class="sec"><td colspan="4">ก. วิธีต้นทุนผันแปร</td></tr>
    ${row('รายได้',vc.map(r=>r.rev))}${row('หัก ต้นทุนขายผันแปร',vc.map(r=>r.cogsStd))}${row('หัก ค่าใช้จ่ายขายผันแปร',vc.map(r=>r.vsell))}
-   ${row('กำไรส่วนเกิน',vc.map(r=>r.rev-r.cogsStd-r.vsell))}${row('หัก โสหุ้ยการผลิตคงที่',vc.map(()=>d.fmoh))}${row('หัก ค่าใช้จ่ายขายและบริหารคงที่',vc.map(()=>d.fsga))}
+   ${row('กำไรส่วนเกิน',vc.map(r=>r.rev-r.cogsStd-r.vsell))}${row('หัก ค่าใช้จ่ายการผลิตคงที่',vc.map(()=>d.fmoh))}${row('หัก ค่าใช้จ่ายขายและบริหารคงที่',vc.map(()=>d.fsga))}
    ${row('กำไรจากการดำเนินงาน',vc.map(r=>r.op),'total')}
    <tr class="sec"><td colspan="4">ข. วิธีต้นทุนเต็ม (${MODE==='normal'?'ต้นทุนปกติ':'TAS 2 ย่อหน้า 13'})</td></tr>
    ${row('รายได้',ac.map(r=>r.rev))}${row('หัก ต้นทุนขายก่อนปรับ',ac.map(r=>r.cogsStd))}
-   ${MODE==='normal'?row('บวก ผลต่างปริมาณการผลิต (น่าพอใจเป็นบวก)',ac.map(r=>r.adj)):`<tr><td>หัก โสหุ้ยที่ไม่ได้ปันส่วน (ผลิตต่ำกว่าปกติ)</td>${ac.map(r=>`<td>${Math.round(r.adj)===0?'0':'('+fmt(-r.adj)+')'}</td>`).join('')}</tr>`}
+   ${MODE==='normal'?row('บวก ผลต่างปริมาณการผลิต (น่าพอใจเป็นบวก)',ac.map(r=>r.adj)):`<tr><td>หัก ค่าใช้จ่ายการผลิตที่ไม่ได้ปันส่วน (ผลิตต่ำกว่าปกติ)</td>${ac.map(r=>`<td>${Math.round(r.adj)===0?'0':'('+fmt(-r.adj)+')'}</td>`).join('')}</tr>`}
    ${row('กำไรขั้นต้น',ac.map(r=>r.rev-r.cogs))}${row('หัก ค่าใช้จ่ายขายและบริหาร',ac.map(r=>r.sga))}
    ${row('กำไรจากการดำเนินงาน',ac.map(r=>r.op),'total')}
-   <tr class="sec"><td colspan="4">ค. วิธีต้นทุนปริมาณงานผ่านระบบ</td></tr>
-   ${row('รายได้ หัก วัตถุดิบของหน่วยที่ขาย',tc.map(r=>r.rev-r.cogsStd))}${row('หัก ค่าแรงและโสหุ้ยผันแปรของหน่วยที่ผลิต',tc.map(r=>r.P*(d.vmc-d.dm)))}
+   <tr class="sec"><td colspan="4">ค. วิธี throughput costing</td></tr>
+   ${row('รายได้ หัก วัตถุดิบของหน่วยที่ขาย',tc.map(r=>r.rev-r.cogsStd))}${row('หัก ค่าแรงและค่าใช้จ่ายการผลิตผันแปรของหน่วยที่ผลิต',tc.map(r=>r.P*(d.vmc-d.dm)))}
    ${row('หัก ค่าใช้จ่ายคงที่และค่าใช้จ่ายขายผันแปร',tc.map(r=>d.fmoh+d.fsga+r.vsell))}${row('กำไรจากการดำเนินงาน',tc.map(r=>r.op),'total')}
   </tbody>`;
   $('recTable').innerHTML=head()+`<tbody>
-   ${row('กำไร ต้นทุนผันแปร',vc.map(r=>r.op))}${row('บวก โสหุ้ยคงที่ในสินค้าปลายงวด',ac.map(r=>r.fixedInEnd))}${row('หัก โสหุ้ยคงที่ในสินค้าต้นงวด',ac.map(r=>r.fixedInBeg))}
+   ${row('กำไร ต้นทุนผันแปร',vc.map(r=>r.op))}${row('บวก ค่าใช้จ่ายการผลิตคงที่ในสินค้าปลายงวด',ac.map(r=>r.fixedInEnd))}${row('หัก ค่าใช้จ่ายการผลิตคงที่ในสินค้าต้นงวด',ac.map(r=>r.fixedInBeg))}
    ${row('กำไร ต้นทุนเต็ม',vc.map((r,i)=>r.op+ac[i].fixedInEnd-ac[i].fixedInBeg),'total')}${row('ตรวจสอบกับงบ (ผลต่าง)',ac.map((r,i)=>r.op-(vc[i].op+r.fixedInEnd-r.fixedInBeg)))}</tbody>`;
   // t4
   const d2=JSON.parse(JSON.stringify(d)); d2.P[1]=parseFloat($('p2r').value); $('p2v').textContent=fmt(d2.P[1]);
@@ -406,7 +412,7 @@ function renderCap(d){
   $('capN').value=d.normal;
   $('capIntro').textContent=DSET===1?'ค่าตั้งต้นตรงกับตารางที่ 6.6 (ผลิตจริง 80,000 กล่อง เท่ากับไตรมาสที่ 3) กำลังการผลิตที่ปฏิบัติได้จริง 120,000 กล่องมาจากข้อมูลวิศวกรรมของคุณสมภพ (หักเวลาละลายน้ำแข็ง ล้าง และซ่อมบำรุงตามแผน) ไม่ได้ใช้เกณฑ์โดยประมาณ ไตรมาสที่ 2 ผลิต 125,000 กล่องได้ชั่วคราวด้วยการทำงานล่วงเวลาและเลื่อนการซ่อมบำรุง ตัวหารงบประมาณเป็นสถานการณ์สมมติตลาดชะลอตัวปี 25X3':'ค่าตั้งต้นตรงกับกรณีศึกษาที่ 6.1 (หน่วยงวดเป็นเดือน ผลิตจริง 30,000 ชิ้น) ตัวหารงบประมาณ 30,000 ชิ้นคือตัวหารที่ฝ่ายบัญชีต้นทุนของกรณีใช้ ซึ่งขัดกับ TAS 2 ย่อหน้า 13 ตัวหารตามทฤษฎีเป็นค่าสมมติของแอป';
   const lv=capLevels(d), A=parseFloat($('capA').value)||0, names={T:'ตามทฤษฎี',P:'ปฏิบัติได้จริง',N:'ปกติ (TAS 2)',B:'งบประมาณหลัก'};
-  let h=`<thead><tr><th>ตัวหาร</th><th>ปริมาณ</th><th>โสหุ้ยคงที่ต่อหน่วย</th><th>ต้นทุนเต็มต่อหน่วย</th><th>ผลต่างปริมาณการผลิต</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>ตัวหาร</th><th>ปริมาณ</th><th>ค่าใช้จ่ายการผลิตคงที่ต่อหน่วย</th><th>ต้นทุนเต็มต่อหน่วย</th><th>ผลต่างปริมาณการผลิต</th></tr></thead><tbody>`;
   const res={};
   for(const k of ['T','P','N','B']){const r=d.fmoh/lv[k], v=(A-lv[k])*r; res[k]=v;
     h+=`<tr><td>${names[k]}</td><td>${fmt(lv[k])}</td><td>${r.toFixed(2)}</td><td>${(d.vmc+r).toFixed(2)}</td><td>${fmt(Math.abs(v))} ${v>=0?'F':'U'}</td></tr>`}
@@ -431,8 +437,8 @@ function renderBox(d){
   const k=v=>fmt(v/1000);
   h+=`<tr><td>รายได้ของสาย</td>${cols.map(o=>`<td>${k(o.rev)}</td>`).join('')}</tr><tr><td>หัก วัตถุดิบที่ซื้อและใช้</td>${cols.map(o=>`<td>(${k(o.mat)})</td>`).join('')}</tr>
    <tr><td>หัก ต้นทุนแปลงสภาพและค่าใช้จ่ายของสาย</td>${cols.map(o=>`<td>(${k(o.conv)})</td>`).join('')}</tr>
-   <tr><td class="note">· ค่าแรงและโสหุ้ยผันแปร</td>${cols.map(o=>`<td class="note">${k(o.cv)}</td>`).join('')}</tr>
-   <tr><td class="note">· โสหุ้ยคงที่ของสาย</td>${cols.map(o=>`<td class="note">${k(o.F)}</td>`).join('')}</tr>
+   <tr><td class="note">· ค่าแรงและค่าใช้จ่ายการผลิตผันแปร</td>${cols.map(o=>`<td class="note">${k(o.cv)}</td>`).join('')}</tr>
+   <tr><td class="note">· ค่าใช้จ่ายการผลิตคงที่ของสาย</td>${cols.map(o=>`<td class="note">${k(o.F)}</td>`).join('')}</tr>
    <tr><td class="note">· ค่าใช้จ่ายขายผันแปร</td>${cols.map(o=>`<td class="note">${k(o.vs)}</td>`).join('')}</tr>
    <tr><td class="note">· ค่าใช้จ่ายขายและบริหารคงที่</td>${cols.map(o=>`<td class="note">${k(o.A)}</td>`).join('')}</tr>
    <tr class="total"><td>กำไรของสายธารคุณค่า</td>${cols.map(o=>`<td>${o.vsp<0?'('+k(-o.vsp)+')':k(o.vsp)}</td>`).join('')}</tr></tbody>`;
@@ -456,9 +462,9 @@ function tocMix(prods,minutes,withLab){
 function renderTOC(){
   const pr=tocProducts(), base=parseFloat($('tMin').value)||0, add=parseFloat($('tAdd').value)||0, oe=parseFloat($('tOE').value)||0, wl=$('tLab').value==='1';
   const r0=tocMix(pr,base,wl), r1=tocMix(pr,base+add,wl);
-  $('tocOut').innerHTML=`<thead><tr><th>ลำดับ</th><th>สินค้า</th><th>${wl?'กำไรส่วนเกิน':'ปริมาณงานผ่านระบบ'}ต่อกล่อง</th><th>ต่อนาที</th><th>ผลิต (กล่อง)</th><th>รวม (บาท)</th></tr></thead><tbody>${r1.L.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${fmt(x.T)}</td><td>${x.tpm.toFixed(2)}</td><td>${fmt(x.u)}</td><td>${fmt(x.th)}</td></tr>`).join('')}<tr class="total"><td colspan="5">รวม</td><td>${fmt(r1.tot)}</td></tr></tbody>`;
+  $('tocOut').innerHTML=`<thead><tr><th>ลำดับ</th><th>สินค้า</th><th>${wl?'กำไรส่วนเกิน':'throughput'}ต่อกล่อง</th><th>ต่อนาที</th><th>ผลิต (กล่อง)</th><th>รวม (บาท)</th></tr></thead><tbody>${r1.L.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${fmt(x.T)}</td><td>${x.tpm.toFixed(2)}</td><td>${fmt(x.u)}</td><td>${fmt(x.th)}</td></tr>`).join('')}<tr class="total"><td colspan="5">รวม</td><td>${fmt(r1.tot)}</td></tr></tbody>`;
   const gain=r1.tot-r0.tot-oe;
-  $('tocSum').innerHTML=add||oe?`เพิ่ม ${fmt(add)} นาที: ${wl?'กำไรส่วนเกิน':'ปริมาณงานผ่านระบบ'}เพิ่ม ${fmt(r1.tot-r0.tot)} บาท หักค่าใช้จ่ายเพิ่ม ${fmt(oe)} บาท กำไรสุทธิเปลี่ยน <b>${fmt(gain)}</b> บาทต่อสัปดาห์ (${fmt(gain*52)} บาทต่อปี)`:`เวลาคอขวดเหลือ ${fmt(r1.left)} นาที`;
+  $('tocSum').innerHTML=add||oe?`เพิ่ม ${fmt(add)} นาที: ${wl?'กำไรส่วนเกิน':'throughput'}เพิ่ม ${fmt(r1.tot-r0.tot)} บาท หักค่าใช้จ่ายเพิ่ม ${fmt(oe)} บาท กำไรสุทธิเปลี่ยน <b>${fmt(gain)}</b> บาทต่อสัปดาห์ (${fmt(gain*52)} บาทต่อปี)`:`เวลาคอขวดเหลือ ${fmt(r1.left)} นาที`;
   window.__toc={total:r0.tot,gain,order:r1.L.map(x=>x.n).join(' ')};
 }
 function renderSummary(d,vc,ac){
@@ -478,34 +484,34 @@ function check(q){
   if(q==='A'||q==='B'){
     const i=q==='A'?1:2, right=ac[i].op-vc[i].op, rate=d.fmoh/d.normal;
     done[q]=Math.abs(v-right)<1;
-    if(done[q]) fb('fb'+q,true,`ถูกต้อง ผลต่าง ${fmt(right)} บาท เท่ากับโสหุ้ยคงที่ในสินค้าปลายงวด ${fmt(ac[i].fixedInEnd)} ลบต้นงวด ${fmt(ac[i].fixedInBeg)} บาท`);
+    if(done[q]) fb('fb'+q,true,`ถูกต้อง ผลต่าง ${fmt(right)} บาท เท่ากับค่าใช้จ่ายการผลิตคงที่ในสินค้าปลายงวด ${fmt(ac[i].fixedInEnd)} ลบต้นงวด ${fmt(ac[i].fixedInBeg)} บาท`);
     else if(Math.abs(v+right)<1) fb('fb'+q,false,'ขนาดถูกแต่ทิศทางกลับกัน: สินค้าคงเหลือเพิ่มขึ้น กำไรวิธีต้นทุนเต็มสูงกว่า สินค้าคงเหลือลดลง กำไรวิธีต้นทุนเต็มต่ำกว่า');
     else if(Math.abs(Math.abs(v)-d.P[i]*rate)<1||Math.abs(Math.abs(v)-Math.abs(d.P[i]-d.normal)*rate)<1) fb('fb'+q,false,'ผิดด้านขนาด: ใช้ปริมาณผลิตหรือผลต่างจากกำลังการผลิตปกติแทนการเปลี่ยนแปลงของสินค้าคงเหลือ');
     else if(MODE==='tas2'&&Math.abs(Math.abs(v)-Math.abs(d.P[i]-d.S[i])*rate)<1) fb('fb'+q,false,'ผิดด้านขนาด: ใช้อัตรา 45 บาทของสูตรลัด แต่ตาม TAS 2 งวดที่ผลิตสูงผิดปกติใช้อัตราต่ำกว่า ควรใช้สมการรูปทั่วไป');
-    else fb('fb'+q,false,'ยังไม่ถูก ตรวจโสหุ้ยคงที่ต่อหน่วยของวิธีที่เลือก และใช้การเปลี่ยนแปลงของจำนวนสินค้าคงเหลือ');
+    else fb('fb'+q,false,'ยังไม่ถูก ตรวจค่าใช้จ่ายการผลิตคงที่ต่อหน่วยของวิธีที่เลือก และใช้การเปลี่ยนแปลงของจำนวนสินค้าคงเหลือ');
   } else if(q==='C'){
     done.C=Math.abs(v-350000)<1;
     if(done.C) fb('fbC',true,'ถูกต้อง (15,000 × 50) − (10,000 × 40) = 350,000 บาท');
     else if(Math.abs(v-250000)<1) fb('fbC',false,'ใช้สูตรลัดกับอัตราใหม่ คลาดไป 10,000 × (50 − 40) = 100,000 บาท ควรใช้สมการรูปทั่วไป');
     else if(Math.abs(v+350000)<1) fb('fbC',false,'ขนาดถูกแต่ทิศทางกลับกัน');
-    else fb('fbC',false,'ยังไม่ถูก หาโสหุ้ยในสินค้าปลายงวด (15,000 หน่วย อัตรา 50) ลบต้นงวด (10,000 หน่วย อัตรา 40)');
+    else fb('fbC',false,'ยังไม่ถูก หาค่าใช้จ่ายการผลิตในสินค้าปลายงวด (15,000 หน่วย อัตรา 50) ลบต้นงวด (10,000 หน่วย อัตรา 40)');
   } else if(q==='D'){
     const right=window.__cap.budgetPVV; done.D=Math.abs(v-right)<1;
     if(done.D) fb('fbD',true,`ถูกต้อง ${fmt(Math.abs(right))} บาท ${right>=0?'น่าพอใจ เพราะตัวหารต่ำกว่าปริมาณผลิต ไม่ใช่เพราะทำงานดี':'ไม่น่าพอใจ'}`);
     else if(Math.abs(v+right)<1) fb('fbD',false,'ขนาดถูกแต่ทิศทางผิด ผลิตจริงสูงกว่าตัวหารงบประมาณ ผลต่างจึงน่าพอใจ');
     else if(Math.abs(Math.abs(v)-Math.abs(right)/2)<1) fb('fbD',false,'ขนาดผิด: ตรวจผลต่างของหน่วย (ผลิตจริง − ตัวหาร) แล้วคูณอัตราของตัวหารงบประมาณ ค่าครึ่งหนึ่งเกิดจากใช้ผลต่างหน่วยหรืออัตราผิด');
-    else fb('fbD',false,'ยังไม่ถูก ใช้ (ผลิตจริง − ตัวหารงบประมาณ) × (โสหุ้ยคงที่ ÷ ตัวหารงบประมาณ)');
+    else fb('fbD',false,'ยังไม่ถูก ใช้ (ผลิตจริง − ตัวหารงบประมาณ) × (ค่าใช้จ่ายการผลิตคงที่ ÷ ตัวหารงบประมาณ)');
   } else if(q==='E'){
     const pr=tocProducts(), right=tocMix(pr,parseFloat($('tMin').value)||0,false).tot;
     const L=pr.map(x=>({...x,T:x.p-x.m})).sort((a,b)=>b.T-a.T); let m=parseFloat($('tMin').value)||0, wrong=0; L.forEach(x=>{const u=Math.max(0,Math.min(x.d,Math.floor(m/x.t)));m-=u*x.t;wrong+=u*x.T});
     done.E=Math.abs(v-right)<1;
-    if(done.E) fb('fbE',true,`ถูกต้อง ${fmt(right)} บาท จัดลำดับตามปริมาณงานผ่านระบบต่อนาทีคอขวด`);
-    else if(Math.abs(v-wrong)<1) fb('fbE',false,'จัดลำดับตามปริมาณงานผ่านระบบต่อกล่อง จึงผลิตสินค้าที่ใช้เวลาคอขวดมากก่อน ควรหารด้วยนาทีต่อกล่อง');
+    if(done.E) fb('fbE',true,`ถูกต้อง ${fmt(right)} บาท จัดลำดับตาม throughput ต่อนาทีคอขวด`);
+    else if(Math.abs(v-wrong)<1) fb('fbE',false,'จัดลำดับตาม throughput ต่อกล่อง จึงผลิตสินค้าที่ใช้เวลาคอขวดมากก่อน ควรหารด้วยนาทีต่อกล่อง');
     else fb('fbE',false,'ยังไม่ถูก คำนวณ (ราคา − วัตถุดิบ) ÷ นาที เรียงจากมากไปน้อย แล้วผลิตเต็มอุปสงค์ทีละสินค้าจนเวลาหมด');
   }
   render();
 }
-const hints={A:()=>'สินค้าปลายงวดที่ 2 = สินค้าต้นงวด บวก ผลิต ลบ ขาย · ต้นทุนปกติใช้อัตรา โสหุ้ยคงที่ ÷ กำลังการผลิตปกติ',B:()=>'งวดที่ 3 สินค้ายกมาขายออกหมด โสหุ้ยคงที่ที่รวมอยู่ในสินค้าคงเหลือจึงรับรู้เป็นค่าใช้จ่าย ผลต่างจึงติดลบ',C:()=>'สูตรลัดใช้ได้เมื่ออัตราเท่ากันทุกงวด ข้อนี้อัตราต่างกัน'};
+const hints={A:()=>'สินค้าปลายงวดที่ 2 = สินค้าต้นงวด บวก ผลิต ลบ ขาย · ต้นทุนปกติใช้อัตรา ค่าใช้จ่ายการผลิตคงที่ ÷ กำลังการผลิตปกติ',B:()=>'งวดที่ 3 สินค้ายกมาขายออกหมด ค่าใช้จ่ายการผลิตคงที่ที่รวมอยู่ในสินค้าคงเหลือจึงรับรู้เป็นค่าใช้จ่าย ผลต่างจึงติดลบ',C:()=>'สูตรลัดใช้ได้เมื่ออัตราเท่ากันทุกงวด ข้อนี้อัตราต่างกัน'};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>check(b.dataset.q));
 document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>fb('fb'+b.dataset.h,true,'คำใบ้: '+hints[b.dataset.h]()));
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -531,8 +537,8 @@ document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',
 $('refl').addEventListener('input',render);
 $('theme').onclick=()=>{const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme=dark?'light':'dark'; render()};
 $('csv').onclick=()=>{
-  const s=window.__state, lines=[`รายการ,${LAB} 1,${LAB} 2,${LAB} 3`,'ต้นทุนผันแปร,'+s.vc.map(Math.round),'ต้นทุนเต็มแบบต้นทุนปกติ,'+s.normal.map(Math.round),'ต้นทุนเต็มตาม TAS 2,'+s.tas2.map(Math.round),'ต้นทุนปริมาณงานผ่านระบบ,'+s.tc.map(Math.round),
-    `กำไรสายธารคุณค่า (งวด 2 งวด 3${DSET===1?' เป้าหมาย':''}),${s.box.join(',')}`,`ทฤษฎีข้อจำกัด ปริมาณงานผ่านระบบรวม,${Math.round(s.toc.total)},ลำดับ ${s.toc.order}`];
+  const s=window.__state, lines=[`รายการ,${LAB} 1,${LAB} 2,${LAB} 3`,'ต้นทุนผันแปร,'+s.vc.map(Math.round),'ต้นทุนเต็มแบบต้นทุนปกติ,'+s.normal.map(Math.round),'ต้นทุนเต็มตาม TAS 2,'+s.tas2.map(Math.round),'throughput costing,'+s.tc.map(Math.round),
+    `กำไรสายธารคุณค่า (งวด 2 งวด 3${DSET===1?' เป้าหมาย':''}),${s.box.join(',')}`,`ทฤษฎีข้อจำกัด throughput รวม,${Math.round(s.toc.total)},ลำดับ ${s.toc.order}`];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='ch06_profit.csv';a.click();
 };
 render();

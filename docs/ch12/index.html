@@ -95,6 +95,9 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 .chartbox svg{min-width:600px;width:100%;display:block}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -105,14 +108,14 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
     <div class="htext">
       <span class="chap">บทที่ 12</span>
       <h1>แอปวิเคราะห์ผลต่าง</h1>
-      <div class="sub">งบประมาณยืดหยุ่น ต้นทุนมาตรฐาน ผลต่างวัตถุดิบ ค่าแรง โสหุ้ย ยอดขาย ตลาด คาร์บอน และการเลือกผลต่างที่ควรสืบสวน · กิจการสมมติ ตัวเลขสมมติ</div>
+      <div class="sub">งบประมาณยืดหยุ่น ต้นทุนมาตรฐาน ผลต่างวัตถุดิบ ค่าแรง ค่าใช้จ่ายการผลิต ยอดขาย ตลาด คาร์บอน และการเลือกผลต่างที่ควรสืบสวน · กิจการสมมติ ตัวเลขสมมติ</div>
     </div>
     <button class="theme" id="theme" type="button">สลับโหมดสว่างหรือมืด</button>
   </div>
   <nav role="tablist">
     <button role="tab" aria-selected="true" data-tab="t1">1 งบประมาณยืดหยุ่น</button>
     <button role="tab" aria-selected="false" data-tab="t2">2 วัตถุดิบและค่าแรง</button>
-    <button role="tab" aria-selected="false" data-tab="t3">3 โสหุ้ย 4 3 2 ทาง</button>
+    <button role="tab" aria-selected="false" data-tab="t3">3 ค่าใช้จ่ายการผลิต 4 3 2 ทาง</button>
     <button role="tab" aria-selected="false" data-tab="t4">4 ส่วนผสมและผลได้</button>
     <button role="tab" aria-selected="false" data-tab="t5">5 ยอดขายและตลาด</button>
     <button role="tab" aria-selected="false" data-tab="t6">6 พลังงานและคาร์บอน</button>
@@ -122,14 +125,17 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 12</b><small>38 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 12</b><small>38 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <section class="panel" id="t1">
   <div class="card">
     <div class="qr">รหัสคิวอาร์จะใส่เมื่อเผยแพร่แอป</div>
     <h2>งบประมาณยืดหยุ่นและผลต่างสามระดับ <span class="lo">LO 12.1</span><span class="lv">ประยุกต์ใช้</span></h2>
-    <p class="note">ค่าตั้งต้นตรงกับตัวอย่างที่ 12.1 (ตารางที่ 12.2) แกงเขียวหวานโปรตีนพืชสยามเวลเนส ไตรมาสที่ 1 ปี 25X4 ต่อจากงบประมาณในตัวอย่างที่ 11.1 ต้นทุนวัตถุดิบ ค่าแรง โสหุ้ยผันแปร และถุงจริงมาจากแท็บ 2 สมมติให้ปริมาณผลิตเท่ากับปริมาณขาย แอปออกแบบให้ประมวลผลในเบราว์เซอร์ตามมาตรฐานของชุดเครื่องมือประกอบตำรา</p>
+    <p class="note">ค่าตั้งต้นตรงกับตัวอย่างที่ 12.1 (ตารางที่ 12.2) แกงเขียวหวานโปรตีนพืชสยามเวลเนส ไตรมาสที่ 1 ปี 25X4 ต่อจากงบประมาณในตัวอย่างที่ 11.1 ต้นทุนวัตถุดิบ ค่าแรง ค่าใช้จ่ายการผลิตผันแปร และถุงจริงมาจากแท็บ 2 สมมติให้ปริมาณผลิตเท่ากับปริมาณขาย แอปออกแบบให้ประมวลผลในเบราว์เซอร์ตามมาตรฐานของชุดเครื่องมือประกอบตำรา</p>
     <div class="grid">
       <div><label>ปริมาณขายตามงบคงที่ (ถุง)</label><input type="number" id="f_qs" value="55000"></div>
       <div><label>ปริมาณขายจริง (ถุง)</label><input type="number" id="f_qa" value="62000"></div>
@@ -137,8 +143,8 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
       <div><label>ราคาขายจริง (บาท)</label><input type="number" id="f_pa" value="99" step="0.5"></div>
       <div><label>ค่าใช้จ่ายขายผันแปรตามงบ (บาทต่อถุง)</label><input type="number" id="f_vs" value="6"></div>
       <div><label>ค่าใช้จ่ายขายผันแปรจริง (บาท)</label><input type="number" id="f_sella" value="375000"></div>
-      <div><label>โสหุ้ยการผลิตคงที่ตามงบ (บาท)</label><input type="number" id="f_foh" value="1250000"></div>
-      <div><label>โสหุ้ยการผลิตคงที่จริง (บาท)</label><input type="number" id="f_foha" value="1280000"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่ตามงบ (บาท)</label><input type="number" id="f_foh" value="1250000"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่จริง (บาท)</label><input type="number" id="f_foha" value="1280000"></div>
       <div><label>ขายและบริหารคงที่ตามงบ (บาท)</label><input type="number" id="f_fsga" value="550000"></div>
       <div><label>ขายและบริหารคงที่จริง (บาท)</label><input type="number" id="f_fsgaa" value="550000"></div>
     </div>
@@ -172,8 +178,8 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
       <div><label>อัตราค่าแรงจริง (บาทต่อชั่วโมง)</label><input type="number" id="l_ar" value="78" step="0.5"></div>
       <div><label>ชั่วโมงมาตรฐานต่อถุง</label><input type="number" id="l_sh" value="0.04" step="0.005"></div>
       <div><label>อัตรามาตรฐาน (บาทต่อชั่วโมง)</label><input type="number" id="l_sr" value="75"></div>
-      <div><label>โสหุ้ยผันแปรจริง (บาท)</label><input type="number" id="v_act" value="130000"></div>
-      <div><label>อัตราโสหุ้ยผันแปร (บาทต่อชั่วโมง)</label><input type="number" id="v_rate" value="50"></div>
+      <div><label>ค่าใช้จ่ายการผลิตผันแปรจริง (บาท)</label><input type="number" id="v_act" value="130000"></div>
+      <div><label>อัตราค่าใช้จ่ายการผลิตผันแปร (บาทต่อชั่วโมง)</label><input type="number" id="v_rate" value="50"></div>
       <div><label>ถุงบรรจุที่ใช้ (ใบ ราคามาตรฐาน 1 บาท)</label><input type="number" id="b_used" value="62600"></div>
     </div>
     <p><button class="btn ghost" id="d_reset">คืนค่าตั้งต้นตามบท</button> <button class="btn ghost" id="d_demo">สาธิตความผิดพลาด: ใช้ปริมาณตามงบคำนวณ SQ</button></p>
@@ -190,15 +196,15 @@ textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border
 
 <section class="panel" id="t3" hidden>
   <div class="card">
-    <h2>ผลต่างโสหุ้ยการผลิต 4 3 2 ทาง <span class="lo">LO 12.4</span><span class="lv">วิเคราะห์</span></h2>
-    <p class="note">โสหุ้ยผันแปรจริงมาจากแท็บ 2 โสหุ้ยคงที่จริงและตามงบมาจากแท็บ 1 ตัวหารตั้งต้นคือกำลังการผลิตปกติทั้งปี (อัตรา 21 บาทต่อถุง ตามบทที่ 9 และ 11) ตารางที่ 12.8 และ 12.9</p>
+    <h2>ผลต่างค่าใช้จ่ายการผลิต 4 3 2 ทาง <span class="lo">LO 12.4</span><span class="lv">วิเคราะห์</span></h2>
+    <p class="note">ค่าใช้จ่ายการผลิตผันแปรจริงมาจากแท็บ 2 ค่าใช้จ่ายการผลิตคงที่จริงและตามงบมาจากแท็บ 1 ตัวหารตั้งต้นคือกำลังการผลิตปกติทั้งปี (อัตรา 21 บาทต่อถุง ตามบทที่ 9 และ 11) ตารางที่ 12.8 และ 12.9</p>
     <div class="grid"><div><label>ตัวหาร</label><select id="o_den"><option value="annual">ปกติทั้งปี 260,000 ถุง (21 บาทต่อถุง)</option><option value="plan">แผนการตลาด 62,500 ถุงต่อไตรมาส</option><option value="cap">กำลังผลิตเครื่องแรก 65,000 ถุงต่อไตรมาส</option></select></div></div>
     <p><button class="btn ghost" id="o_reset">คืนค่าตั้งต้นตามบท</button></p>
     <div id="pillars"></div>
     <div class="scroll"><table class="tbl" id="ohTable"></table></div>
     <div class="quiz">
       <p><span class="lo">LO 12.4</span><span class="lv">วิเคราะห์</span> <b>กิจกรรม ค</b> ที่ตัวหารตั้งต้น ไตรมาสที่ 1 ผลิต 62,000 ถุง ต่ำกว่ากำลังการผลิตปกติเฉลี่ยไตรมาสละ 65,000 ถุง แต่ผลต่างปริมาณการผลิตเป็น 52,000 บาท F เพราะเหตุใด</p>
-      <div class="row"><div><label>เลือกคำอธิบาย</label><select id="ansC"><option value="">เลือก</option><option value="timing">อัตรา 21 บาทเป็นอัตราทั้งปีที่รวมค่าเสื่อมราคาเครื่องที่สองในครึ่งปีหลัง โสหุ้ยไตรมาสที่ 1 จึงเทียบเท่าตัวหารราว 59,524 ถุง</option><option value="eff">โรงงานใช้กำลังการผลิตอย่างมีประสิทธิภาพสูง</option><option value="spend">โสหุ้ยคงที่จริงต่ำกว่างบประมาณ</option><option value="labor">ชั่วโมงแรงงานจริงสูงกว่ามาตรฐาน</option></select></div><div><button class="btn" data-q="C">ตรวจคำตอบ</button></div></div>
+      <div class="row"><div><label>เลือกคำอธิบาย</label><select id="ansC"><option value="">เลือก</option><option value="timing">อัตรา 21 บาทเป็นอัตราทั้งปีที่รวมค่าเสื่อมราคาเครื่องที่สองในครึ่งปีหลัง ค่าใช้จ่ายการผลิตไตรมาสที่ 1 จึงเทียบเท่าตัวหารราว 59,524 ถุง</option><option value="eff">โรงงานใช้กำลังการผลิตอย่างมีประสิทธิภาพสูง</option><option value="spend">ค่าใช้จ่ายการผลิตคงที่จริงต่ำกว่างบประมาณ</option><option value="labor">ชั่วโมงแรงงานจริงสูงกว่ามาตรฐาน</option></select></div><div><button class="btn" data-q="C">ตรวจคำตอบ</button></div></div>
       <div id="fbC" class="fb"></div>
     </div>
   </div>
@@ -347,7 +353,7 @@ function model(def){
 /* ---------- 1 งบประมาณยืดหยุ่น ---------- */
 function renderT1(){
   const m=model();window.__state.m=m;
-  const L=[['ปริมาณขาย (ถุง)','q'],['รายได้','rev'],['วัตถุดิบทางตรง','dm'],['ค่าแรงทางตรง','dl'],['โสหุ้ยผันแปร','voh'],['ถุงบรรจุ','bag'],['ค่าใช้จ่ายขายผันแปร','sell'],['รวมต้นทุนผันแปร','vc'],['กำไรส่วนเกิน','cm'],['โสหุ้ยคงที่','foh'],['ขายและบริหารคงที่','fsga'],['กำไรจากการดำเนินงาน','oi']];
+  const L=[['ปริมาณขาย (ถุง)','q'],['รายได้','rev'],['วัตถุดิบทางตรง','dm'],['ค่าแรงทางตรง','dl'],['ค่าใช้จ่ายการผลิตผันแปร','voh'],['ถุงบรรจุ','bag'],['ค่าใช้จ่ายขายผันแปร','sell'],['รวมต้นทุนผันแปร','vc'],['กำไรส่วนเกิน','cm'],['ค่าใช้จ่ายการผลิตคงที่','foh'],['ขายและบริหารคงที่','fsga'],['กำไรจากการดำเนินงาน','oi']];
   let h='<thead><tr><th>รายการ</th><th>จริง</th><th>ผลต่างงบยืดหยุ่น</th><th>งบยืดหยุ่น</th><th>ผลต่างปริมาณขาย</th><th>งบคงที่</th></tr></thead><tbody>';
   L.forEach(([l,k])=>{
     if(k==='q'){h+=`<tr><td>${l}</td><td>${fmt(m.qa)}</td><td>–</td><td>${fmt(m.qa)}</td><td>${fmt(m.qa-m.qs)}</td><td>${fmt(m.qs)}</td></tr>`;return}
@@ -393,7 +399,7 @@ function renderT2(){
   const effT=rows.reduce((s,r)=>s+r.eff,0);
   h+=`<tr class="total"><td>รวมวัตถุดิบ</td><td>${fmt(rows.reduce((s,r)=>s+r.sq,0))}</td><td>${fmt(m.A.dm)}</td><td>${fu(m.dmpv)}</td><td>${fu(effT)}</td></tr>`;
   h+=`<tr><td>ค่าแรง: ผลต่างอัตรา · ประสิทธิภาพ (SH ${fmt(m.SH)} ชม.)</td><td></td><td>${fmt(m.A.dl)}</td><td>${fu(m.dlrv)}</td><td>${fu(m.dlev)}</td></tr>`;
-  h+=`<tr><td>โสหุ้ยผันแปร: การใช้จ่าย · ประสิทธิภาพ</td><td></td><td>${fmt(m.A.voh)}</td><td>${fu(m.vsp)}</td><td>${fu(m.vef)}</td></tr>`;
+  h+=`<tr><td>ค่าใช้จ่ายการผลิตผันแปร: การใช้จ่าย · ประสิทธิภาพ</td><td></td><td>${fmt(m.A.voh)}</td><td>${fu(m.vsp)}</td><td>${fu(m.vef)}</td></tr>`;
   h+=`<tr><td>ถุงบรรจุ: ผลต่างการใช้</td><td></td><td>${fmt(m.A.bag)}</td><td>–</td><td>${fu(m.bag)}</td></tr>`;
   h+=`<tr class="total"><td>ผลต่างงบยืดหยุ่นของวัตถุดิบ</td><td></td><td></td><td colspan="2">${fu(m.A.dm-m.FL.dm)}</td></tr>`;
   const gap=m.dmpv+effT-(m.A.dm-m.FL.dm);
@@ -407,7 +413,7 @@ $('d_demo').onclick=()=>{demo=!demo;renderAll()};
 document.querySelectorAll('#t2 .grid input').forEach(e=>e.addEventListener('input',renderAll));
 $('d_reset').onclick=()=>{ING=ING0.map(r=>r.slice());pqEd=[false,false,false,false];Object.entries(D2DEF).forEach(([k,v])=>$(k).value=v);ppBuy=true;sw('pp_buy','pp_use');demo=false;renderDmIn();clearFb(['B']);renderAll()};
 
-/* ---------- 3 โสหุ้ย ---------- */
+/* ---------- 3 ค่าใช้จ่ายการผลิต ---------- */
 function oh(m,den){
   const fohB=m.FL.foh;const rate=den==='annual'?RATE_ANNUAL:(fohB/(den==='plan'?62500:65000));
   const applied=m.qa*rate,pvv=fohB-applied,ctrl=m.vsp+m.vef+m.fsp;
@@ -415,15 +421,15 @@ function oh(m,den){
 }
 function renderT3(){
   const m=window.__state.m;const o=oh(m,$('o_den').value);window.__state.oh=o;
-  $('pillars').innerHTML=`<p class="note">สามเสาตามภาพที่ 12.3 · อัตราโสหุ้ยคงที่ ${fmt(o.rate,2)} บาทต่อถุง</p><div class="scroll"><table class="tbl"><thead><tr><th>โสหุ้ย</th><th>(1) จริง</th><th>(2) AH × SR หรืองบประมาณ</th><th>(3) SH × SR หรือคิดเข้างาน</th></tr></thead><tbody>
+  $('pillars').innerHTML=`<p class="note">รูปแบบสามคอลัมน์ตามภาพที่ 12.3 · อัตราค่าใช้จ่ายการผลิตคงที่ ${fmt(o.rate,2)} บาทต่อถุง</p><div class="scroll"><table class="tbl"><thead><tr><th>ค่าใช้จ่ายการผลิต</th><th>(1) จริง</th><th>(2) AH × SR หรืองบประมาณ</th><th>(3) SH × SR หรือคิดเข้างาน</th></tr></thead><tbody>
   <tr><td>ก. ผันแปร</td><td>${fmt(m.A.voh)}</td><td>${fmt(m.ah*m.vr)}</td><td>${fmt(m.SH*m.vr)}</td></tr>
   <tr><td>ข. คงที่</td><td>${fmt(m.A.foh)}</td><td>${fmt(m.FL.foh)}</td><td>${fmt(o.applied)}</td></tr></tbody></table></div>`;
   $('ohTable').innerHTML=`<thead><tr><th>วิธี</th><th>การใช้จ่าย</th><th>ประสิทธิภาพ</th><th>ปริมาณการผลิต</th></tr></thead><tbody>
-  <tr><td>4 ทาง: โสหุ้ยผันแปร</td><td>${fu(m.vsp)}</td><td>${fu(m.vef)}</td><td>–</td></tr>
-  <tr><td>4 ทาง: โสหุ้ยคงที่</td><td>${fu(m.fsp)}</td><td>–</td><td>${fu(o.pvv)}</td></tr>
+  <tr><td>4 ทาง: ค่าใช้จ่ายการผลิตผันแปร</td><td>${fu(m.vsp)}</td><td>${fu(m.vef)}</td><td>–</td></tr>
+  <tr><td>4 ทาง: ค่าใช้จ่ายการผลิตคงที่</td><td>${fu(m.fsp)}</td><td>–</td><td>${fu(o.pvv)}</td></tr>
   <tr><td>3 ทาง</td><td>${fu(o.w3)}</td><td>${fu(m.vef)}</td><td>${fu(o.pvv)}</td></tr>
   <tr><td>2 ทาง: ผลต่างที่ควบคุมได้ · ปริมาณการผลิต</td><td colspan="2">${fu(o.ctrl)}</td><td>${fu(o.pvv)}</td></tr>
-  <tr class="total"><td>รวมผลต่างโสหุ้ย</td><td colspan="3">${fu(o.total)}</td></tr></tbody>`;
+  <tr class="total"><td>รวมผลต่างค่าใช้จ่ายการผลิต</td><td colspan="3">${fu(o.total)}</td></tr></tbody>`;
 }
 $('o_den').addEventListener('input',renderAll);
 $('o_reset').onclick=()=>{$('o_den').value='annual';clearFb(['C']);renderAll()};
@@ -516,7 +522,7 @@ function renderCC(){
 }
 $('cl3').onclick=()=>{k3=true;sw('cl3','cl2');renderCC()};
 $('cl2').onclick=()=>{k3=false;sw('cl2','cl3');renderCC()};
-const INV0=[['1. ผลต่างผลได้วัตถุดิบ',80000,30000,150000,0.60],['2. ผลต่างส่วนผสมวัตถุดิบ',70000,20000,90000,0.50],['3. ผลต่างการใช้จ่ายโสหุ้ยคงที่',30000,10000,25000,0.30],['4. ผลต่างอัตราค่าแรง',7650,5000,20000,0.40],['5. ผลต่างการใช้ถุงบรรจุ',600,8000,12000,0.50],['6. ผลต่างประสิทธิภาพไฟฟ้าห้องเย็น',39950,12000,60000,0.35]];
+const INV0=[['1. ผลต่างผลได้วัตถุดิบ',80000,30000,150000,0.60],['2. ผลต่างส่วนผสมวัตถุดิบ',70000,20000,90000,0.50],['3. ผลต่างการใช้จ่ายของค่าใช้จ่ายการผลิตคงที่',30000,10000,25000,0.30],['4. ผลต่างอัตราค่าแรง',7650,5000,20000,0.40],['5. ผลต่างการใช้ถุงบรรจุ',600,8000,12000,0.50],['6. ผลต่างประสิทธิภาพไฟฟ้าห้องเย็น',39950,12000,60000,0.35]];
 let INV=INV0.map(r=>r.slice());
 function bestSet(budget,joint,jc){
   let items=INV.map((r,i)=>({id:String(i+1),C:r[2],ev:r[4]*r[3]-r[2]}));
@@ -543,7 +549,7 @@ const CHECK={
     if(near(v,m.fbv,1))return setFb('A',true,`ถูกต้อง ${fmt(m.fbv)} บาท U = กำไรงบยืดหยุ่น ${fmt(m.FL.oi)} − กำไรจริง ${fmt(m.A.oi)} ประกอบด้วยราคาขาย ${fmt(m.spv)} U ราคาและการใช้จ่าย ${fmt(-m.priceGrp)} F และประสิทธิภาพ ${fmt(m.effGrp)} U`);
     if(near(v,m.staticVar,1))return setFb('A',false,'นี่คือผลต่างงบประมาณคงที่ (เทียบกับ 55,000 ถุง) ผลต่างงบประมาณยืดหยุ่นต้องเทียบกับงบยืดหยุ่นที่ 62,000 ถุง');
     if(near(v,m.svv,1))return setFb('A',false,'นี่คือผลต่างปริมาณการขาย (งบยืดหยุ่นลบงบคงที่)');
-    if(near(v,m.FL.cm-m.A.cm,1))return setFb('A',false,'นี่คือผลต่างระดับกำไรส่วนเกิน ยังไม่รวมผลต่างโสหุ้ยคงที่ 30,000 บาท U');
+    if(near(v,m.FL.cm-m.A.cm,1))return setFb('A',false,'นี่คือผลต่างระดับกำไรส่วนเกิน ยังไม่รวมผลต่างค่าใช้จ่ายการผลิตคงที่ 30,000 บาท U');
     setFb('A',false,'ยังไม่ถูก คำนวณกำไรงบยืดหยุ่นที่ปริมาณจริงด้วยราคาและต้นทุนตามงบ แล้วเทียบกับกำไรจริง')},
   B(){const v=Math.abs(num('ansB'));const m=model(true);
     if(near(v,m.dmev,1))return setFb('B',true,`ถูกต้อง ${fmt(m.dmev)} บาท U = ผลต่างส่วนผสม 70,000 U บวกผลต่างผลได้ 80,000 U (ดูแท็บ 4)`);
@@ -551,7 +557,7 @@ const CHECK={
     if(near(v,Math.abs(m.dmpv),1))return setFb('B',false,'นี่คือผลต่างราคา (AQ × AP เทียบ AQ × SP) ผลต่างประสิทธิภาพเทียบ AQ × SP กับ SQ × SP');
     if(near(v,m.rows.reduce((s,r)=>s+(r.aq-m.qs*r.kg)*r.sp,0),1))return setFb('B',false,'ใช้ปริมาณตามงบ 55,000 ถุงคำนวณ SQ ต้องใช้ผลผลิตดีที่ผลิตได้จริง 62,000 ถุง');
     setFb('B',false,'ยังไม่ถูก ใช้ (AQ − SQ) × SP ของแต่ละส่วนผสม โดย SQ = 62,000 × กิโลกรัมต่อถุงมาตรฐาน')},
-  C(){const v=$('ansC').value;const M={timing:[true,'ถูกต้อง โสหุ้ยไตรมาสที่ 1 มีเพียง 1,250,000 บาท เทียบเท่าตัวหาร 59,524 ถุงที่อัตรา 21 บาท การผลิต 62,000 ถุงจึงให้ผลต่างที่น่าพอใจซึ่งเป็นผลของจังหวะเวลา ไม่ใช่ประสิทธิภาพ'],eff:[false,'ผลต่างปริมาณการผลิตไม่ได้วัดประสิทธิภาพ และการผลิตต่ำกว่าปกติเฉลี่ยด้วย ลองเปลี่ยนตัวหารเป็น 65,000 ถุงแล้วดูเครื่องหมาย'],spend:[false,'โสหุ้ยคงที่จริง 1,280,000 บาทสูงกว่างบ (ผลต่างการใช้จ่าย 30,000 บาท U) และไม่เกี่ยวกับผลต่างปริมาณการผลิต'],labor:[false,'ชั่วโมงแรงงานกระทบผลต่างประสิทธิภาพของโสหุ้ยผันแปร ไม่ใช่โสหุ้ยคงที่']};
+  C(){const v=$('ansC').value;const M={timing:[true,'ถูกต้อง ค่าใช้จ่ายการผลิตไตรมาสที่ 1 มีเพียง 1,250,000 บาท เทียบเท่าตัวหาร 59,524 ถุงที่อัตรา 21 บาท การผลิต 62,000 ถุงจึงให้ผลต่างที่น่าพอใจซึ่งเป็นผลของจังหวะเวลา ไม่ใช่ประสิทธิภาพ'],eff:[false,'ผลต่างปริมาณการผลิตไม่ได้วัดประสิทธิภาพ และการผลิตต่ำกว่าปกติเฉลี่ยด้วย ลองเปลี่ยนตัวหารเป็น 65,000 ถุงแล้วดูเครื่องหมาย'],spend:[false,'ค่าใช้จ่ายการผลิตคงที่จริง 1,280,000 บาทสูงกว่างบ (ผลต่างการใช้จ่าย 30,000 บาท U) และไม่เกี่ยวกับผลต่างปริมาณการผลิต'],labor:[false,'ชั่วโมงแรงงานกระทบผลต่างประสิทธิภาพของค่าใช้จ่ายการผลิตผันแปร ไม่ใช่ค่าใช้จ่ายการผลิตคงที่']};
     if(!M[v])return setFb('C',false,'กรุณาเลือกคำอธิบาย');setFb('C',M[v][0],M[v][1])},
   D(){const v=Math.abs(num('ansD'));const s=sales(SL0,1000000,1240000);
     if(near(v,Math.abs(s.share),1))return setFb('D',true,`ถูกต้อง ${fmt(Math.abs(s.share))} บาท U = (10% − 11%) × 1,240,000 × 38.50 ยอดขายที่เพิ่มจึงมาจากตลาดที่โต`);
@@ -585,7 +591,7 @@ $('csv').onclick=()=>{
   const Rv=(n,v)=>C(n,-v);const A=(n,v)=>L.push([n,'บาท',Math.round(v),''].map(x=>q(String(x))).join(','));
   A('กำไรจริง',m.A.oi);A('กำไรงบยืดหยุ่น',m.FL.oi);A('กำไรงบคงที่',m.ST.oi);
   Rv('ผลต่างปริมาณการขาย',m.svv);C('ผลต่างงบประมาณยืดหยุ่น',m.fbv);C('ผลต่างราคาวัตถุดิบ',m.dmpv);C('ผลต่างประสิทธิภาพวัตถุดิบ',m.dmev);C('ผลต่างอัตราค่าแรง',m.dlrv);C('ผลต่างประสิทธิภาพค่าแรง',m.dlev);
-  C('ผลต่างการใช้จ่ายโสหุ้ยผันแปร',m.vsp);C('ผลต่างประสิทธิภาพโสหุ้ยผันแปร',m.vef);C('ผลต่างการใช้จ่ายโสหุ้ยคงที่',m.fsp);C('ผลต่างปริมาณการผลิต',o.pvv);
+  C('ผลต่างการใช้จ่ายของค่าใช้จ่ายการผลิตผันแปร',m.vsp);C('ผลต่างประสิทธิภาพค่าใช้จ่ายการผลิตผันแปร',m.vef);C('ผลต่างการใช้จ่ายของค่าใช้จ่ายการผลิตคงที่',m.fsp);C('ผลต่างปริมาณการผลิต',o.pvv);
   Rv('ผลต่างส่วนผสมการขาย',s.mix);Rv('ผลต่างจำนวนหน่วยขาย',s.qty);Rv('ผลต่างขนาดตลาด',s.size);Rv('ผลต่างส่วนแบ่งตลาด',s.share);C('ผลต่างคาร์บอนรวม',e.tot,'กก. CO2e');
   L.push('');L.push('กิจกรรม,ผล');Object.keys(QNAME).forEach(k=>L.push(q(QNAME[k])+','+(done[k]?(done[k].ok?'ถูกต้อง':'ยังไม่ถูก'):'ยังไม่ทำ')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\n')],{type:'text/csv'}));a.download='ch12_variance.csv';a.click();

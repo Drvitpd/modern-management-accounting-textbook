@@ -101,6 +101,9 @@ h3{font-size:16px;color:var(--blue);margin:14px 0 6px}
 input:disabled{opacity:.5}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -126,7 +129,10 @@ input:disabled{opacity:.5}
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 9</b><small>42 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 8 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 9</b><small>42 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <!-- ===================== แท็บ 1 ===================== -->
@@ -142,11 +148,11 @@ input:disabled{opacity:.5}
       <div><label>ปริมาณต่อปี (กก.)</label><input type="number" id="mbQ" value="100000"></div>
       <div><label>วัตถุดิบทางตรง (บาท/กก.)</label><input type="number" id="mbDM" value="45"></div>
       <div><label>ค่าแรงทางตรงผันแปร (บาท/กก.)</label><input type="number" id="mbDL" value="15"></div>
-      <div><label>โสหุ้ยผันแปร (บาท/กก.)</label><input type="number" id="mbVOH" value="8"></div>
+      <div><label>ค่าใช้จ่ายการผลิตผันแปร (บาท/กก.)</label><input type="number" id="mbVOH" value="8"></div>
       <div><label>เงินเดือนหัวหน้าแผนก (บาท/กก.)</label><input type="number" id="mbSup" value="6"></div>
       <div><label>หัวหน้าแผนกหลีกเลี่ยงได้หรือไม่</label><select id="mbSupAv"><option value="1" selected>หลีกเลี่ยงได้ (ย้ายแทนตำแหน่งว่าง)</option><option value="0">หลีกเลี่ยงไม่ได้</option></select></div>
       <div><label>ค่าเสื่อมราคาเครื่องบดผสม (บาท/กก.)</label><input type="number" id="mbDep" value="9"></div>
-      <div><label>โสหุ้ยส่วนกลางปันส่วน (บาท/กก.)</label><input type="number" id="mbAlloc" value="12"></div>
+      <div><label>ค่าใช้จ่ายการผลิตส่วนกลางปันส่วน (บาท/กก.)</label><input type="number" id="mbAlloc" value="12"></div>
       <div><label>ราคาซื้อจากภายนอก (บาท/กก.)</label><input type="number" id="mbPrice" value="82"></div>
       <div><label>ค่าเสียโอกาสของพื้นที่ (บาท/ปี)</label><input type="number" id="mbOpp" value="950000"></div>
       <div><label>ต้นทุนแฝงของการซื้อ (บาท/กก.)</label><input type="number" id="mbHid" value="0" step="0.5"></div>
@@ -199,7 +205,7 @@ input:disabled{opacity:.5}
       <div><label>ราคาขายส่งปกติ (บาท/ถุง)</label><input type="number" id="soP" value="90"></div>
       <div><label>ค่าแม่พิมพ์ตราสายการบิน (บาท)</label><input type="number" id="soFix" value="80000"></div>
       <div><label>ค่าขนส่งไปครัวการบิน (บาท/ถุง)</label><input type="number" id="soDel" value="3"></div>
-      <div><label>โสหุ้ยคงที่ปันส่วน (บาท/ถุง) ไม่เกี่ยวข้อง</label><input type="number" id="soFA" value="21"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่ปันส่วน (บาท/ถุง) ไม่เกี่ยวข้อง</label><input type="number" id="soFA" value="21"></div>
     </div>
     <label>กำลังการผลิตว่าง: <b id="soSv">40,000</b> ถุง</label>
     <input type="range" id="soS" min="0" max="60000" step="1000" value="40000">
@@ -294,7 +300,7 @@ input:disabled{opacity:.5}
       <div><label>ปริมาณขาย (ถุง/ปี)</label><input type="number" id="cpU" value="250000"></div>
       <div><label>ต้นทุนการผลิตผันแปร (บาท/ถุง)</label><input type="number" id="cpVM" value="46"></div>
       <div><label>ค่าใช้จ่ายขายผันแปร (บาท/ถุง)</label><input type="number" id="cpVN" value="6"></div>
-      <div><label>โสหุ้ยการผลิตคงที่ (บาท/ปี)</label><input type="number" id="cpFM" value="5000000"></div>
+      <div><label>ค่าใช้จ่ายการผลิตคงที่ (บาท/ปี)</label><input type="number" id="cpFM" value="5000000"></div>
       <div><label>ค่าใช้จ่ายขายและบริหารคงที่ (บาท/ปี)</label><input type="number" id="cpFS" value="2200000"></div>
       <div><label>เงินลงทุน (บาท)</label><input type="number" id="cpI" value="48000000"></div>
       <div><label>ผลตอบแทนเป้าหมาย (ร้อยละ)</label><input type="number" id="cpR" value="10"></div>
@@ -418,7 +424,7 @@ input:disabled{opacity:.5}
   <div class="card">
     <h2>แบบฝึกหัดที่ต้องใช้แอป (จากบทที่ 9)</h2>
     <ol>
-      <li><span class="lo">LO 9.4</span><span class="lv">ประยุกต์ใช้</span> แท็บ 3 เพิ่มข้อจำกัดอุปสงค์ X ไม่เกิน 35,000 ถุงต่อเดือน (ไม่จำกัด Y) หาส่วนผสม กำไรส่วนเกิน ข้อจำกัดที่ผูกพัน ส่วนเหลือ และราคาเงาของคาร์บอนกับของอุปสงค์ แล้วอธิบายว่าเหตุใดราคาเงาของเครื่องฆ่าเชื้อเป็นศูนย์</li>
+      <li><span class="lo">LO 9.4</span><span class="lv">ประยุกต์ใช้</span> แท็บ 3 เพิ่มข้อจำกัดอุปสงค์ X ไม่เกิน 35,000 ถุงต่อเดือน (ไม่จำกัด Y) หาส่วนผสม กำไรส่วนเกิน ข้อจำกัดที่ผูกพัน ส่วนเหลือ และราคาเงาของข้อจำกัดเพดานคาร์บอนกับของอุปสงค์ แล้วอธิบายว่าเหตุใดราคาเงาของเครื่องฆ่าเชื้อเป็นศูนย์</li>
       <li><span class="lo">LO 9.3</span><span class="lv">ประเมินค่า</span> แท็บ 2 เปลี่ยนกำลังว่างเป็น 10,000 ถุง หาราคาขั้นต่ำ ผลต่อกำไรที่ราคา 68 บาท และกำลังว่างขั้นต่ำที่ราคา 68 บาทไม่ขาดทุน แล้วประเมินการตอบสายการบิน</li>
       <li><span class="lo">LO 9.5</span><span class="lv">ประยุกต์ใช้</span> แท็บ 4 เลือกชุดเครื่องซีลถาด หา EVC ไม่คิดลดและคิดลดที่ร้อยละ 10 และ 15 และราคาสูงสุดที่ให้ลูกค้าได้ส่วนเกินอย่างน้อย 100,000 บาทที่ร้อยละ 10 แล้วตรวจว่าราคาขั้นต่ำในกราฟตรงกับข้อความ</li>
     </ol>
@@ -470,10 +476,10 @@ function r1(){
   const Q=m.Q, sup=+$('mbSupAv').value;
   const row=(lab,tag,mk,by)=>`<tr><td>${lab} <span class="tagc ${tag[0]}">${tag[1]}</span></td><td>${fmt(mk)}</td><td>${fmt(by)}</td><td>${fmt(mk-by)}</td></tr>`;
   $('mbTable').innerHTML=`<thead><tr><th>รายการ (บาทต่อปี)</th><th>ผลิตเอง</th><th>ซื้อ</th><th>ผลต่าง</th></tr></thead><tbody>
-   ${row('วัตถุดิบทางตรง',['r','เกี่ยวข้อง'],num('mbDM')*Q,0)}${row('ค่าแรงทางตรงผันแปร',['r','เกี่ยวข้อง'],num('mbDL')*Q,0)}${row('โสหุ้ยผันแปร',['r','เกี่ยวข้อง'],num('mbVOH')*Q,0)}
+   ${row('วัตถุดิบทางตรง',['r','เกี่ยวข้อง'],num('mbDM')*Q,0)}${row('ค่าแรงทางตรงผันแปร',['r','เกี่ยวข้อง'],num('mbDL')*Q,0)}${row('ค่าใช้จ่ายการผลิตผันแปร',['r','เกี่ยวข้อง'],num('mbVOH')*Q,0)}
    ${row('เงินเดือนหัวหน้าแผนก',sup?['r','หลีกเลี่ยงได้']:['n','หลีกเลี่ยงไม่ได้'],sup?num('mbSup')*Q:0,0)}
    <tr><td>ค่าเสื่อมราคาเครื่องบดผสม ${fmt(num('mbDep')*Q)} <span class="tagc s">ต้นทุนจม</span></td><td>ไม่รวม</td><td>ไม่รวม</td><td>0</td></tr>
-   <tr><td>โสหุ้ยส่วนกลางปันส่วน ${fmt(num('mbAlloc')*Q)} <span class="tagc n">ไม่แตกต่าง</span></td><td>ไม่รวม</td><td>ไม่รวม</td><td>0</td></tr>
+   <tr><td>ค่าใช้จ่ายการผลิตส่วนกลางปันส่วน ${fmt(num('mbAlloc')*Q)} <span class="tagc n">ไม่แตกต่าง</span></td><td>ไม่รวม</td><td>ไม่รวม</td><td>0</td></tr>
    <tr class="total"><td>ต้นทุนการผลิตเองที่หลีกเลี่ยงได้ (${f2(m.avoid/Q)} บาท/กก.)</td><td>${fmt(m.avoid)}</td><td>0</td><td>${fmt(m.avoid)}</td></tr>
    ${row('ค่าเสียโอกาสของพื้นที่',['r','ค่าเสียโอกาส'],m.opp,0)}
    ${row('ราคาซื้อรวมต้นทุนแฝง',['r','เกี่ยวข้อง'],0,m.buy)}
@@ -491,7 +497,7 @@ function r1(){
 const Q1=[
  ['ค่าเสื่อมราคาเครื่องบดผสม 900,000 บาทต่อปี','n','ต้นทุนจม เกิดจากราคาทุนที่จ่ายแล้ว และไม่หายไปไม่ว่าเลือกทางใด'],
  ['เงินเดือนหัวหน้าแผนก 600,000 บาท (ย้ายแทนตำแหน่งว่างได้)','y','หลีกเลี่ยงได้ เพราะบริษัทไม่ต้องจ้างคนใหม่ แม้เป็นต้นทุนคงที่'],
- ['โสหุ้ยส่วนกลางปันส่วน 1,200,000 บาท','n','ต้นทุนส่วนกลางยังอยู่ เพียงย้ายไปลงแผนกอื่น'],
+ ['ค่าใช้จ่ายการผลิตส่วนกลางปันส่วน 1,200,000 บาท','n','ต้นทุนส่วนกลางยังอยู่ เพียงย้ายไปลงแผนกอื่น'],
  ['กำไรส่วนเกิน 950,000 บาทของแผนกอาหารสั่งทำถ้าได้พื้นที่','y','ค่าเสียโอกาส ไม่อยู่ในบัญชีแต่เกี่ยวข้อง'],
  ['มูลค่าตามบัญชีเครื่องแม่ข่าย 1,800,000 บาท','n','ต้นทุนจม ตัวมูลค่าตามบัญชีไม่เกี่ยวข้อง'],
  ['ภาษีที่ประหยัดได้ 310,000 บาทจากผลขาดทุนเมื่อขายเครื่องแม่ข่าย','y','ข้อยกเว้น ผลทางภาษีในอนาคตต่างกันตามทางเลือกจึงเกี่ยวข้อง']];
@@ -511,7 +517,7 @@ function r2(){
   const s=soCalc(num,sp); S.so=s;
   $('soK').innerHTML=kpi('ต้นทุนส่วนเพิ่ม (บาท/ถุง)',f2(s.inc))+kpi('ยอดขายปกติที่ต้องตัด (ถุง)',fmt(s.disp))+kpi('ค่าเสียโอกาส (บาท)',fmt(s.opp))+kpi('ราคาขั้นต่ำ (บาท/ถุง)',f3(s.floor))+kpi('ผลต่อกำไร (บาท)',fmt(s.profit));
   $('soDec').className='fb show '+(s.profit>=0?'ok':'bad');
-  $('soDec').textContent=(s.profit>=0?'รับได้ในเชิงตัวเลข':'ไม่ควรรับที่ราคานี้')+` · ต้นทุนการผลิตเต็ม ${f2(num('soVM')+num('soFA'))} บาทไม่ใช่เกณฑ์ เพราะโสหุ้ยปันส่วนและค่านายหน้าไม่เกี่ยวข้อง · กำลังว่างขั้นต่ำที่ราคานี้ไม่ขาดทุน ${fmt(s.minSpare)} ถุง · พิจารณาผลต่อราคาอ้างอิงของลูกค้าประจำและความสัมพันธ์ระยะยาวด้วย`;
+  $('soDec').textContent=(s.profit>=0?'รับได้ในเชิงตัวเลข':'ไม่ควรรับที่ราคานี้')+` · ต้นทุนการผลิตเต็ม ${f2(num('soVM')+num('soFA'))} บาทไม่ใช่เกณฑ์ เพราะค่าใช้จ่ายการผลิตปันส่วนและค่านายหน้าไม่เกี่ยวข้อง · กำลังว่างขั้นต่ำที่ราคานี้ไม่ขาดทุน ${fmt(s.minSpare)} ถุง · พิจารณาผลต่อราคาอ้างอิงของลูกค้าประจำและความสัมพันธ์ระยะยาวด้วย`;
   const k=kdCalc(num); S.kd=k;
   $('kdTable').innerHTML=`<thead><tr><th>รายการ (บาทต่อปี)</th><th>รายงานรายสาย</th><th>ผลต่อกำไรรวมถ้าปิด</th></tr></thead><tbody>
    <tr><td>กำไรส่วนเกิน</td><td>${fmt(k.cm)}</td><td>${fmt(-k.cm)}</td></tr><tr><td>ต้นทุนคงที่ที่หลีกเลี่ยงได้</td><td>${fmt(-num('kdAF'))}</td><td>${fmt(num('kdAF'))}</td></tr>
@@ -531,11 +537,11 @@ $('q2btn').onclick=()=>{const v=num('ans2'),d=soCalc(x=>DEF[x],25000);
   else if(Math.abs(v-(d.inc+d.opp/15000))<0.01)fb('fb2',false,'หารค่าเสียโอกาสด้วยจำนวนที่ต้องตัด (15,000) ควรหารด้วยจำนวนของคำสั่งซื้อพิเศษ (40,000)');
   else if(Math.abs(v-(d.inc+1+d.opp/40000))<0.01)fb('fb2',false,'ใช้ต้นทุนผันแปรปกติ 55 บาท ซึ่งรวมค่านายหน้าที่ไม่เกิด ต้นทุนส่วนเพิ่มที่ถูกคือ 49 บวก 2 บวก 3 = 54');
   else if(Math.abs(v-d.inc)<0.01)fb('fb2',false,'นี่คือราคาขั้นต่ำกรณีกำลังว่างพอ กรณี ข ให้บวกค่าเสียโอกาสของยอดขายปกติที่เสียไป');
-  else if(Math.abs(v-70)<0.01)fb('fb2',false,'ต้นทุนการผลิตเต็มไม่ใช่ราคาขั้นต่ำ โสหุ้ยปันส่วนไม่เกี่ยวข้อง');
+  else if(Math.abs(v-70)<0.01)fb('fb2',false,'ต้นทุนการผลิตเต็มไม่ใช่ราคาขั้นต่ำ ค่าใช้จ่ายการผลิตปันส่วนไม่เกี่ยวข้อง');
   else fb('fb2',false,'ยังไม่ถูก ราคาขั้นต่ำ = ต้นทุนส่วนเพิ่มต่อถุง บวก (กำไรส่วนเกินของยอดขายปกติที่เสีย ÷ จำนวนคำสั่งซื้อพิเศษ)'); S.q2=$('fb2').classList.contains('ok');renderSum()};
 $('q3btn').onclick=()=>{const v=(document.querySelector('input[name=q3]:checked')||{}).value, d=soCalc(x=>DEF[x],10000);
   const m={a:`ลืมค่าเสียโอกาส ถ้ากำลังว่าง 10,000 ถุง ต้องตัดยอดขายปกติ 30,000 ถุง กำไรลดลง ${fmt(-d.profit)} บาท`,
-   b:'ปฏิเสธด้วยเหตุผลผิด ต้นทุนการผลิตเต็มรวมโสหุ้ยปันส่วนที่ไม่เกี่ยวข้อง และพลาดโอกาสเสนอทางเลือกที่มีกำไร',
+   b:'ปฏิเสธด้วยเหตุผลผิด ต้นทุนการผลิตเต็มรวมค่าใช้จ่ายการผลิตปันส่วนที่ไม่เกี่ยวข้อง และพลาดโอกาสเสนอทางเลือกที่มีกำไร',
    c:`ถูกต้อง ราคาขั้นต่ำเมื่อว่าง 10,000 ถุงคือ ${f2(d.floor)} บาท การเลื่อนส่งมอบไปช่วงที่ว่างให้กำไร 560,000 บาท และไม่ทำลายความสัมพันธ์กับลูกค้าประจำ`,
    d:'ขัดหลักจรรยาบรรณและความสัมพันธ์ระยะยาว และตัวเลขยังขาดทุนเพราะค่าเสียโอกาสสูงกว่ากำไรส่วนเพิ่ม'};
   if(!v)fb('fb3',false,'เลือกคำตอบก่อน');else fb('fb3',v==='c',m[v]); S.q3=v==='c';renderSum()};
@@ -586,7 +592,7 @@ function r3(){
   $('lpV').innerHTML='<thead><tr><th>จุดมุม (X, Y)</th><th>Z = '+fmt(m.cx)+'X + '+fmt(m.cy)+'Y</th><th>ผล</th></tr></thead><tbody>'+sorted.map(p=>`<tr${p===A.b?' class="total"':''}><td>(${fmt(p.x)}, ${fmt(p.y)})</td><td>${fmt(p.z)}</td><td>${p===A.b?'สูงสุด':''}</td></tr>`).join('')+'</tbody>';
   $('lpS').innerHTML='<thead><tr><th>ข้อจำกัด</th><th>ใช้จริง</th><th>ส่วนเหลือ</th><th>ราคาเงา</th><th>ช่วงที่อนุญาตของเพดาน</th></tr></thead><tbody>'+A.sh.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.used)}</td><td>${fmt(r.slack)}</td><td>${f2(r.sp)} ${r.u}</td><td>${r.sp>1e-6?fmt(r.rng[0])+' ถึง '+(r.rng[1]===Infinity?'ไม่จำกัด':fmt(r.rng[1])):fmt(r.rng[0])+' ขึ้นไป'}</td></tr>`).join('')+'</tbody>';
   const cb=A.sh.find(r=>r.n==='คาร์บอน');
-  $('lpNote').textContent=`ราคาเงาใช้ได้เฉพาะในช่วงที่อนุญาต · ราคาเงาของคาร์บอน ${f2(cb.sp)} บาทต่อกก. หรือ ${fmt(cb.sp*1000)} บาทต่อตัน เทียบราคาคาร์บอนภายในของบริษัท 1,200 บาทต่อตัน`+(cb.sp>0?` (ราว ${f2(cb.sp*1000/1200)} เท่า)`:'')+(dem==='ch8'?' · เมื่อใช้แผนอุปสงค์บทที่ 8 ข้อจำกัดที่ผูกพันคืออุปสงค์ ราคาเงาของทรัพยากรจึงเป็นศูนย์':'');
+  $('lpNote').textContent=`ราคาเงาใช้ได้เฉพาะในช่วงที่อนุญาต · ราคาเงาของข้อจำกัดเพดานคาร์บอน ${f2(cb.sp)} บาทต่อกก. หรือ ${fmt(cb.sp*1000)} บาทต่อตัน เทียบราคาคาร์บอนภายในของบริษัท 1,200 บาทต่อตัน`+(cb.sp>0?` (ราว ${f2(cb.sp*1000/1200)} เท่า)`:'')+(dem==='ch8'?' · เมื่อใช้แผนอุปสงค์บทที่ 8 ข้อจำกัดที่ผูกพันคืออุปสงค์ ราคาเงาของทรัพยากรจึงเป็นศูนย์':'');
   drawLP(m,A);
   const d=lpAnalyze(lpModel(k=>k==='dem'?'none':DEF[k]));
   const ds=d.sh;

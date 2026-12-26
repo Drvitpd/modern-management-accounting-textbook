@@ -101,6 +101,9 @@ td.amb{color:var(--gold);font-weight:700}
 #c_chart svg{max-width:520px;display:block}
 </style>
 
+
+
+
 <style id="qgx-style">.qgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}.qgx a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 14px;min-width:0}.qgx a:hover{border-color:var(--blue2)}.qgx b{display:block;color:var(--blue);font-size:16px}.qgx small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}@media print{.qgx{display:none}}</style>
 </head>
 <body>
@@ -127,7 +130,10 @@ td.amb{color:var(--gold);font-weight:700}
 </header>
 
 <main>
-<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 18</b><small>28 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>505 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+<!-- qgx:start --><div class="qgx"><a href="quiz.html"><b>แบบทดสอบท้ายบทและเฉลย</b><small>ปรนัย 10 ข้อ · กดตอบแล้วเห็นเฉลย เหตุผล และที่มาของตัวลวง</small></a><a href="glossary.html"><b>ศัพท์สำคัญ บทที่ 18</b><small>28 คำ · ค้นหาไทยหรืออังกฤษ</small></a><a href="../glossary.html"><b>ศัพท์สำคัญทั้งเล่ม</b><small>503 คำ รวม 19 บท พร้อมเลขบท</small></a></div><!-- qgx:end -->
+
+
+
 
 
 <!-- ================= 1 ต้นทุนต่อหน่วย ================= -->
@@ -261,7 +267,7 @@ td.amb{color:var(--gold);font-weight:700}
     <div class="scroll"><table class="tbl" id="h_tbl"></table></div>
     <div class="kpis" id="h_kpi" style="margin-top:10px"></div>
     <div class="quiz">
-      <p><span class="lo">LO 18.4</span><span class="lv">ประยุกต์ใช้</span> <b>กิจกรรม จ</b> ที่ค่าตั้งต้น ต้นทุนต่อครั้งผู้ป่วยนอกตามวิธีปันส่วนเป็นขั้นหลังปรับส่วนผสมผู้ป่วยเท่ากับกี่บาท แล้วพิจารณาว่าโรงพยาบาลควรจัดทำแผนลดรายจ่ายหรือไม่</p>
+      <p><span class="lo">LO 18.4</span><span class="lv">ประยุกต์ใช้</span> <b>กิจกรรม จ</b> ที่ค่าตั้งต้น ต้นทุนต่อครั้งผู้ป่วยนอกตามวิธีการปันส่วนแบบเป็นขั้นหลังปรับส่วนผสมผู้ป่วยเท่ากับกี่บาท แล้วพิจารณาว่าโรงพยาบาลควรจัดทำแผนลดรายจ่ายหรือไม่</p>
       <div class="row"><div><label>คำตอบ (บาทต่อครั้ง ยอมรับ ±0.10)</label><input type="number" step="0.01" id="ansE"></div><div><button class="btn" data-q="E">ตรวจคำตอบ</button></div></div>
       <div id="fbE" class="fb"></div>
     </div>
@@ -402,7 +408,7 @@ function renderPlan(){if(!__state.ch)return;const u=__state.unit,c=__state.ch;co
    R('ปริมาณรวม (ซอง)',a.units,b.units)+R('กำไรส่วนเกินรวม',a.cm,b.cm)+R('ต้นทุนคงที่เงินสด',-(u.fixed+a.add),-(u.fixed+b.add))+R('ค่าเสื่อมราคา',-u.dep,-u.dep)+
    R('ลูกหนี้ของบริษัท',a.recv,b.recv)+R('ดอกเบี้ยเงินทุนหมุนเวียน',-a.it,-b.it)+R('กำไรทางบัญชี',a.pA,b.pA,0,'sec')+R('กำไรรวมค่าเสียโอกาส',a.pB,b.pB)+
    R('กำไรส่วนเกินถัวเฉลี่ย (บาท/ซอง)',a.wcm,b.wcm,3)+R('จุดคุ้มทุนทางบัญชี (ซอง ปัดขึ้น)',a.beA,b.beA)+R('จุดคุ้มทุนรวมค่าเสียโอกาส (ซอง)',a.beB,b.beB)+
-   R('ส่วนเผื่อความปลอดภัย (%)',a.mos,b.mos,2)+R('รายรับทั้งปีจากราคาตั้ง',a.gross,b.gross)+R('รายได้เฉลี่ยต่อสมาชิกต่อเดือน',a.inc,b.inc,2,'total')+'</tbody>';
+   R('ส่วนเกินที่ปลอดภัย (%)',a.mos,b.mos,2)+R('รายรับทั้งปีจากราคาตั้ง',a.gross,b.gross)+R('รายได้เฉลี่ยต่อสมาชิกต่อเดือน',a.inc,b.inc,2,'total')+'</tbody>';
   const w=[];[['ปัจจุบัน',a],['รับคำสั่งซื้อ',b]].forEach(([n,p])=>{if(p.units>g.b_cap)w.push(`${n}: ปริมาณ ${fmt(p.units)} ซองเกินกำลังผลิต ${fmt(g.b_cap)} ซอง`);if(p.gross>1800000)w.push(`${n}: รายรับทั้งปี ${fmt(p.gross)} บาท เกินเกณฑ์ 1.8 ล้านบาทของการจดทะเบียนภาษีมูลค่าเพิ่ม ควรปรึกษาผู้เชี่ยวชาญ`);});
   if(b.recv>g.b_cash)w.push(`ลูกหนี้ ${fmt(b.recv)} บาท สูงกว่าเงินสดปลายเดือน ${fmt(g.b_cash)} บาทของกลุ่ม ต้องกู้หรือขอเครดิตสั้นลง`);
   $('b_warn').innerHTML=w.map(x=>`<div class="warnbox">${x}</div>`).join('');}
@@ -439,7 +445,7 @@ function hospCalc(){const A=num('h_admin'),S=num('h_sup'),dc=[num('h_opd'),num('
 function renderHosp(){const h=hospCalc();__state.hosp=h;const L=['ผู้ป่วยนอก (บาท/ครั้ง)','ผู้ป่วยใน (บาท/วันนอน)','ส่งเสริมสุขภาพ (บาท/คน)'];
   $('h_tbl').innerHTML='<thead><tr><th>หน่วยบริการ</th><th>ต้นทุนเต็ม ปันส่วนตรง (พันบาท)</th><th>ต่อหน่วย ปันส่วนตรง</th><th>ต้นทุนเต็ม เป็นขั้น (พันบาท)</th><th>ต่อหน่วย เป็นขั้น</th></tr></thead><tbody>'+
    L.map((t,i)=>`<tr><td>${t}</td><td>${fmt(h.dir[i],2)}</td><td>${fmt(h.ud[i],2)}</td><td>${fmt(h.stp[i],2)}</td><td>${fmt(h.us[i],2)}</td></tr>`).join('')+'</tbody>';
-  $('h_kpi').innerHTML=[['ส่วนต่างจากกลุ่มเทียบ ปันส่วนเป็นขั้น',fmt(h.gap,2)+'%'],['ส่วนต่าง ปันส่วนตรง',fmt(h.gapD,2)+'%'],['ดัชนีส่วนผสมผู้ป่วย',fmt(h.factor,3)],['OPD หลังปรับส่วนผสม',fmt(h.adj,2)+' บาท'],['ส่วนต่างหลังปรับ',fmt(h.gapAdj,2)+'%']].map(([k,v])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+  $('h_kpi').innerHTML=[['ส่วนต่างจากกลุ่มเทียบ ปันส่วนเป็นขั้น',fmt(h.gap,2)+'%'],['ส่วนต่าง ปันส่วนตรง',fmt(h.gapD,2)+'%'],['ค่า CMI',fmt(h.factor,3)],['OPD หลังปรับส่วนผสม',fmt(h.adj,2)+' บาท'],['ส่วนต่างหลังปรับ',fmt(h.gapAdj,2)+'%']].map(([k,v])=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
 Object.keys(HDEF).forEach(k=>$(k).addEventListener('input',renderHosp));
 $('h_reset').onclick=()=>{setVals(HDEF);clearFb(['E']);renderHosp();};
 
@@ -467,7 +473,7 @@ function dashCalc(scen,g){const u=unitCalc(UDEF);const c=chCalc(CDEF,u);const op
   const stL=(stock>=g.d_sg&&stock<=30)?'g':((stock>=g.d_sy&&stock<=45)?'y':'r');
   return {units,costB,netAvg:netSum/units,pA,be,cash,cashOut,chanCash,recv,it,
     k:[{n:'ราคาสุทธิเฉลี่ยต่อต้นทุนเต็ม',v:ratio,s:fmt(ratio,2)+' เท่า',l:L(ratio,1.15,1.00),t:'เป้า ≥ 1.15'},{n:'ยอดขายที่ต่ำกว่าต้นทุนเต็ม',v:bel,s:fmt(bel,0)+'%',l:L(bel,20,40,false),t:'เป้า ≤ 20%'},
-       {n:'ส่วนเผื่อความปลอดภัย',v:mos,s:fmt(mos,2)+'%',l:L(mos,30,15),t:'เป้า ≥ 30%'},{n:'เงินสดพอจ่ายได้',v:weeks,s:fmt(weeks,2)+' สัปดาห์',l:L(weeks,g.d_cg,g.d_cy),t:`เขียว ≥ ${g.d_cg} · เหลือง ≥ ${g.d_cy}`},
+       {n:'ส่วนเกินที่ปลอดภัย',v:mos,s:fmt(mos,2)+'%',l:L(mos,30,15),t:'เป้า ≥ 30%'},{n:'เงินสดพอจ่ายได้',v:weeks,s:fmt(weeks,2)+' สัปดาห์',l:L(weeks,g.d_cg,g.d_cy),t:`เขียว ≥ ${g.d_cg} · เหลือง ≥ ${g.d_cy}`},
        {n:'รายได้ต่อสมาชิกต่อเดือน',v:inc,s:fmt(inc,2)+' บาท',l:L(inc,2000,1200),t:'เป้า ≥ 2,000'},{n:'สต็อกถั่วเหลือง',v:stock,s:fmt(stock,1)+' วัน',l:stL,t:`เขียว ${g.d_sg} ถึง 30 วัน`}]};}
 const LN={g:'เขียว',y:'เหลือง',r:'แดง'};
 function renderDash(){const g={};for(const k in DDEF)g[k]=num(k);const d=dashCalc(dScen,g);__state.dash=d;__state.dashScen=dScen;
@@ -496,7 +502,7 @@ const CHECK={
  D:v=>v==='roeDownBenUp'?[1,`ถูกต้อง กำไรสุทธิลดเหลือ ${fmt(K0.np)} พันบาท ROE ลดจาก ${fmt(K00.roe,2)}% เป็น ${fmt(K0.roe,2)}% แต่ผลประโยชน์ต่อสมาชิกเพิ่มจาก ${fmt(K00.ben)} เป็น ${fmt(K0.ben)} พันบาท`]:
    v==='bothDown'?[0,'ยังไม่ถูก ผลประโยชน์ต่อสมาชิกรวมราคาส่วนเพิ่มที่สมาชิกได้ทันที ไม่ได้ดูเฉพาะเงินเฉลี่ยคืน']:v==='roeUp'?[0,'ยังไม่ถูก การขึ้นราคารับซื้อเพิ่มต้นทุน กำไรจึงลด']:v?[0,'ยังไม่ถูก กำไรสุทธิลดเมื่อจ่ายราคาสูงขึ้น']:[0,'กรุณาเลือกคำตอบ'],
  E:v=>near(v,H0,0.1)?[1,`ถูกต้อง 600.00 ÷ 1.067 = ${fmt(H0,2)} บาท สูงกว่าค่ากลางเพียงร้อยละ 0.45 การเสนอปรับวิธีเทียบพร้อมหลักฐานจึงเหมาะกว่าการสั่งลดรายจ่ายทันที`]:
-   near(v,600,0.1)?[0,'ยังไม่ถูก ยังไม่ได้ปรับส่วนผสมผู้ป่วย']:near(v,640,0.5)?[0,'ยังไม่ถูก คูณด้วยดัชนีแทนการหาร']:near(v,606.05,0.1)?[0,'ยังไม่ถูก ใช้วิธีปันส่วนตรง และยังไม่ปรับส่วนผสม']:[0,'ยังไม่ถูก หารต้นทุนตามวิธีปันส่วนเป็นขั้นด้วยดัชนีส่วนผสมผู้ป่วย'],
+   near(v,600,0.1)?[0,'ยังไม่ถูก ยังไม่ได้ปรับส่วนผสมผู้ป่วย']:near(v,640,0.5)?[0,'ยังไม่ถูก คูณด้วยดัชนีแทนการหาร']:near(v,606.05,0.1)?[0,'ยังไม่ถูก ใช้วิธีการปันส่วนแบบตรง และยังไม่ปรับส่วนผสม']:[0,'ยังไม่ถูก หารต้นทุนตามวิธีการปันส่วนแบบเป็นขั้นด้วยค่า CMI'],
  F:v=>near(v,X0.val,1)?[1,`ถูกต้อง ${fmt(X0.val)} บาท เป็นประโยชน์ด้านจังหวะเงินสด ภาระภาษีทั้งปีไม่เปลี่ยน`]:near(v,X0.cy,1)?[0,'ยังไม่ถูก นี่คือเงินสดที่ได้เร็วขึ้นต่อปี ไม่ใช่มูลค่าดอกเบี้ย']:near(v,X0.cm,1)?[0,'ยังไม่ถูก นี่คือเงินสดเพิ่มต่อเดือน']:
    near(v,X0.cy*0.07,1)?[0,'ยังไม่ถูก คิดดอกเบี้ยเต็มปีทั้ง 60,000 บาท ทั้งที่แต่ละเดือนได้เงินเร็วขึ้นไม่เท่ากัน']:near(v,3675,1)?[0,'ยังไม่ถูก ใช้เดือนที่ 17 ทั้งปี ลืมว่าครึ่งปีแรกเครดิตใน ภ.ง.ด.51 ได้ในเดือนที่ 8']:[0,'ยังไม่ถูก คูณเงินสดเพิ่มต่อเดือนด้วยอัตราดอกเบี้ยต่อเดือนและจำนวนเดือนงวดรวม 72'],
  G:v=>{const t=v||'';const hit=['ต้นทุน','ราคา','เงินสด','แดง','สมาชิก'].filter(w=>t.includes(w)).length;return t.length>=80&&hit>=4?[1,`ข้อเสนอครอบคลุมประเด็นหลัก ${hit} ใน 5 ประเด็น ให้ผู้สอนประเมินตามเกณฑ์ด้านล่าง`]:[0,'ข้อเสนอยังไม่ครบ ควรกล่าวถึงต้นทุน ราคา เงินสด สิ่งที่ต้องทำเมื่อไฟแดง และรายได้ของสมาชิก']}

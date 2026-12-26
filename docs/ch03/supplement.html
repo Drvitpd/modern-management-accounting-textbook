@@ -11,7 +11,7 @@ button.copy{float:right;font-size:.8rem}</style></head><body>
 <p class="nav"><a href="#lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</a><a href="#app">ข. แท็บและข้อมูลตัวอย่างของแอป</a><a href="#abstract">ค. English Abstract</a><a href="./">เปิดแอปประจำบท</a><a href="../">หน้ารวมแอป</a></p>
 <p class="note">ภาคผนวกนี้เป็นส่วนหนึ่งของตำรา เล่มพิมพ์มีขั้นตอน ผลที่ควรได้ และโค้ดช่วงสำคัญครบสำหรับการเรียน ส่วนนี้มีโค้ดฉบับเต็มที่คัดลอกไปรันได้ ชุดข้อมูลดาวน์โหลดได้จากหน้าแอปประจำบท</p>
 <h2 id="lab">ก. ปฏิบัติการวิเคราะห์ข้อมูลฉบับเต็ม</h2>
-<p>ปฏิบัติการนี้ใช้ชุดข้อมูลสมมติประกอบตำราของ บมจ. สยามฟู้ดส์ตัวอย่าง ซึ่งคณะผู้เขียนสร้างด้วยโปรแกรมสุ่มที่กำหนดค่าเริ่มต้นคงที่ ประกอบด้วยสามไฟล์ (1) <code>production_orders.csv</code> ตัวอย่างใบสั่งผลิต 40 ใบที่ดึงจากเดือนตุลาคม 25X2 ครอบคลุมสินค้าสี่กลุ่ม (รหัส PLT โปรตีนพืช SHP กุ้ง SEA อาหารทะเลแปรรูป และ RTE อาหารพร้อมรับประทาน) คอลัมน์ <code>Order_ID</code> <code>Product_Code</code> (รูปแบบ ERP เช่น <code>SF-PLT-001</code>) <code>Order_Date</code> <code>Direct_Material_Cost</code> และ <code>Year_Label</code> (ป้ายปีสัญลักษณ์) ยอดควบคุม 5,800,000 บาท (2) <code>freezing_batches.csv</code> ล็อตแช่แข็ง 141 แถว คอลัมน์ <code>Batch_ID</code> <code>Order_ID</code> <code>WMS_Product_Code</code> (รูปแบบ WMS เช่น <code>PLT001</code>) <code>Batch_Weight_kg</code> <code>Freezing_Hours</code> <code>kWh_Used</code> และ <code>Doc_Status</code> มีเอกสารยกเลิก 2 แถว และ (3) <code>expense_claims.csv</code> รายการเบิกจ่ายค่าขนส่งและโสหุ้ย 6,000 รายการ 24 เดือน (พฤศจิกายน 25X1 − 1 ถึงตุลาคม 25X2) พร้อมตัวแปรเป้าหมาย <code>Is_Anomaly</code> และป้ายปีสัญลักษณ์ <code>Year_Label</code> ดาวน์โหลดทั้งสามไฟล์ได้ที่ drvitpd.github.io/modern-management-accounting-textbook/ch03/data/ หรือจากแอปประจำบท</p>
+<p>ปฏิบัติการนี้ใช้ชุดข้อมูลสมมติประกอบตำราของ บมจ. สยามฟู้ดส์ตัวอย่าง ซึ่งคณะผู้เขียนสร้างด้วยโปรแกรมสุ่มที่กำหนดค่าเริ่มต้นคงที่ ประกอบด้วยสามไฟล์ (1) <code>production_orders.csv</code> ตัวอย่างใบสั่งผลิต 40 ใบที่ดึงจากเดือนตุลาคม 25X2 ครอบคลุมสินค้าสี่กลุ่ม (รหัส PLT โปรตีนพืช SHP กุ้ง SEA อาหารทะเลแปรรูป และ RTE อาหารพร้อมรับประทาน) คอลัมน์ <code>Order_ID</code> <code>Product_Code</code> (รูปแบบ ERP เช่น <code>SF-PLT-001</code>) <code>Order_Date</code> <code>Direct_Material_Cost</code> และ <code>Year_Label</code> (ป้ายปีสัญลักษณ์) ยอดควบคุม 5,800,000 บาท (2) <code>freezing_batches.csv</code> ล็อตแช่แข็ง 141 แถว คอลัมน์ <code>Batch_ID</code> <code>Order_ID</code> <code>WMS_Product_Code</code> (รูปแบบ WMS เช่น <code>PLT001</code>) <code>Batch_Weight_kg</code> <code>Freezing_Hours</code> <code>kWh_Used</code> และ <code>Doc_Status</code> มีเอกสารยกเลิก 2 แถว และ (3) <code>expense_claims.csv</code> รายการเบิกจ่ายค่าขนส่งและค่าใช้จ่ายการผลิต 6,000 รายการ 24 เดือน (พฤศจิกายน 25X1 − 1 ถึงตุลาคม 25X2) พร้อมตัวแปรเป้าหมาย <code>Is_Anomaly</code> และป้ายปีสัญลักษณ์ <code>Year_Label</code> ดาวน์โหลดทั้งสามไฟล์ได้ที่ drvitpd.github.io/modern-management-accounting-textbook/ch03/data/ หรือจากแอปประจำบท</p>
 <h3>ระดับที่ 1: การทำ ETL และป้องกันการนับซ้ำด้วย Power Query ใน Microsoft Excel <span class="tag">[LO 3.2 · วิเคราะห์]</span></h3>
 <ol>
 <li>ไปที่ <code>Data &gt; Get Data &gt; From File</code> นำเข้า <code>production_orders.csv</code> (ระดับใบสั่งผลิต) และ <code>freezing_batches.csv</code> (ระดับล็อต) เข้า Power Query Editor</li>
@@ -52,7 +52,7 @@ fb["DM_Allocated"] = (fb["Direct_Material_Cost"]
 print(control_total, wrong,
       right["Direct_Material_Cost"].sum(),
       round(fb["DM_Allocated"].sum()))</pre>
-<h3>ระดับที่ 2: เค้าร่างแบบดาวและมาตรวัด DAX สำหรับแผนภูมิน้ำตกใน Power BI <span class="tag">[LO 3.3 · สร้างสรรค์]</span></h3>
+<h3>ระดับที่ 2: โครงสร้างแบบดาวและมาตรวัด DAX สำหรับแผนภูมิน้ำตกใน Power BI <span class="tag">[LO 3.3 · สร้างสรรค์]</span></h3>
 <ol>
 <li>ในมุมมอง <code>Model View</code> ของ Power BI Desktop สร้างความสัมพันธ์แบบหนึ่งต่อกลุ่ม (<code>1:*</code>, single cross-filter direction) จากตารางมิติ <code>Dim_Date</code> <code>Dim_Product</code> <code>Dim_CostCenter</code> และ <code>Dim_Customer</code> ไปยังตารางข้อเท็จจริง <code>Fact_Cost_Profit</code> ตามภาพที่ 3.2 และประกาศระดับความละเอียดของตารางข้อเท็จจริงในคำอธิบายตาราง</li>
 <li>สร้างมาตรวัด DAX สำหรับผลต่างรวมและผลต่างตามตัวผลักดัน แล้วใช้ภาพแผนภูมิน้ำตกแสดงจากกำไรตามงบไปยังกำไรจริง โดยกำหนดลำดับแท่งตามภาพที่ 3.3 และกำหนดสีตามผลต่อกำไร</li>
@@ -70,7 +70,7 @@ Energy_Variance_THB =
         - SUM('Fact_Cost_Profit'[Actual_Energy_THB])
 Variance_Label = IF([Cost_Variance_THB] &gt;= 0, "F", "U")</pre>
 <p>เมื่อสร้างแดชบอร์ดเสร็จ ให้เขียนเรื่องเล่าสามส่วนตามโครงสร้างการเล่าเรื่องด้วยข้อมูลในหัวข้อ 3.3.2 ไม่เกินครึ่งหน้า และระบุยอดควบคุมที่กระทบแล้วไว้ใต้แผนภูมิ ใช้เกณฑ์ให้คะแนนในตารางที่ 3.20</p>
-<h3>ระดับที่ 3: ตารางความสับสนและการเลือกจุดตัดด้วย Python <span class="tag">[LO 3.5 · ประยุกต์ใช้]</span></h3>
+<h3>ระดับที่ 3: เมทริกซ์ความสับสนและการเลือกจุดตัดด้วย Python <span class="tag">[LO 3.5 · ประยุกต์ใช้]</span></h3>
 <p>สคริปต์ส่วนที่ 1 และ 2 คำนวณตารางที่ 3.9 และ 3.10 จากความน่าจะเป็นที่กำหนดเพื่อการสอน ส่วนที่ 3 ฝึกแบบจำลองป่าสุ่มจริงบนข้อมูลเบิกจ่าย 24 เดือน แบ่งข้อมูลตามเวลา และเลือกจุดตัดบนชุดเลือกจุดตัดก่อนทดสอบครั้งเดียว</p>
 <pre>import numpy as np
 import pandas as pd
@@ -79,7 +79,7 @@ from sklearn.metrics import (confusion_matrix, precision_score,
                              recall_score, f1_score)
 
 
-# 1. ตารางความสับสนและต้นทุนความผิดพลาดทางบัญชี
+# 1. เมทริกซ์ความสับสนและต้นทุนความผิดพลาดทางบัญชี
 #    (C_FP = 400 บาท, C_FN = 12,000 บาท)
 def evaluate_accounting_threshold(y_true, y_prob, threshold=0.50,
                                   c_fp=400, c_fn=12000):
@@ -114,7 +114,7 @@ for t in [0.05, 0.10, 0.25, 0.35, 0.50, 0.70, 0.90]:
     evaluate_accounting_threshold(y_true_test, y_prob_test, t)
 
 # 3. ฝึกป่าสุ่มบนข้อมูลเบิกจ่าย 24 เดือน แบ่งตามลำดับเวลา
-#    เพื่อป้องกันการรั่วไหลของข้อมูลอนาคต
+#    เพื่อป้องกัน data leakage
 df = pd.read_csv("expense_claims.csv")
 feats = ["Amount_THB", "Weekend_Post", "Dup_Ref_30d",
          "Round_Amount", "New_Vendor", "Approve_Gap_Hours"]
